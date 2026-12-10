@@ -1,8 +1,8 @@
 import React, { useEffect } from "react";
 
-const FileViewer = ({ fileUrl }) => {
+const FileViewer = ({ fileUrl, extension }) => {
   // Get the file extension
-  const fileExtension = fileUrl.toLowerCase();
+  const fileExtension = extension || fileUrl.toLowerCase();
 
   useEffect(() => {
     if (fileExtension.includes("pdf")) {

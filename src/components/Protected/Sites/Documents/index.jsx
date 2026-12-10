@@ -73,7 +73,7 @@ const Document = ({
     const [fileList, setFileList] = useState([]);
     const [error, setError] = useState("");
     const [columns, setColumns] = useState([]);
-    const [selectedPdf, setSelectedPdf] = useState("");
+    const [selectedDocument, setSelectedDocument] = useState(null);
     const [selectedFile, setSelectedFile] = useState(null);
     const [fileId, setFileId] = useState(null);
     const [currentFolder, setCurrentFolder] = useState({
@@ -602,7 +602,7 @@ const Document = ({
                 <PdfViewer
                     showPdfModal={isPdfViewerOpen}
                     setShowPdfModal={setIsPdfViewerOpen}
-                    selectedPdf={selectedPdf}
+                    documentFile={selectedDocument}
                 />
             )}
 
@@ -993,12 +993,12 @@ const Document = ({
                                                                     //const supportedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'dwg'];
                                                                     const supportedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
                                                                     if (supportedExtensions.includes(fileExtension)) {
-                                                                        setSelectedPdf(file.fileBlobUrl);
+                                                                        setSelectedDocument(file);
                                                                         setIsPdfViewerOpen(true);
                                                                     } else {
                                                                         // For unsupported file types, fall back to direct download
                                                                         const link = document.createElement("a");
-                                                                        link.href = file.fileBlobUrl;
+                                                                        link.href = file.downloadFileUrl || file.fileBlobUrl;
                                                                         link.download = file.name;
                                                                         link.click();
                                                                     }

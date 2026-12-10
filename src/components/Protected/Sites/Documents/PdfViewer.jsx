@@ -8,36 +8,38 @@ import {
 } from "@mui/material";
 import FileViewer from "./FileViewer";
 
-const PdfViewer = ({ showPdfModal, setShowPdfModal, selectedPdf }) => {
+const PdfViewer = ({ showPdfModal, setShowPdfModal, selectedPdf, documentFile }) => {
     const [open, setOpen] = useState(showPdfModal);
     const [extension, setExtension] = useState("");
+    const previewUrl = documentFile?.previewFileUrl || documentFile?.fileBlobUrl || selectedPdf;
+    const downloadUrl = documentFile?.downloadFileUrl;
 
     const handleClose = () => setShowPdfModal(false);
 
     const downloadFile = (event, fileName) => {
         event.preventDefault();
         const link = document.createElement("a");
-        link.href = selectedPdf;
-        link.download = `${fileName}${extension}`;
+        link.href = downloadUrl || previewUrl;
+        link.download = documentFile?.name || `${fileName}${extension}`;
         link.click();
     };
 
     useEffect(() => {
-        if (selectedPdf) {
+        if (previewUrl) {
             try {
                 // Try to extract extension safely, ignoring URL params
-                const cleanUrl = selectedPdf.split("?")[0];
+                const cleanUrl = documentFile?.name || previewUrl.split("?")[0];
                 const ext = cleanUrl.split(".").pop().toLowerCase();
                 setExtension(`.${ext}`);
             } catch {
                 setExtension("");
             }
         }
-    }, [selectedPdf]);
+    }, [previewUrl, documentFile?.name]);
 
     const renderViewer = () => {
         if ([".pdf", ".jpg", ".jpeg", ".png"].includes(extension)) {
-            return <FileViewer fileUrl={selectedPdf} />;
+            return <FileViewer fileUrl={previewUrl} extension={documentFile ? extension : undefined} />;
         }
 
         // if (extension === ".dwg") {
@@ -64,8 +66,8 @@ if (extension === ".dwg") {
 
             <a
                 className="btn btn-primary"
-                href={selectedPdf}
-                download
+                href={downloadUrl || previewUrl}
+                download={documentFile?.name || true}
                 target="_blank"
                 rel="noopener noreferrer"
             >

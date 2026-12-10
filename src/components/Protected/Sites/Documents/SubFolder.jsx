@@ -68,7 +68,7 @@ const SubFolder = ({
   const [showEditDocumentModal, setEditDocumentModal] = useState(false);
   const [isVersionModeEdit, setIsVersionModeEdit] = useState(false);
   const [showPdfModal, setShowPdfModal] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState("");
+  const [selectedDocument, setSelectedDocument] = useState(null);
   const [fileList, setFileList] = useState([]);
   const [error, setError] = useState("");
   const [folderId2, setFolderId2] = useState();
@@ -199,7 +199,7 @@ const SubFolder = ({
           <PdfViewer
             showPdfModal={showPdfModal}
             setShowPdfModal={setShowPdfModal}
-            selectedPdf={selectedPdf}
+            documentFile={selectedDocument}
           />
         )}
         {showCopyModal && (
@@ -357,9 +357,9 @@ autoComplete="off"
                   <p>{itm}</p>;
                   return (
                     <a
-                      href={itm.fileBlobUrl}
+                      href={itm.downloadFileUrl || itm.fileBlobUrl}
                       target="_blank"
-                      download
+                      download={itm.name}
                       key={itm?.id}
                       onClick={() => setFileList([])}
                     >
@@ -664,7 +664,7 @@ autoComplete="off"
                             onClick={(e) => {
                               e?.preventDefault();
                               setShowPdfModal(true);
-                              setSelectedPdf(file?.fileBlobUrl);
+                              setSelectedDocument(file);
                             }}
                           >
                             <TextSnippetOutlinedIcon

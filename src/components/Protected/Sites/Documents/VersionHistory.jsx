@@ -35,7 +35,7 @@ const VersionHistory = ({
   const handleClose = () => setVersionHistory(false);
   const [isLoading, setIsLoading] = useState(false);
   const [showPdfModal, setShowPdfModal] = useState(false);
-  const [selectedPdf, setSelectedPdf] = useState("");
+  const [selectedDocument, setSelectedDocument] = useState(null);
   const {
     register,
     formState: { errors },
@@ -158,7 +158,7 @@ const VersionHistory = ({
         <PdfViewer
           showPdfModal={showPdfModal}
           setShowPdfModal={setShowPdfModal}
-          selectedPdf={selectedPdf}
+          documentFile={selectedDocument}
         />
       )}
       <Button onClick={handleOpen}>Version History</Button>
@@ -300,7 +300,7 @@ autoComplete="off"
                             onClick={(e) => {
                               e?.preventDefault();
                               setShowPdfModal(true);
-                              setSelectedPdf(file?.fileBlobUrl);
+                              setSelectedDocument(file);
                             }}
                           >
                             <TextSnippetOutlinedIcon
@@ -331,7 +331,7 @@ autoComplete="off"
                             onClick={(e) => {
                               e?.preventDefault();
                               setShowPdfModal(true);
-                              setSelectedPdf(file?.fileBlobUrl);
+                              setSelectedDocument(file);
                             }}
                           >
                             <i
