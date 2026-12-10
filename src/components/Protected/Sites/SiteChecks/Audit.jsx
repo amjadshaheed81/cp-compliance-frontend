@@ -485,7 +485,10 @@ const AssessmentFireRisk = ({
                 const headers = (lovs || []).filter((item) => item.attribite1 === "monthly-inspection")
                     .sort((a, b) => parseFloat(a.lovDesc) - parseFloat(b.lovDesc));
                 const questions = (definitions || []).filter((q) => q?.order?.length > 4)
-                    .map((q) => hydrateMonthlyQuestion(q, saved.find((state) => Number(state.response?.qid) === Number(q.qid))))
+                    .map((q) => hydrateMonthlyQuestion({
+                        ...q,
+                        eligibleAssetIds: context.updatedQuestionAssetIds?.[q.qid],
+                    }, saved.find((state) => Number(state.response?.qid) === Number(q.qid))))
                     .sort((a, b) => a.order.localeCompare(b.order, undefined, { numeric: true }));
                 setheaders(headers);
                 setquest(questions);

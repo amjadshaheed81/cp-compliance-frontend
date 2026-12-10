@@ -55,6 +55,15 @@ describe("Monthly Audit real site answers and existing fault choices", () => {
     expect(monthlyQuestionAssets(question, assets).map((asset) => asset.assetId)).toEqual([12, 123]);
   });
 
+  test("the web form uses the current period's server asset IDs, including an empty list", () => {
+    const corrected = { ...question, eligibleAssetIds: ["124"] };
+    expect(monthlyQuestionAssets(corrected, assets).map(({ assetId }) => assetId)).toEqual([124]);
+    expect(monthlyInvalidSelectedAssetIds(corrected, monthlyQuestionAssets(corrected, assets))).toEqual(["12"]);
+    expect(monthlyQuestionAssets({ ...question, eligibleAssetIds: [] }, assets)).toEqual([]);
+    expect(monthlyQuestionAssets({ ...question, eligibleAssetIds: [999] }, assets)).toEqual([]);
+    expect(monthlyQuestionAssets(question, assets).map(({ assetId }) => assetId)).toEqual([12, 123]);
+  });
+
   test("completion requires the actual applicable asset IDs, not just matching counts", () => {
     expect(monthlyQuestionComplete({ ...question, response: { assets: "88,89", faultassets: "" } }, assets)).toBe(false);
     expect(monthlyQuestionComplete({ ...question, response: { assets: "12", faultassets: "12" } }, assets)).toBe(false);

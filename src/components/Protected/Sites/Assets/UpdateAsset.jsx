@@ -357,6 +357,7 @@ const UpdateAsset = ({
         // In the getAssetDetails function, update the door specification form reset:
         doorSpecificationForm.reset({
             ...response?.assetDoorSpecifications,
+            equippedWithCloser: response?.assetDoorSpecifications?.equippedWithCloser === true,
             doorWidth: response?.assetDoorSpecifications?.doorWidth,
             doorHeight: response?.assetDoorSpecifications?.doorHeight,
             doorDepth: response?.assetDoorSpecifications?.doorDepth,
@@ -2904,6 +2905,20 @@ const UpdateAsset = ({
                                             </div>
                                         </div>
 
+
+                                        <div className="col-md-4">
+                                            <div className="form-check mt-2">
+                                                <input
+                                                    type="checkbox"
+                                                    className="form-check-input"
+                                                    id="equippedWithCloser"
+                                                    {...doorSpecificationForm.register("equippedWithCloser")}
+                                                />
+                                                <label className="form-check-label" htmlFor="equippedWithCloser">
+                                                    Equipped with Closer
+                                                </label>
+                                            </div>
+                                        </div>
 
                                         {/* Vision Panel and Glazing */}
                                         <div className="col-md-4">

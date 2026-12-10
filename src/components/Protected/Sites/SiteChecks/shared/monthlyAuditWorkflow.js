@@ -133,8 +133,14 @@ export const splitMonthlyAssetIds = (value) =>
 
 // All Monthly Audit entry points use this single matcher: the dropdown, Test Fill,
 // print/completion and saved-answer reconciliation.
-export const monthlyQuestionAssets = (question, assets = []) =>
-  (Array.isArray(assets) ? assets : []).filter((asset) => matchesMonthlyCategory(question, asset));
+export const monthlyQuestionAssets = (question, assets = []) => {
+  const available = Array.isArray(assets) ? assets : [];
+  if (Array.isArray(question?.eligibleAssetIds)) {
+    const eligibleIds = new Set(question.eligibleAssetIds.map(String));
+    return available.filter((asset) => eligibleIds.has(String(asset.assetId)));
+  }
+  return available.filter((asset) => matchesMonthlyCategory(question, asset));
+};
 
 // Report stale selected IDs without modifying historical/current saved answers.
 export const monthlyInvalidSelectedAssetIds = (question, eligibleAssets = []) => {
