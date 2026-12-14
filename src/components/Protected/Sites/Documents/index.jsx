@@ -1,13 +1,8 @@
-import React, { useEffect, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import React, { useEffect, useState, useRef, useCallback } from "react";
 import {
     CreateNewFolder as CreateNewFolderIcon,
     FolderCopy as FolderCopyIcon,
     NoteAdd as NoteAddIcon,
-    TextSnippetOutlined as TextSnippetOutlinedIcon,
-    FolderOpen as FolderOpenIcon,
-    Bookmark,
-    ContentCopy as ContentCopyIcon,
     Reply as ReplyIcon,
     Delete as DeleteIcon,
     History as HistoryIcon,
@@ -17,11 +12,9 @@ import {
     Edit,
     NavigateNext as NavigateNextIcon,
 } from "@mui/icons-material";
-import moment from "moment";
 import Breadcrumbs from "@mui/material/Breadcrumbs";
-import Typography from "@mui/material/Typography";
 import Link from "@mui/material/Link";
-import { Tooltip, Chip } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import { toast } from "react-toastify";
 import Swal from "sweetalert2";
 
@@ -32,14 +25,13 @@ import CreateFiles from "./CreateFiles";
 import BulkUpload from "./BulkUpload";
 import VersionHistory from "./VersionHistory";
 import CreateFolder from "./CreateFolder";
-import PdfViewer from "./PdfViewer";
+import DocumentLinks from "./DocumentLinks";
+import DocumentSearch, { locateDocument, sameId, useMatchedRow } from "./DocumentSearch";
 import CopyModal from "./CopyModal";
 import MoveModal from "./MoveModal";
 import EditDocument from "./EditDocument";
 import { connect } from "react-redux";
 import {
-    getDocumentsRootFolder,
-    getSubFilesAndFolder,
     deleteFile,
     setLoader,
 } from "../../../../store/thunk/site";
@@ -50,30 +42,21 @@ import {
 } from "../../../../utils/isManagerAdminLogin";
 
 const Document = ({
-                      rootFolder,
-                      getDocumentsRootFolder,
-                      getSubFilesAndFolder,
                       deleteFile,
                       siteSelectedForGlobal,
                       loggedInUserData,
                       setLoader,
-                      subfolderFiles,
                   }) => {
 
-    const [searchParams] = useSearchParams();
     const [isCreateFolderModalOpen, setIsCreateFolderModalOpen] = useState(false);
     const [isCreateFileModalOpen, setIsCreateFileModalOpen] = useState(false);
     const [isBulkUploadModalOpen, setIsBulkUploadModalOpen] = useState(false);
     const [isVersionHistoryOpen, setIsVersionHistoryOpen] = useState(false);
     const [isVersionModeEdit, setIsVersionModeEdit] = useState(false);
-    const [isPdfViewerOpen, setIsPdfViewerOpen] = useState(false);
     const [isCopyModalOpen, setIsCopyModalOpen] = useState(false);
     const [isMoveModalOpen, setIsMoveModalOpen] = useState(false);
     const [isEditDocumentModalOpen, setIsEditDocumentModalOpen] = useState(false);
-    const [fileList, setFileList] = useState([]);
-    const [error, setError] = useState("");
     const [columns, setColumns] = useState([]);
-    const [selectedDocument, setSelectedDocument] = useState(null);
     const [selectedFile, setSelectedFile] = useState(null);
     const [fileId, setFileId] = useState(null);
     const [currentFolder, setCurrentFolder] = useState({
@@ -84,250 +67,98 @@ const Document = ({
     });
     const [currentFolderData, setCurrentFolderData] = useState(null);
     const [isProcessing, setIsProcessing] = useState(false);
-    const [searchValue, setSearchValue] = useState(""); // Add state for search value
+    const siteId = siteSelectedForGlobal?.siteId;
+    const [matchedId, setMatchedId] = useState(null);
+    const matchedRow = useMatchedRow(matchedId);
+    const [searchKey, setSearchKey] = useState(0);
+    const generation = useRef({ id: 0 }).current;
 
-    // Helper functions for endpoints
-    const getFolderEndpoint = (folderId) => {
-        if (folderId === "root") {
-            return `/api/document/site/${siteSelectedForGlobal?.siteId}/parent/folders`;
-        }
-        return `/api/document/parent/${folderId}/folders?siteId=${siteSelectedForGlobal?.siteId}`;
+    const resetSearch = () => {
+        setMatchedId(null);
+        setSearchKey(key => key + 1);
     };
 
-    // Initial root folder load
-    useEffect(() => {
-        if (siteSelectedForGlobal?.siteId) {
-            setLoader(true);
-            getDocumentsRootFolder(siteSelectedForGlobal?.siteId);
-        } else {
-            Swal.fire({
-                icon: "error",
-                title: "Oops...",
-                text: "Please select site from site search and try again.",
-            });
+    const showColumns = (next) => {
+        const last = next[next.length - 1];
+        const folder = { ...last, childFolders: last.data, files: last.files || [] };
+        setColumns(next);
+        setCurrentFolder(folder);
+        setCurrentFolderData(folder);
+    };
+
+    // Keep the root local so an old Redux response cannot replace another site's folders.
+    const loadRoot = useCallback(async () => {
+        if (!siteId) {
+            Swal.fire({ icon: "error", title: "Oops...", text: "Please select a site first." });
+            return;
         }
-    }, [siteSelectedForGlobal]);
-
-    // Load root folders into first column
-    useEffect(() => {
-        if (rootFolder?.parentFolders?.length > 0) {
-            setColumns([
-                {
-                    id: "root",
-                    data: rootFolder.parentFolders,
-                    name: "Root",
-                    isParent: true,
-                },
-            ]);
-            // Set initial currentFolder for root
-            setCurrentFolder({
-                id: "root",
-                name: "Root",
-                childFolders: rootFolder.parentFolders,
-                files: [],
-            });
-        }
-    }, [rootFolder]);
-
-    // Handle folder click with proper sequencing
-    const handleFolderClick = async (folder, colIndex, isReferesh) => {
-        if (isProcessing) return false;
-
+        const request = ++generation.id;
         setIsProcessing(true);
         setLoader(true);
-
         try {
-            const endpoint = getFolderEndpoint(folder.id);
-            const response = await get(endpoint);
-
-            await new Promise((resolve) => setTimeout(resolve, 500));
-
-            const newColumns = [...columns.slice(0, colIndex + 1)];
-            const folderData = {
-                ...response?.document,
-                id: folder.id,
-                name: folder.name,
-                isRoot: folder.id === "root",
-            };
-
-            setCurrentFolderData(folderData);
-            if (!isReferesh) {
-                newColumns.pop();
+            const response = await get(`/api/document/site/${siteId}/parent/folders`);
+            if (request !== generation.id) return;
+            showColumns([{ id: "root", name: "Root", isParent: true, data: response?.parentFolders || [] }]);
+        } catch {
+            if (request === generation.id) toast.error("Failed to load folders. Please try again.");
+        } finally {
+            if (request === generation.id) {
+                setIsProcessing(false);
+                setLoader(false);
             }
-            newColumns.push({
-                id: folder.id,
-                data: response?.document?.childFolders || [],
-                files: response?.document?.files || [],
-                name: response?.document?.name,
-                isRoot: folder.id === "root",
-            });
+        }
+    }, [siteId, setLoader, generation]);
 
-            newColumns.forEach((c, i) => {
-                if (i < newColumns.length - 1) {
-                    c.data.forEach(d => {
-                        d.selected = newColumns[i + 1].id === d.id;
-                    })
-                }
+    useEffect(() => {
+        loadRoot();
+        return () => { generation.id++; setLoader(false); };
+    }, [loadRoot, setLoader, generation]);
 
-            })
-            console.log('newColumns', newColumns)
-            setColumns(newColumns);
-            setCurrentFolder(folderData);
+    const loadFolder = async (id) => {
+        const response = await get(`/api/document/parent/${encodeURIComponent(id)}/folders?siteId=${siteId}`);
+        if (!sameId(response?.document?.id, id)) throw new Error("Folder unavailable");
+        return response.document;
+    };
 
+    const handleFolderClick = async (folder, colIndex, append) => {
+        if (isProcessing) return false;
+        resetSearch();
+        if (folder.id === "root") return loadRoot();
+        const request = ++generation.id;
+        setIsProcessing(true);
+        setLoader(true);
+        try {
+            const data = await loadFolder(folder.id);
+            if (request !== generation.id) return false;
+            const next = columns.slice(0, append ? colIndex + 1 : colIndex);
+            next.push({ ...data, data: data.childFolders || [], files: data.files || [] });
+            showColumns(next);
             return true;
-        } catch (error) {
-            console.error("Failed to fetch folder data:", error);
-            toast.error("Failed to load folder. Please try again.");
+        } catch {
+            if (request === generation.id) toast.error("Failed to load folder. Please try again.");
             return false;
         } finally {
-            setLoader(false);
-            setIsProcessing(false);
+            if (request === generation.id) {
+                setLoader(false);
+                setIsProcessing(false);
+            }
         }
     };
 
-    const handleFolderClickSearch = async (folderId, newColumns) => {
-        if (isProcessing) return false;
-
-        setIsProcessing(true);
-        setLoader(true);
-
-        try {
-            const endpoint = getFolderEndpoint(folderId);
-            const response = await get(endpoint);
-            await new Promise((resolve) => setTimeout(resolve, 500));
-
-
-
-            newColumns.push({
-                id: folderId,
-                data: response?.document?.childFolders || [],
-                files: response?.document?.files || [],
-                name: response?.document?.name,
-                isRoot: folderId === "root",
-            });
-
-            return true;
-        } catch (error) {
-            console.error("Failed to fetch folder data:", error);
-            toast.error("Failed to load folder. Please try again.");
-            return false;
-        } finally {
-            setLoader(false);
-            setIsProcessing(false);
-        }
-    };
-
-    const navigateToParent = async (colIndex) => {
+    const navigateToColumn = (index) => {
         if (isProcessing) return;
-
-        setIsProcessing(true);
-        setLoader(true);
-
-        try {
-            if (colIndex === 0) {
-                // Refresh root folder using root endpoint
-                await getDocumentsRootFolder(siteSelectedForGlobal?.siteId);
-                setCurrentFolder({
-                    id: "root",
-                    name: "Root",
-                    childFolders: rootFolder?.parentFolders || [],
-                    files: [],
-                });
-            } else {
-                // Slice columns up to the clicked column
-                const newColumns = columns.slice(0, colIndex);
-                setColumns(newColumns);
-
-                // Wait for state update
-                await new Promise((resolve) => setTimeout(resolve, 100));
-
-                const parentColumn = newColumns[newColumns.length - 1];
-                setCurrentFolder({
-                    id: parentColumn.id,
-                    name: parentColumn.name,
-                    childFolders: parentColumn.data,
-                    files: parentColumn.files || [],
-                });
-            }
-        } catch (error) {
-            console.error("Error navigating to parent:", error);
-            toast.error("Failed to navigate. Please try again.");
-        } finally {
-            setLoader(false);
-            setIsProcessing(false);
-        }
+        resetSearch();
+        if (index === 0) return loadRoot();
+        showColumns(columns.slice(0, index + 1));
     };
 
-    const navigateToParent2 = async (colIndex) => {
-        if (isProcessing) return;
-
-        setIsProcessing(true);
-        setLoader(true);
-
-        try {
-            if (colIndex === 0) {
-                // Refresh root folder using root endpoint
-                await getDocumentsRootFolder(siteSelectedForGlobal?.siteId);
-                setCurrentFolder({
-                    id: "root",
-                    name: "Root",
-                    childFolders: rootFolder?.parentFolders || [],
-                    files: [],
-                });
-            } else {
-                const newColumns = [];
-                columns.forEach((c, i) => {
-                    if (i <= colIndex) {
-                        newColumns.push(c);
-                    }
-                })
-                setColumns(newColumns);
-
-                // Wait for state update
-                await new Promise((resolve) => setTimeout(resolve, 100));
-
-                const parentColumn = newColumns[newColumns.length - 1];
-                setCurrentFolder({
-                    id: parentColumn.id,
-                    name: parentColumn.name,
-                    childFolders: parentColumn.data,
-                    files: parentColumn.files || [],
-                });
-            }
-        } catch (error) {
-            console.error("Error navigating to parent:", error);
-            toast.error("Failed to navigate. Please try again.");
-        } finally {
-            setLoader(false);
-            setIsProcessing(false);
-        }
-    };
-
-    const searchDocument = async (e) => {
-        const value = e?.target?.value;
-        setSearchValue(value); // Update search value state
-
-        if (value && value.length > 0) {
-            const url = `/api/document/file/search?q=${value}&siteId=${siteSelectedForGlobal?.siteId}`;
-            try {
-                const response = await get(url);
-                setFileList(response);
-                setError("");
-            } catch (e) {
-                setError("No Documents found. Please check the input");
-                setFileList([]);
-            }
-        } else {
-            setFileList([]);
-            setError("");
-        }
-    };
-
-    // Add clear search function
-    const clearSearch = () => {
-        setSearchValue("");
-        setFileList([]);
-        setError("");
+    const showInFolder = async (file, current) => {
+        const request = generation.id;
+        const valid = () => current() && request === generation.id;
+        const match = await locateDocument(file, columns[0], loadFolder, valid);
+        if (!match || !valid()) return;
+        showColumns(match.columns);
+        setMatchedId(match.target.id);
     };
 
     // Enhanced deleteFileHandler with proper sequencing
@@ -370,28 +201,6 @@ const Document = ({
         }
     };
 
-    const openFolder = async (item) => {
-        setFileList([]);
-        let newColumns = []
-        newColumns.push(columns[0]);
-        const data = item.paths.reverse();
-        data.push(item.folderId)
-        for (const i of data) {
-            await handleFolderClickSearch(i, newColumns);
-        }
-        setCurrentFolderData(newColumns[newColumns.length - 1]);
-        newColumns.forEach((c, i) => {
-            if (i < newColumns.length - 1) {
-                c.data.forEach(d => {
-                    d.selected = newColumns[i + 1].id === d.id;
-                })
-            }
-
-        })
-        setColumns(newColumns);
-        setCurrentFolder(newColumns[newColumns.length - 1]);
-    }
-
     // Enhanced deleteFolderHandler with proper sequencing
     const deleteFolderHandler = async (folderId, folderName) => {
         if (isProcessing) return;
@@ -425,9 +234,6 @@ const Document = ({
                         { id: parentColumn.id, name: parentColumn.name },
                         parentColumnIndex
                     );
-                } else {
-                    // If it was a root folder, refresh root using root endpoint
-                    // await getDocumentsRootFolder(siteSelectedForGlobal?.siteId);
                 }
 
                 toast.success(`${folderName} has been deleted successfully`);
@@ -534,8 +340,7 @@ const Document = ({
                                 );
                             }
                         } else {
-                            setLoader(true);
-                            getDocumentsRootFolder(siteSelectedForGlobal?.siteId);
+                            await loadRoot();
                         }
                     }}
                 />
@@ -595,14 +400,6 @@ const Document = ({
                             );
                         }
                     }}
-                />
-            )}
-
-            {isPdfViewerOpen && (
-                <PdfViewer
-                    showPdfModal={isPdfViewerOpen}
-                    setShowPdfModal={setIsPdfViewerOpen}
-                    documentFile={selectedDocument}
                 />
             )}
 
@@ -670,7 +467,7 @@ const Document = ({
                             key={column.id}
                             underline="hover"
                             color={index === columns.length - 1 ? "text.primary" : "inherit"}
-                            onClick={() => navigateToParent2(index)}
+                            onClick={() => navigateToColumn(index)}
                             sx={{ cursor: "pointer", display: "flex", alignItems: "center" }}
                         >
                             <i
@@ -684,80 +481,8 @@ const Document = ({
 
                 <div className="row mt-4 mb-4">
                     <div className="col-md-6 col-sm-12 position-relative">
-                        <div className="d-flex align-items-center">
-                            <div className="position-relative flex-grow-1">
-                                <i
-                                    style={{
-                                        position: "absolute",
-                                        color: "lightgrey",
-                                        paddingLeft: "1.5rem",
-                                        zIndex: 10,
-                                    }}
-                                    className="fas fa-search p-3"
-                                ></i>
-                                <input
-                                    type="text"
-                                    autoComplete="off"
-                                    readOnly
-                                    onFocus={(e) => e.target.removeAttribute("readonly")}
-                                    style={{ textAlign: "justify", paddingLeft: "2rem" }}
-                                    className="form-control m-2"
-                                    id="search"
-                                    name="search"
-                                    placeholder="Search for Document"
-                                    value={searchValue} // Bind value to state
-                                    onChange={searchDocument}
-                                    onKeyDown={(event) => {
-                                        if (event.key === "Tab") {
-                                            setFileList([]);
-                                        }
-                                    }}
-                                />
-                                {searchValue && (
-                                    <Tooltip title="Clear search" arrow>
-                                        <button
-                                            type="button"
-                                            onClick={clearSearch}
-                                            style={{
-                                                position: "absolute",
-                                                right: "16px",
-                                                top: "50%",
-                                                transform: "translateY(-50%)",
-                                                cursor: "pointer",
-                                                zIndex: 10,
-                                                backgroundColor: "#ffffff",
-                                                border: "1px solid #d82727ff",
-                                                color: "#d82727ff",
-                                                padding: "2px 8px",
-                                                borderRadius: "999px",
-                                                fontSize: "0.7rem",
-                                                fontWeight: 600,
-                                                lineHeight: 1.2,
-                                                boxShadow: "0 1px 3px rgba(0, 0, 0, 0.12)",
-                                            }}
-                                        >
-                                            Clear
-                                        </button>
-                                    </Tooltip>
-                                )}
-                            </div>
-                        </div>
-                        {fileList?.files?.length > 0 && (
-                            <ul className="fileSearchResult fileSearchResultSite w-100 bg-secondary" style={{ background: 'yellow' }}>
-                                {fileList?.files?.map((itm) => (
-
-                                    <span className="badge bg-secondary text-start fw-normal" onClick={() => openFolder(itm)}>
-                    <i
-                        style={{ color: "#384BD3" }}
-                        className="fas fa-folder fa-1x"
-                    ></i>{" "}
-                                        {itm?.folderName}/<b>{itm?.name}</b>
-                  </span>
-
-                                ))}
-                            </ul>
-                        )}
-                        {error && <p className="text-danger">{error}</p>}
+                        <DocumentSearch key={searchKey} siteId={siteId} disabled={isProcessing || !columns.length}
+                            onReset={() => setMatchedId(null)} onLocate={showInFolder} />
                     </div>
 
                     {/* Action Buttons */}
@@ -765,7 +490,7 @@ const Document = ({
                         <div className="col-md-6 col-sm-12 text-end">
                             <Tooltip title="Go Back" arrow>
                                 <ReplyIcon
-                                    onClick={() => navigateToParent(columns.length - 1)}
+                                    onClick={() => navigateToColumn(columns.length - 2)}
                                     style={{
                                         color: "#384BD3",
                                         cursor: "pointer",
@@ -778,7 +503,7 @@ const Document = ({
                         <div className="col-md-6 col-sm-12 text-end">
                             <Tooltip title="Go Back" arrow>
                                 <ReplyIcon
-                                    onClick={() => navigateToParent(columns.length - 1)}
+                                    onClick={() => navigateToColumn(columns.length - 2)}
                                     style={{
                                         color: "#384BD3",
                                         cursor: "pointer",
@@ -893,11 +618,10 @@ const Document = ({
                                             {column.data.map((folder) => (
                                                 <div
                                                     key={folder.id}
-                                                    className={`finder-item d-flex justify-content-between align-items-center ${folder?.selected ? 'bg-warning' : folder.fileCount === 0 ? 'bg-light' : 'bg-white'} ${folder.fileCount === 0 ? 'text-muted' : ''}`}
+                                                    className={`finder-item d-flex justify-content-between align-items-center ${sameId(columns[colIdx + 1]?.id, folder.id) ? 'bg-warning' : folder.fileCount === 0 ? 'bg-light' : 'bg-white'} ${folder.fileCount === 0 ? 'text-muted' : ''}`}
                                                     role="button"
                                                     onClick={() => {
                                                         handleFolderClick(folder, colIdx, true);
-                                                        setCurrentFolderData(folder);
                                                     }}
                                                     style={{
                                                         padding: "8px",
@@ -963,10 +687,11 @@ const Document = ({
                                         column.files?.length > 0 && (
                                             <div className="mt-3">
                                                 <h6 className="text-muted small mb-2">Files</h6>
-                                                {column.files.sort((a, b) => a.name.toLowerCase().localeCompare(b.name.toLowerCase())).map((file) => (
+                                                {[...column.files].sort((a, b) => (a.name || "").localeCompare(b.name || "")).map((file) => (
                                                     <div
                                                         key={file.id}
-                                                        className="finder-item d-flex justify-content-between align-items-center bg-white"
+                                                        ref={sameId(matchedId, file.id) ? matchedRow : null}
+                                                        className={`finder-item d-flex justify-content-between align-items-center ${sameId(matchedId, file.id) ? "site-doc-match" : "bg-white"}`}
                                                         style={{
                                                             padding: "8px",
                                                             borderRadius: "4px",
@@ -974,40 +699,12 @@ const Document = ({
                                                             backgroundColor: "#f8f9fa",
                                                         }}
                                                     >
-                                                        <div className="d-flex align-items-center">
+                                                        <div className="d-flex align-items-center" style={{ minWidth: 0, marginRight: "8px" }}>
                                                             <i
                                                                 className="fas fa-file-alt fa-lg"
                                                                 style={{ color: "#666", marginRight: "10px" }}
                                                             ></i>
-                                                            <a
-                                                                href="#"
-                                                                style={{
-                                                                    textDecoration: "none",
-                                                                    color: "#333",
-                                                                    cursor: "pointer",
-                                                                }}
-                                                                onClick={(e) => {
-                                                                    e.preventDefault();
-                                                                    // Use the same logic as version history eye icon
-                                                                    const fileExtension = file.name.split('.').pop().toLowerCase();
-                                                                    //const supportedExtensions = ['pdf', 'jpg', 'jpeg', 'png', 'dwg'];
-                                                                    const supportedExtensions = ['pdf', 'jpg', 'jpeg', 'png'];
-                                                                    if (supportedExtensions.includes(fileExtension)) {
-                                                                        setSelectedDocument(file);
-                                                                        setIsPdfViewerOpen(true);
-                                                                    } else {
-                                                                        // For unsupported file types, fall back to direct download
-                                                                        const link = document.createElement("a");
-                                                                        link.href = file.downloadFileUrl || file.fileBlobUrl;
-                                                                        link.download = file.name;
-                                                                        link.click();
-                                                                    }
-                                                                }}
-                                                            >
-                                                                <Tooltip title={file?.note} arrow>
-                                                                    {file.name}
-                                                                </Tooltip>
-                                                            </a>
+                                                            <DocumentLinks file={file} />
                                                         </div>
 
                                                         {isManagerAdminLogin(loggedInUserData) && (
@@ -1120,15 +817,11 @@ const Document = ({
 };
 
 const mapStateToProps = (state) => ({
-    rootFolder: state.site.rootFolder,
-    subfolderFiles: state.site.subfolderFiles,
     siteSelectedForGlobal: state.site.siteSelectedForGlobal,
     loggedInUserData: state.site.loggedInUserData,
 });
 
 export default connect(mapStateToProps, {
-    getDocumentsRootFolder,
-    getSubFilesAndFolder,
     deleteFile,
     setLoader,
-})(Document);
+})(props => <Document key={props.siteSelectedForGlobal?.siteId} {...props} />);

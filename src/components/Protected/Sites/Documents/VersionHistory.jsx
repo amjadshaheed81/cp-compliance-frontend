@@ -1,15 +1,11 @@
 import React, { useEffect, useState } from "react";
 import {
   Button,
-  Modal,
-  Typography,
-  Box,
   Dialog,
   DialogTitle,
   DialogContent,
   DialogActions,
 } from "@mui/material";
-import TextSnippetOutlinedIcon from "@mui/icons-material/TextSnippetOutlined";
 import { get, put, uploadNewVersion } from "../../../../api";
 import { toast } from "react-toastify";
 import moment from "moment";
@@ -17,7 +13,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import { useForm } from "react-hook-form";
 import { Validation } from "../../../../Constant/Validation";
 import { InputError } from "../../../common/InputError";
-import PdfViewer from "./PdfViewer";
+import DocumentLinks from "./DocumentLinks";
 import { connect } from "react-redux";
 
 const VersionHistory = ({
@@ -29,13 +25,9 @@ const VersionHistory = ({
   refresh,
   isVersionModeEdit,
 }) => {
-  const [open, setOpen] = useState([]);
   const [fileVerions, setFileVerions] = useState([]);
-  const handleOpen = () => setVersionHistory(true);
   const handleClose = () => setVersionHistory(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [showPdfModal, setShowPdfModal] = useState(false);
-  const [selectedDocument, setSelectedDocument] = useState(null);
   const {
     register,
     formState: { errors },
@@ -43,22 +35,21 @@ const VersionHistory = ({
     setValue,
   } = useForm({});
   useEffect(() => {
-    getVerions();
-  }, []);
-  const getVerions = async () => {
-    try {
-      setIsLoading(true);
-      const versions = await get(`/api/document/file/${fileId}/history`);
+    let active = true;
+    setIsLoading(true);
+    setFileVerions([]);
+    get(`/api/document/file/${fileId}/history`).then(versions => {
+      if (!active) return;
       setFileVerions(versions?.files || []);
       setValue("folder", versions?.files?.[0]?.folderName);
       setValue("name", versions?.files?.[0]?.name?.split(".")?.[0]);
-      setIsLoading(false);
-    } catch (e) {
-      setIsLoading(false);
-      toast.error("Something went wrong while fetching file verions.");
-      setFileVerions([]);
-    }
-  };
+    }).catch(() => {
+      if (active) toast.error("Could not load document versions.");
+    }).finally(() => {
+      if (active) setIsLoading(false);
+    });
+    return () => { active = false; };
+  }, [fileId, setValue]);
   const checkAndAddExpiryCalenderEvent = async (data, folderId) => {
     const body = {
       siteId: siteSelectedForGlobal?.siteId,
@@ -154,15 +145,7 @@ const VersionHistory = ({
   };
   return (
     <>
-      {showPdfModal && (
-        <PdfViewer
-          showPdfModal={showPdfModal}
-          setShowPdfModal={setShowPdfModal}
-          documentFile={selectedDocument}
-        />
-      )}
-      <Button onClick={handleOpen}>Version History</Button>
-      <Dialog open={open} maxWidth="lg" fullWidth onClose={handleClose}>
+      <Dialog open={Boolean(versionHistory)} maxWidth="lg" fullWidth onClose={handleClose}>
         <form
           className="container-fluid"
           onSubmit={handleSubmit(handleVersionSubmit)}
@@ -294,21 +277,8 @@ autoComplete="off"
                   )}
                   {!isLoading &&
                     fileVerions?.map((file) => (
-                      <tr>
-                        <div>
-                          <button
-                            onClick={(e) => {
-                              e?.preventDefault();
-                              setShowPdfModal(true);
-                              setSelectedDocument(file);
-                            }}
-                          >
-                            <TextSnippetOutlinedIcon
-                              style={{ color: "#384BD3" }}
-                            />
-                            <span className="p-3 cursor">{file?.name}</span>
-                          </button>
-                        </div>
+                      <tr key={file.fileVersion}>
+                        <td><DocumentLinks file={file} showActions={false} /></td>
                         <td>{file?.fileVersion ? file?.fileVersion : "--"}</td>
                         <td>
                           {file?.uploaderUserName
@@ -326,20 +296,7 @@ autoComplete="off"
                             : "--"}
                         </td>
                         <td>
-                          <button
-                            className="btn btn-sm boder-less"
-                            onClick={(e) => {
-                              e?.preventDefault();
-                              setShowPdfModal(true);
-                              setSelectedDocument(file);
-                            }}
-                          >
-                            <i
-                              className="fa fa-eye fa-2x"
-                              aria-hidden="true"
-                              size="md"
-                            ></i>
-                          </button>
+                          <DocumentLinks file={file} showName={false} />
                         </td>
                       </tr>
                     ))}

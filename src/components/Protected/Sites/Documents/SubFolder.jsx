@@ -1,14 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import CreateNewFolderIcon from "@mui/icons-material/CreateNewFolder";
 import FolderCopyIcon from "@mui/icons-material/FolderCopy";
 import NoteAddIcon from "@mui/icons-material/NoteAdd";
-import TextSnippetOutlinedIcon from "@mui/icons-material/TextSnippetOutlined";
 import FolderOpenIcon from "@mui/icons-material/FolderOpen";
 import FolderSharedOutlinedIcon from '@mui/icons-material/FolderSharedOutlined';
 
-import Bookmark from "@mui/icons-material/Bookmark";
-import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import moment from "moment";
 import ReplyIcon from "@mui/icons-material/Reply";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -19,13 +16,9 @@ import MoveDown from "@mui/icons-material/MoveDown";
 import Edit from "@mui/icons-material/Edit";
 
 import Breadcrumbs from "@mui/material/Breadcrumbs";
-import Typography from "@mui/material/Typography";
 import Link from "@mui/material/Link";
-import Stack from "@mui/material/Stack";
 import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import {
-  getDocumentsRootFolder,
-  getSubFilesAndFolder,
   deleteFile,
 } from "../../../../store/thunk/site";
 import { toast } from "react-toastify";
@@ -39,20 +32,17 @@ import VersionHistory from "./VersionHistory";
 import CreateFolder from "./CreateFolder";
 import { del, get, put } from "../../../../api";
 import Swal from "sweetalert2";
-import { Chip, Tooltip } from "@mui/material";
+import { Tooltip } from "@mui/material";
 import { isAdminLogin, isManagerAdminLogin } from "../../../../utils/isManagerAdminLogin";
-import PdfViewer from "./PdfViewer";
+import DocumentLinks from "./DocumentLinks";
+import DocumentSearch, { sameId, useMatchedRow } from "./DocumentSearch";
 import CopyModal from "./CopyModal";
 import MoveModal from "./MoveModal";
 import EditDocument from "./EditDocument";
-import { blueGrey } from "@mui/material/colors";
 
 const SubFolder = ({
   deleteFile,
   siteSelectedForGlobal,
-  getDocumentsRootFolder,
-  getSubFilesAndFolder,
-  subfolderFiles,
   loggedInUserData,
 }) => {
   const [searchParams] = useSearchParams();
@@ -67,36 +57,24 @@ const SubFolder = ({
   const [showMoveModal, setShowMoveModal] = useState(false);
   const [showEditDocumentModal, setEditDocumentModal] = useState(false);
   const [isVersionModeEdit, setIsVersionModeEdit] = useState(false);
-  const [showPdfModal, setShowPdfModal] = useState(false);
-  const [selectedDocument, setSelectedDocument] = useState(null);
-  const [fileList, setFileList] = useState([]);
-  const [error, setError] = useState("");
   const [folderId2, setFolderId2] = useState();
-  const [folder2, setFolder2] = useState();
 
   const [folderData, setfolder] = useState();
   const [fileId, setFileId] = useState();
   const [previousFolderId, setPreviousFolderId] = useState([]);
-  const [tags, settags] = useState({});
-  const [tagindex, settagindex] = useState(null);
   const [selectedFileForCopy, setSelectedFileForCopy] = useState();
-  const searchDocument = async (e) => {
-    const value = e?.target?.value;
-    if (value && value.length > 0) {
-      const url = `/api/document/file/search?q=${value}&siteId=${siteSelectedForGlobal?.siteId}`;
-      try {
-        const response = await get(url);
-        setFileList(response);
-        // if (!response.includes(null)) {
-        //     setFileList(response);
-        // }
-        // else setError("No Sites found. Please check the input");
-      } catch (e) {
-        setError("No Sites found. Please check the input");
-      }
-    } else {
-      setFileList([]);
-    }
+  const siteId = siteSelectedForGlobal?.siteId;
+  const [subfolderFiles, setSubfolderFiles] = useState(null);
+  const [matchedId, setMatchedId] = useState(null);
+  const matchedRow = useMatchedRow(matchedId);
+  const sequence = useRef({ id: 0 }).current;
+  const location = useLocation();
+
+  const showInFolder = (file) => {
+    if (!file.folderId || !file.id) throw new Error("Missing document");
+    navigate("/subfolder/?id=" + encodeURIComponent(file.folderId), {
+      state: { siteId, match: file.id },
+    });
   };
 
   const navigate2 = () => {
@@ -108,48 +86,41 @@ const SubFolder = ({
     }
   };
 
-  useEffect(() => {
-    if (subfolderFiles) {
-      updateFolderList();
-    }
-  }, [subfolderFiles]);
-
-  const updateFolderList = async () => {
-    const foldersList = [];
-    if (subfolderFiles) {
-      foldersList.push({
-        id: subfolderFiles?.document?.id,
-        name: subfolderFiles?.document?.name,
-        isParent: false,
-      });
-      let parentFolderId = subfolderFiles?.document?.parentFolderId;
-      for (let i = 0; i < 10; i = i + 1) {
-        if (parentFolderId !== null) {
-          const url = `/api/document/parent/${parentFolderId}/folders?siteId=${siteSelectedForGlobal?.siteId}`;
-          const response = await get(url);
-          parentFolderId = response?.document?.parentFolderId;
-          foldersList.push({
-            id: response?.document?.id,
-            name: response?.document?.name,
-            isParent: parentFolderId === null,
-            sharedFolder: response?.document?.sharedFolder,
-          });
-          if (parentFolderId === null) {
-            break;
-          }
+  const refreshFolder = useCallback(async (match) => {
+    const request = ++sequence.id;
+    if (!folderId || !siteId) return;
+    const folders = [];
+    const seen = new Set();
+    let id = folderId;
+    try {
+      while (id != null) {
+        if (seen.has(String(id))) throw new Error("Invalid folder path");
+        seen.add(String(id));
+        const response = await get(`/api/document/parent/${encodeURIComponent(id)}/folders?siteId=${siteId}`);
+        if (request !== sequence.id) return;
+        const folder = response?.document;
+        if (!sameId(folder?.id, id)) throw new Error("Folder unavailable");
+        if (!folders.length) {
+          setSubfolderFiles(response);
+          const found = folder.files?.find(file => sameId(file.id, match));
+          setMatchedId(found?.id);
+          if (match && !found) toast.error("Document no longer in this folder. Please search again.");
         }
+        folders.push({ id, name: folder.name, isParent: folder.parentFolderId == null,
+          sharedFolder: folder.sharedFolder });
+        id = folder.parentFolderId;
       }
-      setPreviousFolderId(foldersList.reverse());
+      setPreviousFolderId(folders.reverse());
+    } catch {
+      if (request === sequence.id) toast.error("Could not load this folder. Please try again.");
     }
-  };
+  }, [folderId, siteId, sequence]);
 
-  const addStack = (id, name) => {
-    const idx = previousFolderId.findIndex((i) => i.id === id);
-    if (idx < 0) {
-      previousFolderId.push({ id, name });
-      //setPreviousFolderId(previousFolderId);
-    }
-  };
+  useEffect(() => {
+    refreshFolder(sameId(location.state?.siteId, siteId) ? location.state.match : null);
+    return () => { sequence.id++; };
+  }, [refreshFolder, siteId, location.state, sequence]);
+
   const deleteFile2 = async (id) => {
     Swal.fire({
       title: `Do you want to delete file ?`,
@@ -160,7 +131,7 @@ const SubFolder = ({
     }).then(async (result) => {
       if (result.isConfirmed) {
         await deleteFile(id);
-        getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+        refreshFolder();
         toast.success("File deleted succesfully!!");
       } else if (result.isDenied) {
         // Swal.fire("Changes are not saved", "", "info");
@@ -172,12 +143,6 @@ const SubFolder = ({
     navigate(`/subfolder/?id=${id}`);
   };
 
-  useEffect(() => {
-    getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
-    if (previousFolderId.length === 0) {
-      //setPreviousFolderId([{ id: folderId, name: subfolderFiles?.document?.name }])
-    }
-  }, [folderId]);
   return (
     <>
       <Header />
@@ -191,15 +156,8 @@ const SubFolder = ({
             //fileId={file?.id}
             fileId={fileId}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
-          />
-        )}
-        {showPdfModal && (
-          <PdfViewer
-            showPdfModal={showPdfModal}
-            setShowPdfModal={setShowPdfModal}
-            documentFile={selectedDocument}
           />
         )}
         {showCopyModal && (
@@ -208,7 +166,7 @@ const SubFolder = ({
             setShowCopyModal={setShowCopyModal}
             selectedFileForCopy={selectedFileForCopy}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -218,7 +176,7 @@ const SubFolder = ({
             setShowMoveModal={setShowMoveModal}
             selectedFileForCopy={selectedFileForCopy}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -228,7 +186,7 @@ const SubFolder = ({
             setEditDocumentModal={setEditDocumentModal}
             selectedFile={selectedFileForCopy}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -240,7 +198,7 @@ const SubFolder = ({
             folderId={folderId2}
             folder2={subfolderFiles?.document}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -258,7 +216,7 @@ const SubFolder = ({
             uploaderUserId={loggedInUserData?.id}
             reviewerUserId={loggedInUserData?.id}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -273,7 +231,7 @@ const SubFolder = ({
             folder={folderData}
             setBulkUploadModal={setBulkUploadModal}
             refresh={() => {
-              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+              refreshFolder();
             }}
           />
         )}
@@ -320,62 +278,7 @@ const SubFolder = ({
         </Breadcrumbs>
         <div className="row mt-4 mb-4">
           <div className="col-md-6 col-sm-12">
-            <i
-              style={{
-                position: "absolute",
-                color: "lightgrey",
-                paddingLeft: "1.5rem",
-              }}
-              className="fas fa-search p-3"
-            ></i>
-            <input
-              type="text"
-autoComplete="off"
-          readOnly
-          onFocus={(e) => e.target.removeAttribute("readonly")}
-              style={{ textAlign: "justify", paddingLeft: "2rem" }}
-              className="form-control m-2"
-              id="search"
-              name="search"
-              placeholder="Search for Document"
-              onChange={searchDocument}
-              onKeyDown={(event) => {
-                if (event.key === "Tab") {
-                  setFileList([]);
-                }
-              }}
-            />
-            {fileList && (
-              <ul
-                className="fileSearchResult fileSearchResultSite w-100"
-                style={{
-                  display: fileList ? "block" : "none",
-                }}
-              >
-                {/* <p>{fileList}</p> */}
-                {fileList?.files?.map((itm) => {
-                  <p>{itm}</p>;
-                  return (
-                    <a
-                      href={itm.downloadFileUrl || itm.fileBlobUrl}
-                      target="_blank"
-                      download={itm.name}
-                      key={itm?.id}
-                      onClick={() => setFileList([])}
-                    >
-                      <span>
-                        <i
-                          style={{ color: "#384BD3" }}
-                          className="fas fa-folder fa-1x cursor"
-                        ></i>{" "}
-                        {itm?.folderName}/<b>{itm?.name}</b>
-                      </span>
-                    </a>
-                  );
-                })}
-              </ul>
-            )}
-            {error && <p>{error}</p>}
+            <DocumentSearch siteId={siteId} onReset={() => setMatchedId(null)} onLocate={showInFolder} />
           </div>
         </div>
         <div className="table-responsive w-100">
@@ -463,58 +366,22 @@ autoComplete="off"
                             style={{ color: "#384BD3" }}
                             onClick={() => {
                               navigateToSubFolder(folder?.id);
-                              addStack(folder?.id, folder?.name);
                             }}
                           />}
                           {folder?.sharedFolder && <FolderSharedOutlinedIcon
                           style={{ color: "#384BD3" }}
                           onClick={() => {
                             navigateToSubFolder(folder?.id);
-                            addStack(folder?.id, folder?.name);
                           }}
                         />}
                           <span
                             className="p-3 cursor"
                             onClick={() => {
                               navigateToSubFolder(folder?.id);
-                              addStack(folder?.id, folder?.name);
                             }}
                           >
                             {folder?.name} <span style={{color: 'blue'}}>(Files : {folder?.fileCount})</span>
                           </span>
-                          {/* &nbsp; &nbsp;{tags[i] && <Chip 
-                            label={tags[i]}
-                            color="primary"
-                            //variant="outlined"
-                            onDelete={()=> {
-                              const tag = {...tags};
-                              delete tag[i];
-                              settags(tag);
-                            }}
-                          />}
-                          {!tags[i] &&
-                          <Tooltip title={`Add tag`} arrow>
-                          <Bookmark
-                            onClick={() => {
-                              settagindex(i);
-                            }}
-                            style={{ color: "384bd3", cursor: "pointer" }}
-                          />
-                        </Tooltip>
-                          }
-                          {tagindex === i && !tags[i] && <input type="text"
-autoComplete="off"
-          readOnly
-          onFocus={(e) => e.target.removeAttribute("readonly")} 
-                          placeholder="Add tag"
-                          onKeyDown={(e)=>{
-                            if (e.key === 'Enter') {
-                            const tag = {...tags};
-                            tag[i]= e.target.value;
-                            settags(tag);
-                            settagindex(null);
-                            }
-                          }}/>} */}
                         </div>
                       </td>
                       <td>--</td>
@@ -529,7 +396,6 @@ autoComplete="off"
                                 onClick={() => {
                                   setShowFolderModal(true);
                                   setFolderId2(folder?.id);
-                                  setFolder2(folder);
                                 }}
                                 style={{ color: "384bd3", cursor: "pointer" }}
                               />
@@ -570,7 +436,7 @@ autoComplete="off"
                                             const url = `/api/document/folder/${folder?.id}/delete`;
                                             const res = await del(url);
                                             if (res?.status === 200) {
-                                              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+                                              refreshFolder();
                                               toast.success(
                                                 `${folder?.name} has been deleted successully`
                                               );
@@ -621,7 +487,7 @@ autoComplete="off"
                                               toast.success(
                                                 `${folder?.name} has been updated successully`
                                               );
-                                              getSubFilesAndFolder(folderId, siteSelectedForGlobal?.siteId);
+                                              refreshFolder();
                                             } else {
                                               toast.error(
                                                 "Something went wrong while updating document. Please try again!"
@@ -654,27 +520,10 @@ autoComplete="off"
               })}
               {subfolderFiles?.document?.files?.map((file) => {
                 return (
-                  <>
-                    <tr>
-                      <td>
-                        <div>
-                          &nbsp;&nbsp;
-                          <Tooltip title={file?.note} arrow>
-                          <button
-                            onClick={(e) => {
-                              e?.preventDefault();
-                              setShowPdfModal(true);
-                              setSelectedDocument(file);
-                            }}
-                          >
-                            <TextSnippetOutlinedIcon
-                              style={{ color: "#384BD3" }}
-                            />
-                            <span className="p-3 cursor">{file?.name}</span>
-                          </button>
-                          </Tooltip>
-                        </div>
-                      </td>
+                  <React.Fragment key={file.id}>
+                    <tr className={sameId(matchedId, file.id) ? "site-doc-match" : ""}
+                        ref={sameId(matchedId, file.id) ? matchedRow : null}>
+                      <td><DocumentLinks file={file} /></td>
                       <td>{file?.uploaderUserName}</td>
                       <td>
                         {file?.issueDate
@@ -747,7 +596,7 @@ autoComplete="off"
                         )}
                       </td>
                     </tr>
-                  </>
+                  </React.Fragment>
                 );
               })}
             </tbody>
@@ -759,13 +608,14 @@ autoComplete="off"
 };
 
 const mapStateToProps = (state) => ({
-  rootFolder: state.site.rootFolder,
-  subfolderFiles: state.site.subfolderFiles,
   loggedInUserData: state.site.loggedInUserData,
   siteSelectedForGlobal: state.site.siteSelectedForGlobal,
 });
+function ScopedSubFolder(props) {
+  const location = useLocation();
+  return <SubFolder key={String(props.siteSelectedForGlobal?.siteId) + ":" + location.key} {...props} />;
+}
+
 export default connect(mapStateToProps, {
   deleteFile,
-  getDocumentsRootFolder,
-  getSubFilesAndFolder,
-})(SubFolder);
+})(ScopedSubFolder);
