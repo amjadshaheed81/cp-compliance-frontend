@@ -1098,7 +1098,7 @@ const UpdateAsset = ({
                                             <div className="row">
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="assetName">Asset Name</label>
+                                                        <label htmlFor="assetName">Asset Name</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1127,7 +1127,7 @@ const UpdateAsset = ({
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="manufacturer">Manufacturer</label>
+                                                        <label htmlFor="manufacturer">Manufacturer</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1146,7 +1146,7 @@ const UpdateAsset = ({
 
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="relatedAssetId">Related Asset</label>
+                                                        <label htmlFor="relatedAssetId">Related Asset</label>
                                                         <Autocomplete
                                                             multiple
                                                             onChange={(event, newValue) => {
@@ -1181,7 +1181,7 @@ const UpdateAsset = ({
                                                 </div>
 
                                                 {/* <div className="col-md-6">
-                          <label for="folder">Folder</label>
+                          <label htmlFor="folder">Folder</label>
                           <select
                             name="folderId"
                             className="form-control form-select"
@@ -1201,7 +1201,7 @@ const UpdateAsset = ({
 
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="model">Model</label>
+                                                        <label htmlFor="model">Model</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1220,7 +1220,7 @@ const UpdateAsset = ({
 
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="serialNumber">Serial Number</label>
+                                                        <label htmlFor="serialNumber">Serial Number</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1238,7 +1238,7 @@ const UpdateAsset = ({
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="powerOutput">Power Output(KW)</label>
+                                                        <label htmlFor="powerOutput">Power Output(KW)</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1256,7 +1256,7 @@ const UpdateAsset = ({
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="damperSize">Damper Size(mm)</label>
+                                                        <label htmlFor="damperSize">Damper Size(mm)</label>
                                                         <input
                                                             type="number"
                                                             min="0"
@@ -1275,7 +1275,7 @@ const UpdateAsset = ({
                                                     </div>
                                                 </div>
                                                 <div className="col-md-6 mt-2">
-                                                    <label for="category">Category</label>
+                                                    <label htmlFor="category">Category</label>
                                                     <select
                                                         name="category"
                                                         className="form-control form-select"
@@ -1310,7 +1310,7 @@ const UpdateAsset = ({
                                                     )}
                                                 </div>
                                                 <div className="col-md-6 mt-2">
-                                                    <label for="subCategory">Sub Category 1</label>
+                                                    <label htmlFor="subCategory">Sub Category 1</label>
                                                     <select
                                                         name="subCategory"
                                                         className="form-control form-select"
@@ -1342,7 +1342,7 @@ const UpdateAsset = ({
                                                     </select>
                                                 </div>
                                                 <div className="col-md-6 mt-2">
-                                                    <label for="subCategory2">Sub Category 2</label>
+                                                    <label htmlFor="subCategory2">Sub Category 2</label>
                                                     <select
                                                         name="subCategory2"
                                                         className="form-control form-select"
@@ -1374,7 +1374,7 @@ const UpdateAsset = ({
                                                     </select>
                                                 </div>
                                                 <div className="col-md-6 mt-2">
-                                                    <label for="subCategory3">Sub Category 3</label>
+                                                    <label htmlFor="subCategory3">Sub Category 3</label>
                                                     <select
                                                         name="subCategory3"
                                                         className="form-control form-select"
@@ -1404,7 +1404,7 @@ const UpdateAsset = ({
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="model">Device Id</label>
+                                                        <label htmlFor="model">Device Id</label>
                                                         <input
                                                             type="text"
                                                             autoComplete="off"
@@ -1432,7 +1432,7 @@ const UpdateAsset = ({
                                                             {...register("patItem")}
                                                         />
                                                         &nbsp;&nbsp;
-                                                        <label for="patItem">
+                                                        <label htmlFor="patItem">
                                                             PAT item (fill PAT details below)
                                                         </label>
                                                     </div>
@@ -1446,7 +1446,7 @@ const UpdateAsset = ({
                                                             {...register("pfpItem")}
                                                         />
                                                         &nbsp;&nbsp;
-                                                        <label for="pfpItem">
+                                                        <label htmlFor="pfpItem">
                                                             Passive fire schedule required (fill PFS details
                                                             below below)
                                                         </label>
@@ -1461,7 +1461,7 @@ const UpdateAsset = ({
                                                             {...register("doorItem")}
                                                         />
                                                         &nbsp;&nbsp;
-                                                        <label for="doorItem">
+                                                        <label htmlFor="doorItem">
                                                             Door Assets (fill Door assets details below below)
                                                         </label>
                                                     </div>
@@ -1830,7 +1830,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="supplier">Supplier</label>
+                                                <label htmlFor="supplier">Supplier</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -1863,7 +1863,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="transactionId">Transaction ID</label>
+                                                <label htmlFor="transactionId">Transaction ID</label>
                                                 <input
                                                     type="number"
                                                     min={0}
@@ -1889,7 +1889,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="cost">Cost</label>
+                                                <label htmlFor="cost">Cost</label>
                                                 <input
                                                     type="number"
                                                     step="0.01"
@@ -1920,7 +1920,7 @@ const UpdateAsset = ({
 
                                         <div className="col-md-8">
                                             <div className="form-group mt-2">
-                                                <label for="purchaseInvoice">Invoice</label>
+                                                <label htmlFor="purchaseInvoice">Invoice</label>
                                                 <input
                                                     type="file"
                                                     className="form-control"
@@ -1961,7 +1961,7 @@ const UpdateAsset = ({
                                 <form onSubmit={locationForm.handleSubmit(submitLocationForm)}>
                                     <div className="row">
                                         <div className="col-md-4">
-                                            <label for="position">Interior/Exterior</label>
+                                            <label htmlFor="position">Interior/Exterior</label>
                                             <select
                                                 name="position"
                                                 className="form-control form-select"
@@ -2032,7 +2032,7 @@ const UpdateAsset = ({
                                             </select>
                                         </div>
                                         <div className="col-md-4">
-                                            <label for="room">Room</label>
+                                            <label htmlFor="room">Room</label>
                                             <select
                                                 name="room"
                                                 className="form-control form-select"
@@ -2472,7 +2472,7 @@ const UpdateAsset = ({
                                     <div className="row">
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="product">Product Name</label>
+                                                <label htmlFor="product">Product Name</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -2506,7 +2506,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="access">Access/Position</label>
+                                                <label htmlFor="access">Access/Position</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -2539,7 +2539,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="material">Material</label>
+                                                <label htmlFor="material">Material</label>
                                                 <select
                                                     name="material"
                                                     className="form-control form-select"
@@ -2575,7 +2575,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="service">Service</label>
+                                                <label htmlFor="service">Service</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -2609,7 +2609,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="dimension">Dimension</label>
+                                                <label htmlFor="dimension">Dimension</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -2643,7 +2643,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="quantity">Quantity</label>
+                                                <label htmlFor="quantity">Quantity</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"
@@ -2677,7 +2677,7 @@ const UpdateAsset = ({
                                         </div>
                                         <div className="col-md-4">
                                             <div className="form-group mt-2">
-                                                <label for="area">Area (in sq m)</label>
+                                                <label htmlFor="area">Area (in sq m)</label>
                                                 <input
                                                     type="text"
                                                     autoComplete="off"

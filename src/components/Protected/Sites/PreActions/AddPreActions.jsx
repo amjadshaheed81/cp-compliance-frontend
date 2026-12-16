@@ -107,7 +107,7 @@ const AddPreActions = ({
                   <div className="col-md-8">
                     <div className="row">
                       <div className="col-md-6">
-                        <label for="category">Internal/External</label>
+                        <label htmlFor="category">Internal/External</label>
                         <select
                           name="category"
                           className="form-control form-select"
@@ -139,7 +139,7 @@ const AddPreActions = ({
                       </div>
                       <div className="col-md-6">
                         <div className="form-group mt-2">
-                          <label for="floor">Floor</label>
+                          <label htmlFor="floor">Floor</label>
                           <select
                             name="floor"
                             className="form-control form-select"
@@ -173,7 +173,7 @@ const AddPreActions = ({
 
                       <div className="col-md-6">
                         <div className="form-group mt-2">
-                          <label for="room">Room</label>
+                          <label htmlFor="room">Room</label>
                           <select
                             name="room"
                             className="form-control form-select"

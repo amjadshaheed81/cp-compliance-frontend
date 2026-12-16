@@ -110,7 +110,7 @@ const UpdateSiteLayout = ({
             <div className="row">
               <div className="col-md-3 mt-2">
                 <div className="form-group">
-                  <label for="summary">Node Name</label>
+                  <label htmlFor="summary">Node Name</label>
                   <input
                     type="text"
 autoComplete="off"

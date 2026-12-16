@@ -86,7 +86,7 @@ const EditDocument = ({
                         <div className="row" style={{ height: "auto" }}>
                             <div className="col-md-6">
                                 <div className="form-group mt-2">
-                                    <label for="assetName">File Name</label>
+                                    <label htmlFor="assetName">File Name</label>
                                     <input
                                         type="text"
                                         autoComplete="off"
@@ -102,7 +102,7 @@ const EditDocument = ({
                             </div>
                             <div className="col-md-6">
                                 <div className="form-group mt-2">
-                                    <label for="assetName">Issue Date</label>
+                                    <label htmlFor="assetName">Issue Date</label>
                                     <input
                                         type="date"
                                         className="form-control"
@@ -115,7 +115,7 @@ const EditDocument = ({
                             </div>
                             <div className="col-md-6">
                                 <div className="form-group mt-2">
-                                    <label for="assetName">Expiry Date</label>
+                                    <label htmlFor="assetName">Expiry Date</label>
                                     <input
                                         type="date"
                                         className="form-control"
@@ -128,7 +128,7 @@ const EditDocument = ({
                             </div>
                             <div className="col-md-6">
                                 <div className="form-group mt-2">
-                                    <label for="assetName">Note</label>
+                                    <label htmlFor="assetName">Note</label>
                                     <input
                                         type="textarea"
                                         className="form-control"

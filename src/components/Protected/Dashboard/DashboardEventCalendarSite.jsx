@@ -107,30 +107,30 @@ const DashboardEventCalendar = ({loggedInUserData, siteSelectedForGlobal}) => {
           {title?.map((itm, index) => (
             <>
            <Tooltip title={itm?.type?.includes("Appointment")? `${itm?.label} - ${getUserName(itm)} - Timing : ${itm?.data?.startTime} - : ${itm?.data?.endTime}` : itm?.label} arrow>
-           {/* <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-primary">{itm?.label}</span></p> */}
+           {/* <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-primary">{itm?.label}</span></p> */}
            {itm?.type?.includes("Audit") && (
-             <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-primary" >{itm?.type}</span></p>
+             <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-primary" >{itm?.type}</span></p>
            )}
            {itm?.type?.includes("Assessment") && (
-             <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-dark" >{itm?.type}</span></p>
+             <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-dark" >{itm?.type}</span></p>
            )}
            {itm?.type?.includes("Inspection") && (
-             <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-success" >{itm?.type}</span></p>
+             <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-success" >{itm?.type}</span></p>
            )}
            {itm?.type?.includes("Survey") && (
-             <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-danger" >{itm?.type}</span></p> 
+             <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-danger" >{itm?.type}</span></p> 
            )}
            {itm?.type?.includes("Asbestos") && (
-            <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-warning text-dark" >{itm?.type}</span></p> 
+            <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-warning text-dark" >{itm?.type}</span></p> 
            )}
            {itm?.type?.includes("Document") && (
-            <p onClick={()=>{navigateTo(itm?.section)}}><span class="badge bg-info" >{itm?.type}</span></p> 
+            <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-info" >{itm?.type}</span></p> 
            )}
            {itm?.type?.includes("Contract") && (
-              <p onClick={()=>{navigateTo(itm?.section)}}> <span class="badge bg-info" >{itm?.type}</span></p> 
+              <p onClick={()=>{navigateTo(itm?.section)}}> <span className="badge bg-info" >{itm?.type}</span></p> 
               )}
            {itm?.type?.includes("Appointment") && (
-                  <p><span class="badge bg-info" >{itm?.type}</span></p>
+                  <p><span className="badge bg-info" >{itm?.type}</span></p>
                 )}
 
 

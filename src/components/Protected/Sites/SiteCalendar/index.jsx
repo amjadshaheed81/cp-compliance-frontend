@@ -223,12 +223,12 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                 <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-info" >{truncateString(itm?.type, 15)}</span></p>
               )}
              {itm?.type?.includes("Appointment") &&  itm?.data?.section === "accepted" && (
-                  <p><span class="badge bg-info" >{itm?.type}</span></p>
+                  <p><span className="badge bg-info" >{itm?.type}</span></p>
                 )}
 
 {itm?.type?.includes("Appointment") &&  (itm?.data?.section === "proposed" || itm?.data?.section === "dismissed") && (
                   <p onClick={() => { setCurrentInvite(itm?.data);
-                    setOpenInvite(true); }}><span class="badge bg-danger" >{itm?.type}</span></p>
+                    setOpenInvite(true); }}><span className="badge bg-danger" >{itm?.type}</span></p>
                 )}
             </Tooltip>
           ))}
@@ -496,12 +496,12 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                       right: "2rem",
                     }}
                   >
-                    <span class="badge bg-primary">{todayEvents.length}</span>
+                    <span className="badge bg-primary">{todayEvents.length}</span>
                   </span>
                 </p>
-                <ul class="list-group">
+                <ul className="list-group">
                 {todayEvents.map(e => (
-                  <li class="list-group-item text-primary">
+                  <li className="list-group-item text-primary">
                     {e.shortText}
                   </li>
                   ))
@@ -510,29 +510,29 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
               </div>
               <div className="mt-4">
                 <p className="h6">Event Type</p>
-                <ul class="list-group">
-                  <li class="list-group-item">
-                    <span class="badge bg-primary">Audit</span>
+                <ul className="list-group">
+                  <li className="list-group-item">
+                    <span className="badge bg-primary">Audit</span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-dark">Assessment</span>
+                  <li className="list-group-item">
+                    <span className="badge bg-dark">Assessment</span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-success">Inspection</span>
+                  <li className="list-group-item">
+                    <span className="badge bg-success">Inspection</span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-danger">Water Survey</span>
+                  <li className="list-group-item">
+                    <span className="badge bg-danger">Water Survey</span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-warning text-dark">
+                  <li className="list-group-item">
+                    <span className="badge bg-warning text-dark">
                       Asbestos Survey
                     </span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-info">PAT Testing</span>
+                  <li className="list-group-item">
+                    <span className="badge bg-info">PAT Testing</span>
                   </li>
-                  <li class="list-group-item">
-                    <span class="badge bg-info">Appointment</span>
+                  <li className="list-group-item">
+                    <span className="badge bg-info">Appointment</span>
                   </li>
                 </ul>
               </div>

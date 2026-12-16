@@ -301,7 +301,9 @@ const StatutoryRegister = ({
   } = useForm({});
   const [searchTerm, setSearchTerm] = useState({});
   useEffect(() => {
-    if (loggedInUserData?.accountScope === "PLATFORM" && !searchTerm?.id) return;
+    // Only save after the user clicks save on a row. On first load searchTerm
+    // is empty, and sending it made an empty PUT to statutoryRegister/manage.
+    if (!searchTerm?.id) return;
     updateResidence();
   }, [searchTerm]);
   const updateResidence = async () => {
@@ -665,7 +667,7 @@ const StatutoryRegister = ({
             header={"Statutory Register"}
             page={"Statutory Register"}
           />
-          <div class="card card-body">
+          <div className="card card-body">
             <div className="pt-2 bd-highlight ">
               <div className="row" style={{ height: "auto" }}>
                 <div className="col border-end">
@@ -675,7 +677,7 @@ const StatutoryRegister = ({
                     </div>
                     <div className="col-md-8">
                       <span>Duties Identified</span>
-                      <p class="fw-bold fs-3">
+                      <p className="fw-bold fs-3">
                         {getDutiesIdentified(statutory)}
                       </p>
                     </div>
@@ -688,7 +690,7 @@ const StatutoryRegister = ({
                     </div>
                     <div className="col-md-8">
                       <span>Duties Met</span>
-                      <p class="fw-bold fs-3">{getDutiesMet(statutory)}</p>
+                      <p className="fw-bold fs-3">{getDutiesMet(statutory)}</p>
                     </div>
                   </div>
                 </div>
@@ -699,7 +701,7 @@ const StatutoryRegister = ({
                     </div>
                     <div className="col-md-8">
                       <span>Duties Not Met</span>
-                      <p class="fw-bold fs-3">{dutiesIdentified - dutiesMet}</p>
+                      <p className="fw-bold fs-3">{dutiesIdentified - dutiesMet}</p>
                     </div>
                   </div>
                 </div>
@@ -1042,7 +1044,7 @@ autoComplete="off"
                                 }}>
                               <label
                                     id="upload-file"
-                                    class="text-decoration-underline"
+                                    className="text-decoration-underline"
                                     onClick={() => {
                                       setFolder(item);
                                       setShowTagDocumentModal(true);
@@ -1090,7 +1092,7 @@ autoComplete="off"
                                 >
                                   <label
                                     id="upload-file"
-                                    class="text-decoration-underline"
+                                    className="text-decoration-underline"
                                     onClick={() => {
                                       setFolder(item);
                                       setShowModal(true);

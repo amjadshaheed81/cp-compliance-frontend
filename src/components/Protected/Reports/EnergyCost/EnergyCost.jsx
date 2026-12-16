@@ -494,7 +494,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
             {!bulkCategory && (
               <>
                 <div className="col">
-                  <label for="budgetCategory">Select Budget Category</label>
+                  <label htmlFor="budgetCategory">Select Budget Category</label>
                   <select
                     name="budgetCategory"
                     className="form-control form-select"
@@ -779,7 +779,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
               </select>
             </div>
             <div className="col-md-3">
-              <label for="budgetCategoryCompare">Select Budget Category</label>
+              <label htmlFor="budgetCategoryCompare">Select Budget Category</label>
               <select
                 name="budgetCategoryCompare"
                 className="form-control form-select"
@@ -916,7 +916,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
                                 }
                               }}
                             >
-                              <i class="fas fa-solid fa-chart-line"></i>{" "}
+                              <i className="fas fa-solid fa-chart-line"></i>{" "}
                             </button>{" "}
                           </Tooltip>
                         </th>

@@ -589,7 +589,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal }) => {
                     <Fragment>
                         {!bulkCategory && (
                             <div className="col">
-                                <label for="budgetCategory">Select Budget Category</label>
+                                <label htmlFor="budgetCategory">Select Budget Category</label>
                                 <select
                                     name="budgetCategory"
                                     className="form-control form-select"
@@ -948,7 +948,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal }) => {
                                                             }
                                                         }}
                                                     >
-                                                        <i class="fas fa-solid fa-chart-line"></i>{" "}
+                                                        <i className="fas fa-solid fa-chart-line"></i>{" "}
                                                     </button>{" "}
                                                 </Tooltip>
 

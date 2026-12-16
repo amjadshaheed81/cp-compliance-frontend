@@ -43,7 +43,7 @@ const GoogleMap = ({ lat, long, postCode, streetViewURL }) => {
         <div style={{ height: "400px", width: "100%" }}>
           <GoogleMapReact
             bootstrapURLKeys={{
-              key: "AIzaSyCszO_QrjGQ_w8ouOXQinr5yvVasIOqHoo",
+              key: process.env.REACT_APP_GOOGLE_KEY,
             }}
             defaultCenter={defaultCenter}
             defaultZoom={defaultZoom}

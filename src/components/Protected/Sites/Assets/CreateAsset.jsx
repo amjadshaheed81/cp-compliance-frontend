@@ -297,7 +297,7 @@ const CreateAsset = ({
                           </div>
 
                           {/* <div className="col-md-6 mt-2">
-                          <label for="folder">Folder</label>
+                          <label htmlFor="folder">Folder</label>
                           <select
                             name="folderId"
                             className="form-control form-select"
@@ -404,7 +404,7 @@ const CreateAsset = ({
                     </div>
                     <div className="row" style={{height: "auto"}}>
                       <div className="col-md-4 mt-2">
-                        <label for="category">Category</label>
+                        <label htmlFor="category">Category</label>
                         <select
                             name="category"
                             className="form-control form-select"
@@ -444,7 +444,7 @@ const CreateAsset = ({
                         )}
                       </div>
                       <div className="col-md-4 mt-2">
-                        <label for="subCategory">Sub Category 1</label>
+                        <label htmlFor="subCategory">Sub Category 1</label>
                         <select
                             name="subCategory"
                             className="form-control form-select"
@@ -475,7 +475,7 @@ const CreateAsset = ({
                         )}
                       </div>
                       <div className="col-md-4 mt-2">
-                        <label for="subCategory2">Sub Category 2</label>
+                        <label htmlFor="subCategory2">Sub Category 2</label>
                         <select
                             name="subCategory2"
                             className="form-control form-select"
@@ -505,7 +505,7 @@ const CreateAsset = ({
                       </div>
                       <div>
                         <div className="col-md-4 mt-2">
-                          <label for="subCategory3">Sub Category 3</label>
+                          <label htmlFor="subCategory3">Sub Category 3</label>
                           <select
                               name="subCategory3"
                               className="form-control form-select"
@@ -532,7 +532,7 @@ const CreateAsset = ({
                             {...register("patItem")}
                         />
                         &nbsp;
-                        <label for="patItem">
+                        <label htmlFor="patItem">
                           PAT item (fill PAT details below)
                         </label>
                       </div>
@@ -546,7 +546,7 @@ const CreateAsset = ({
                             {...register("pfpItem")}
                         />
                         &nbsp;
-                        <label for="pfpItem">
+                        <label htmlFor="pfpItem">
                           Passive fire schedule required (fill PFS details below
                           below)
                         </label>
@@ -561,7 +561,7 @@ const CreateAsset = ({
                             {...register("doorItem")}
                         />
                         &nbsp;
-                        <label for="doorItem">
+                        <label htmlFor="doorItem">
                           Door Assets (fill Door assets details below below)
                         </label>
                       </div>
@@ -572,7 +572,7 @@ const CreateAsset = ({
                       </div>
                       <div className="row">
                         <div className="col-md-4">
-                          <label for="position">Interior/Exterior</label>
+                          <label htmlFor="position">Interior/Exterior</label>
                           <select
                               name="position"
                               className="form-control form-select"
@@ -636,7 +636,7 @@ const CreateAsset = ({
                               </select>
                           </div>
                         <div className="col-md-4">
-                          <label for="room">Room</label>
+                          <label htmlFor="room">Room</label>
                           <select
                               name="room"
                               className="form-control form-select"

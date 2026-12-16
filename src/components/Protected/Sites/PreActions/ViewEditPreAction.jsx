@@ -386,7 +386,7 @@ const ViewEditPreAction = ({
                   <div className="col-md-8">
                     <div className="row">
                       <div className="col-md-6">
-                        <label for="category">Internal/External</label>
+                        <label htmlFor="category">Internal/External</label>
                         <select
                           name="category"
                           className="form-control form-select"
@@ -430,7 +430,7 @@ const ViewEditPreAction = ({
                             display: viewMode === "viewOnly" ? "" : "none",
                           }}
                         >
-                          <label for="room">Floor</label>
+                          <label htmlFor="room">Floor</label>
                           <input
                             className="form-control form-select"
                             type="text"
@@ -447,7 +447,7 @@ autoComplete="off"
                             display: viewMode === "viewOnly" ? "none" : "",
                           }}
                         >
-                          <label for="room">Floor</label>
+                          <label htmlFor="room">Floor</label>
                           <select
                             name="floor"
                             className="form-control form-select"
@@ -487,7 +487,7 @@ autoComplete="off"
                             display: viewMode === "viewOnly" ? "" : "none",
                           }}
                         >
-                          <label for="room">Room</label>
+                          <label htmlFor="room">Room</label>
                           <input
                             className="form-control form-select"
                             type="text"
@@ -504,7 +504,7 @@ autoComplete="off"
                             display: viewMode === "viewOnly" ? "none" : "",
                           }}
                         >
-                          <label for="room">Room</label>
+                          <label htmlFor="room">Room</label>
                           <select
                             name="room"
                             className="form-control form-select"
@@ -539,7 +539,7 @@ autoComplete="off"
 
                       <div className="col-md-6">
                         <div className="form-group mt-2">
-                          <label for="status">Status</label>
+                          <label htmlFor="status">Status</label>
                           <select
                             name="status"
                             className="form-control form-select"
@@ -571,7 +571,7 @@ autoComplete="off"
 
                       <div className="col-md-12">
                         <div className="form-group mt-2 w-50">
-                          <label for="taggedAsset">Tagged Asset</label>
+                          <label htmlFor="taggedAsset">Tagged Asset</label>
                           <input
                             type="text"
 autoComplete="off"

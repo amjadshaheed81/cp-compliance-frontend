@@ -46,20 +46,20 @@ const ViewUsers = ({ showViewModal, setShowViewModal, selectedUser }) => {
           )}
           {!isLoading && (
             <Fragment>
-              <ul class="list-group">
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+              <ul className="list-group">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Full Name
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.name || "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Email
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.email || "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Site
                   {selectedUser?.taggedSites?.length > 3 && (
                     <>
@@ -79,50 +79,50 @@ const ViewUsers = ({ showViewModal, setShowViewModal, selectedUser }) => {
                       <span className="badge bg-primary">{itm?.name}</span>
                     ))}
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Role
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.role || "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Creation Date
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.creationDate
                       ? moment(selectedUser?.creationDate).format("DD-MM-YYYY")
                       : "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Type
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.userType || "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Company
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.companyName || "--"}
                   </span>
                 </li>
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Trade
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.trade || "--"}
                   </span>
                 </li>
                 {selectedUser?.userType === "External" &&
                   selectedUser?.trade === "Gas Engineer" && (
-                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                    <li className="list-group-item d-flex justify-content-between align-items-center">
                       Gas Safety Reg No.
-                      <span class="badge bg-primary rounded-pill">
+                      <span className="badge bg-primary rounded-pill">
                         {selectedUser?.gasSafetyRegNo || "--"}
                       </span>
                     </li>
                   )}
-                <li class="list-group-item d-flex justify-content-between align-items-center">
+                <li className="list-group-item d-flex justify-content-between align-items-center">
                   Status
-                  <span class="badge bg-primary rounded-pill">
+                  <span className="badge bg-primary rounded-pill">
                     {selectedUser?.status || "--"}
                   </span>
                 </li>

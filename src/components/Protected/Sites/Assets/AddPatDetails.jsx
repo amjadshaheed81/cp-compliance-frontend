@@ -105,7 +105,7 @@ const AddPatDetails = ({
             <div className="row">
               <div className="col-md-4">
                 <div className="form-group mt-2">
-                  <label for="email">Pass/Fail</label>
+                  <label htmlFor="email">Pass/Fail</label>
                   <select
                     name="patStatus"
                     className="form-control form-select"
@@ -131,7 +131,7 @@ const AddPatDetails = ({
               </div>
               <div className="col-md-4">
                 <div className="form-group mt-2">
-                  <label for="patDate">Tested Date</label>
+                  <label htmlFor="patDate">Tested Date</label>
                   <input
                     type="date"
                     className="form-control"
@@ -155,7 +155,7 @@ const AddPatDetails = ({
               </div>
               <div className="col-md-4">
                 <div className="form-group mt-2">
-                  <label for="patNextDate">Next Tested Date</label>
+                  <label htmlFor="patNextDate">Next Tested Date</label>
                   <input
                     type="date"
                     className="form-control"
@@ -178,7 +178,7 @@ const AddPatDetails = ({
                 </div>
               </div>
               <div className="col-md-4">
-                <label for="patUserId">Tested By</label>
+                <label htmlFor="patUserId">Tested By</label>
 
                 <Autocomplete
                   id="patUserId"

@@ -73,7 +73,7 @@ const ViewUsers = ({
                   
                   <div className="col-md-12">
                     <div className="form-group">
-                      <label for="email">Email ID</label>
+                      <label htmlFor="email">Email ID</label>
                       <input
                         type="email"
                         className="form-control"
@@ -86,7 +86,7 @@ const ViewUsers = ({
                   </div>
                   <div className="col-md-12">
                     <div className="form-group">
-                      <label for="password">Password</label>
+                      <label htmlFor="password">Password</label>
                       <input
                         type="password"
                         className="form-control"

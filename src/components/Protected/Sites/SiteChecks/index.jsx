@@ -1700,7 +1700,7 @@ const SiteChecks = ({
                                     copyData(action);
                                   }}
                                 >
-                                  <i class="fas fa-regular fa-copy cursor"></i>{" "}
+                                  <i className="fas fa-regular fa-copy cursor"></i>{" "}
                                 </button>{" "}
                               </Tooltip>
                               <Tooltip
@@ -1715,7 +1715,7 @@ const SiteChecks = ({
                                   }}
                                   disabled={action.status === "Done"}
                                 >
-                                  <i class="fas fa-regular fa-thumbs-up cursor"></i>{" "}
+                                  <i className="fas fa-regular fa-thumbs-up cursor"></i>{" "}
                                 </button>{" "}
                               </Tooltip>
                               <Tooltip title={`Delete ${action?.type}`} arrow>

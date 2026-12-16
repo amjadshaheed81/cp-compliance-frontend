@@ -274,34 +274,34 @@ const DashboardEventCalendar = ({ loggedInUserData, sites, siteSelectedForGlobal
             <>
               <Tooltip title={itm?.type?.includes("Appointment") ? `${itm?.label} - ${getUserName(itm)} - Timing : ${itm?.data?.startTime} - : ${itm?.data?.endTime}` : itm?.label} arrow>
                 {itm?.type?.includes("Audit") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-primary" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-primary" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Assessment") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-dark" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-dark" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Inspection") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-success" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-success" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Survey") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-danger" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-danger" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Asbestos") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-warning text-dark" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-warning text-dark" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Document") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-info" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-info" >{itm?.type}</span></p>
                 )}
                 {itm?.type?.includes("Contract") && (
-                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span class="badge bg-info" >{itm?.type}</span></p>
+                  <p onClick={() => {handleEventClick(itm?.section, itm.data.siteId)}}><span className="badge bg-info" >{itm?.type}</span></p>
                 )}
 
 {itm?.type?.includes("Appointment") &&  itm?.data?.section === "accepted" && (
-                  <p><span class="badge bg-info" >{itm?.type}</span></p>
+                  <p><span className="badge bg-info" >{itm?.type}</span></p>
                 )}
 
 {itm?.type?.includes("Appointment") &&  (itm?.data?.section === "proposed" || itm?.data?.section === "dismissed") && (
                   <p onClick={() => { setCurrentInvite(itm?.data);
-                    setOpenInvite(true); }}><span class="badge bg-danger" >{itm?.type}</span></p>
+                    setOpenInvite(true); }}><span className="badge bg-danger" >{itm?.type}</span></p>
                 )}
 
 

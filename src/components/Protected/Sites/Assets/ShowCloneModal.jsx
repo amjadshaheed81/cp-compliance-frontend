@@ -70,7 +70,7 @@ const ShowCloneModal = ({
                 <div className="row">
                   <div className="col-md-4">
                     <div className="form-group mt-2">
-                      <label for="assetName">Asset Name</label>
+                      <label htmlFor="assetName">Asset Name</label>
                       <input
                         type="text"
 autoComplete="off"
@@ -106,7 +106,7 @@ autoComplete="off"
                   <div className="col-md-12">
                     <div className="col-md-4">
                       <div className="form-group mt-2">
-                        <label for="numberOfClones">
+                        <label htmlFor="numberOfClones">
                           Select Number of Clones to Create
                         </label>
                         <input

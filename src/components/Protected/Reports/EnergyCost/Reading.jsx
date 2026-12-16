@@ -68,7 +68,7 @@ const Reading = ({
           <Fragment>
             <Grid container spacing={1} rowGap={2}>
               <Grid sm={4}>
-                <label for="reference">Meter Reference</label>
+                <label htmlFor="reference">Meter Reference</label>
                 <input
                   style={{ maxWidth: "300px" }}
                   //style={{ maxWidth: '600px' }}
@@ -80,7 +80,7 @@ const Reading = ({
                 />
               </Grid>
               <Grid sm={4}>
-                <label for="reference">Usage</label>
+                <label htmlFor="reference">Usage</label>
                 <input
                   style={{ maxWidth: "300px" }}
                   //style={{ maxWidth: '600px' }}
@@ -101,7 +101,7 @@ const Reading = ({
                 />
               </Grid>
               <Grid sm={4}>
-                <label for="budgetCategory">Budget Category</label>
+                <label htmlFor="budgetCategory">Budget Category</label>
                 <select
                   name="budgetCategory"
                   className="form-control form-select"
@@ -133,7 +133,7 @@ const Reading = ({
                     }}
                   />
                 </div>
-                {/* <label for="readingDate">Reading Date</label>
+                {/* <label htmlFor="readingDate">Reading Date</label>
                 <input
                   style={{ maxWidth: '300px' }}
                   type="date"
@@ -146,7 +146,7 @@ const Reading = ({
               </Grid>
 
               <Grid sm={4}>
-                <label for="readingValue">Reading</label>
+                <label htmlFor="readingValue">Reading</label>
                 <input
                   style={{ maxWidth: "300px" }}
                   type="number"
@@ -158,7 +158,7 @@ const Reading = ({
                 />
               </Grid>
               <Grid sm={4}>
-                <label for="readingUnit">Unit</label>
+                <label htmlFor="readingUnit">Unit</label>
                 <select
                   disabled={isView}
                   name="readingUnit"

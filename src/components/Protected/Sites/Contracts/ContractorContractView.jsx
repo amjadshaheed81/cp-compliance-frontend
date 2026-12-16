@@ -332,7 +332,7 @@ const ContractorContractView = ({
                     <div className="row">
                       <div className="col-md-3 mt-2">
                         <div className="form-group">
-                          <label for="summary">Summary</label>
+                          <label htmlFor="summary">Summary</label>
                           <input
                             type="text"
 autoComplete="off"
@@ -357,7 +357,7 @@ autoComplete="off"
                         </div>
                       </div>
                       <div className="col-md-3 mt-2">
-                        <label for="category">Category</label>
+                        <label htmlFor="category">Category</label>
                         <select
                           name="category"
                           className="form-control form-select"
@@ -387,7 +387,7 @@ autoComplete="off"
                         )}
                       </div>
                       <div className="col-md-3 mt-2">
-                        <label for="subCategory">Sub Category</label>
+                        <label htmlFor="subCategory">Sub Category</label>
                         <select
                           name="subCategory"
                           className="form-control form-select"
@@ -417,7 +417,7 @@ autoComplete="off"
                         )}
                       </div>
                       <div className="col-md-3 mt-2">
-                        <label for="company">Company</label>
+                        <label htmlFor="company">Company</label>
                         <input
                           type="text"
 autoComplete="off"
@@ -431,7 +431,7 @@ autoComplete="off"
                       </div>
                       <div className="col-md-3 mt-2">
                         <div className="form-group">
-                          <label for="budget">Budget (GBP)</label>
+                          <label htmlFor="budget">Budget (GBP)</label>
                           <input
                             type="number"
                             className="form-control"
@@ -454,7 +454,7 @@ autoComplete="off"
                       </div>
                       {/* <div className="col-md-3 mt-2">
                         <div className="form-group">
-                          <label for="cost">Cost</label>
+                          <label htmlFor="cost">Cost</label>
                           <input
                             type="number"
                             className="form-control"
@@ -476,7 +476,7 @@ autoComplete="off"
                         </div>
                       </div> */}
                       <div className="col-md-3 mt-2">
-                        <label for="manager">Manager</label>
+                        <label htmlFor="manager">Manager</label>
                         <select
                           name="manager"
                           className="form-control form-select"
@@ -494,7 +494,7 @@ autoComplete="off"
                       </div>
                       <div className="col-md-3 mt-2">
                         <div className="form-group">
-                          <label for="startDate">Start Date</label>
+                          <label htmlFor="startDate">Start Date</label>
                           <input
                             type="date"
                             className="form-control date-input"
@@ -517,7 +517,7 @@ autoComplete="off"
                       </div>
                       <div className="col-md-3 mt-2">
                         <div className="form-group">
-                          <label for="endDate">End Date</label>
+                          <label htmlFor="endDate">End Date</label>
                           <input
                             type="date"
                             className="form-control date-input"
@@ -799,7 +799,7 @@ autoComplete="off"
                       <div className="row w-100">
                         <div className="col-md-3">
                           <div className="form-group mt-2 mb-2">
-                            <label for="quote">Quote</label>
+                            <label htmlFor="quote">Quote</label>
                             <input
                               type="number"
                               className="form-control"
@@ -825,7 +825,7 @@ autoComplete="off"
                         </div>
                         <div className="col-md-3">
                           <div className="form-group mt-2 mb-2">
-                            <label for="quote">Note</label>
+                            <label htmlFor="quote">Note</label>
                             <input
                               type="text"
 autoComplete="off"

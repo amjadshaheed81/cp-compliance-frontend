@@ -286,7 +286,7 @@ autoComplete="off"
 
               <div className="row" style={{ height: "auto" }}>
                 <div className="col-md-4">
-                  <label for="projectName" className="form-label">
+                  <label htmlFor="projectName" className="form-label">
                     Project Name
                   </label>
                   <input
@@ -301,7 +301,7 @@ autoComplete="off"
                   />
                 </div>
                 <div className="col-md-4">
-                  <label for="budget" className="form-label">
+                  <label htmlFor="budget" className="form-label">
                     Budget (GBP)
                   </label>
                   <input
@@ -313,7 +313,7 @@ autoComplete="off"
                   />
                 </div>
                 <div className="col-md-4">
-                  <label for="startDate" className="form-label">
+                  <label htmlFor="startDate" className="form-label">
                     Start Date
                   </label>
                   <input
@@ -325,7 +325,7 @@ autoComplete="off"
                   />
                 </div>
                 <div className="col-md-4">
-                  <label for="manager" className="form-label">
+                  <label htmlFor="manager" className="form-label">
                     Manager
                   </label>
                   <select
@@ -341,7 +341,7 @@ autoComplete="off"
                   </select>
                 </div>
                 <div className="col-md-8">
-                  <label for="shortDescription" className="form-label">
+                  <label htmlFor="shortDescription" className="form-label">
                     Short Description
                   </label>
                   <input

@@ -29,7 +29,7 @@ const ViewCreatePreActions = ({}) => {
             <div className="col-md-8">
               <div className="row">
                 <div className="col-md-6">
-                  <label for="userType">Internal/External</label>
+                  <label htmlFor="userType">Internal/External</label>
                   <select
                     name="userType"
                     className="form-control form-select"
@@ -42,7 +42,7 @@ const ViewCreatePreActions = ({}) => {
                 </div>
                 <div className="col-md-6">
                   <div className="form-group mt-2">
-                    <label for="floor">Floor</label>
+                    <label htmlFor="floor">Floor</label>
                     <select
                       name="floor"
                       className="form-control form-select"
@@ -55,7 +55,7 @@ const ViewCreatePreActions = ({}) => {
 
                 <div className="col-md-6">
                   <div className="form-group mt-2">
-                    <label for="room">Room</label>
+                    <label htmlFor="room">Room</label>
                     <select
                       name="room"
                       className="form-control form-select"
@@ -68,7 +68,7 @@ const ViewCreatePreActions = ({}) => {
 
                 <div className="col-md-6">
                 <div className="form-group mt-2">
-                    <label for="status">Status</label>
+                    <label htmlFor="status">Status</label>
                     <select
                       name="status"
                       className="form-control form-select"
@@ -81,7 +81,7 @@ const ViewCreatePreActions = ({}) => {
 
                 <div className="col-md-12">
                   <div className="form-group mt-2 w-50">
-                    <label for="taggedAsset">Tagger Asset</label>
+                    <label htmlFor="taggedAsset">Tagger Asset</label>
                     <input
                       type="text"
 autoComplete="off"

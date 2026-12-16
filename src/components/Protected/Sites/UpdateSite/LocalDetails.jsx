@@ -147,7 +147,7 @@ const LocalDetails = ({
             <div className="row">
               <div className="col-md-6">
                 <div className="mb-3">
-                  <label for="Council" className="form-label">
+                  <label htmlFor="Council" className="form-label">
                     Local Authority
                   </label>
                   <input
@@ -217,7 +217,7 @@ autoComplete="off"
                     {...register("clientResponsibility")}
                     disabled={isViewMode}
                   />
-                  <label className="m-2" for="clientResponsibility">
+                  <label className="m-2" htmlFor="clientResponsibility">
                     Client Responsibility
                   </label>
                 </div>

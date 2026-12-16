@@ -138,7 +138,7 @@ const SiteCharts = ({
       <div className="row pt-4 pb-4">
         <div className="col-md-4 fs-5">
           Sites By Status{" "}
-          {/* <span class="badge bg-light text-primary">
+          {/* <span className="badge bg-light text-primary">
           Total Sites: {siteChart?.totalSites}
         </span> */}
           <div>
@@ -185,7 +185,7 @@ const SiteCharts = ({
             </div>
           </div>
           Users Per Active Site &nbsp;
-          <span class="badge bg-light text-primary">
+          <span className="badge bg-light text-primary">
           Total Users:{" "}
             {state?.allSites ? formatToNumber(users?.length) : formatToNumber(userschart?.[0]?.totalUsers)}
         </span>

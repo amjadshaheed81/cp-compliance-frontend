@@ -1,7 +1,6 @@
 {
   "name": "cp-compliance",
   "version": "0.1.0",
-  "http-proxy-middleware": "^2.0.6",
   "private": true,
   "dependencies": {
     "@emotion/react": "^11.11.4",
@@ -15,20 +14,16 @@
     "@mui/icons-material": "^5.15.16",
     "@mui/lab": "^5.0.0-alpha.170",
     "@mui/material": "^5.16.14",
-    "@react-firebase/auth": "^0.2.10",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
     "axios": "1.20.0",
     "bowser": "^2.11.0",
     "chart.js": "^4.4.2",
-    "cp-compliance": "file:",
-    "d3": "^7.9.0",
     "echarts-for-react": "^3.0.2",
     "file-saver": "^2.0.5",
     "firebase": "^11.5.0",
     "google-map-react": "^2.2.1",
-    "history": "^5.3.0",
     "html2pdf.js": "^0.10.2",
     "js_utility_fns": "^1.0.7",
     "js-loader-fn": "^1.0.1",
@@ -48,12 +43,10 @@
     "react-dom": "^18.2.0",
     "react-dropzone": "^14.3.8",
     "react-hook-form": "^7.51.3",
-    "react-organizational-chart": "^2.2.1",
     "react-redux": "^9.1.0",
     "react-router-dom": "^6.22.3",
     "react-scripts": "5.0.1",
     "react-slick": "^0.30.3",
-    "react-to-print": "^2.15.1",
     "react-toastify": "^10.0.5",
     "redux": "^5.0.1",
     "redux-thunk": "^3.1.0",
@@ -61,6 +54,9 @@
     "sweetalert2": "^11.10.8",
     "web-vitals": "^2.1.4",
     "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "http-proxy-middleware": "^2.0.6"
   },
   "scripts": {
     "prestart": "node scripts/generate-build-info.js --environment=development",

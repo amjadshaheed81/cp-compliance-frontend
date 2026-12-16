@@ -141,7 +141,7 @@ const UpdateSite = ({
                   <div className="row">
                     <div className="col-md-12">
                       <div className="input-group mb-3">
-                        <span class="input-group-text" id="basic-addon1">
+                        <span className="input-group-text" id="basic-addon1">
                           <BusinessIcon />
                         </span>
                         <input
@@ -170,7 +170,7 @@ autoComplete="off"
                     </div>
                     <div className="col-md-6">
                       <div className="mb-3">
-                        <label for="address1" className="form-label">
+                        <label htmlFor="address1" className="form-label">
                           Address Line 1
                         </label>
                         <input
@@ -199,7 +199,7 @@ autoComplete="off"
                     </div>
                     <div className="col-md-6">
                       <div className="mb-3">
-                        <label for="address2" className="form-label">
+                        <label htmlFor="address2" className="form-label">
                           Address Line 2
                         </label>
                         <input
@@ -217,7 +217,7 @@ autoComplete="off"
                     </div>
                     <div className="col-md-6">
                       <div className="mb-3">
-                        <label for="city" className="form-label">
+                        <label htmlFor="city" className="form-label">
                           City
                         </label>
                         <input
@@ -246,7 +246,7 @@ autoComplete="off"
                     </div>
                     <div className="col-md-6">
                       <div className="mb-3">
-                        <label for="area" className="form-label">
+                        <label htmlFor="area" className="form-label">
                           Area
                         </label>
                         <select
@@ -279,7 +279,7 @@ autoComplete="off"
                     </div>
                     <div className="col-md-6">
                       <div className="mb-3">
-                        <label for="country" className="form-label">
+                        <label htmlFor="country" className="form-label">
                           Country
                         </label>
                         <input

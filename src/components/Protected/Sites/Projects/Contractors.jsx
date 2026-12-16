@@ -158,7 +158,7 @@ const Contractors = ({
               <span className="badge bg-warning">Recieved</span>
             </div>
             <div className="col-md-6">
-              <label for="projectSummary" className="form-label">
+              <label htmlFor="projectSummary" className="form-label">
                 Project Summary
               </label>
               <input
@@ -172,7 +172,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="contractor" className="form-label">
+              <label htmlFor="contractor" className="form-label">
                 Contractor
               </label>
               <input
@@ -186,7 +186,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="projectManager" className="form-label">
+              <label htmlFor="projectManager" className="form-label">
                 Project Manager
               </label>
               <input
@@ -200,7 +200,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="projectStartDate" className="form-label">
+              <label htmlFor="projectStartDate" className="form-label">
                 Project Start date
               </label>
               <input
@@ -211,7 +211,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="quoteDate" className="form-label">
+              <label htmlFor="quoteDate" className="form-label">
                 Quote date
               </label>
               <input
@@ -222,7 +222,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="quote" className="form-label">
+              <label htmlFor="quote" className="form-label">
                 Quote (GBP)
               </label>
               <input
@@ -236,7 +236,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="officialQuote" className="form-label">
+              <label htmlFor="officialQuote" className="form-label">
                 Official Quote
               </label>
               <input
@@ -250,7 +250,7 @@ autoComplete="off"
               />
             </div>
             <div className="col-md-6">
-              <label for="notes" className="form-label">
+              <label htmlFor="notes" className="form-label">
                 Notes
               </label>
               <textarea

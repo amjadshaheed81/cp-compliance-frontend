@@ -349,7 +349,7 @@ const EditAction = ({
                                         <div className="row">
 
                                             <div className="col-md-2">
-                                                <label for="actionId">Action Id</label>
+                                                <label htmlFor="actionId">Action Id</label>
                                                 <input
                                                     disabled
                                                     name="actionId"
@@ -360,7 +360,7 @@ const EditAction = ({
                                             </div>
 
                                             <div className="col-md-2">
-                                                <label for="actionId">Date Created</label>
+                                                <label htmlFor="actionId">Date Created</label>
                                                 <input
                                                     disabled
                                                     name="actionId"
@@ -371,7 +371,7 @@ const EditAction = ({
                                             </div>
 
                                             <div className="col-md-2">
-                                                <label for="actionId">Due Date</label>
+                                                <label htmlFor="actionId">Due Date</label>
                                                 <input
                                                     disabled
                                                     name="actionId"
@@ -382,7 +382,7 @@ const EditAction = ({
                                             </div>
 
                                             <div className="col-md-1">
-                                                <label for="actionId">Risk</label>
+                                                <label htmlFor="actionId">Risk</label>
                                                 <br />
                                                 <span
                                                     style={{ width: '60px' }}
@@ -400,7 +400,7 @@ const EditAction = ({
                                             </div>
 
                                             <div className="col-md-2">
-                                                <label for="actionId">Status</label>
+                                                <label htmlFor="actionId">Status</label>
                                                 <br />
                                                 <span
                                                     style={{ width: '100px' }}
@@ -412,7 +412,7 @@ const EditAction = ({
 
                                             </div>
                                             {/* <div className="col-md-3">
-                        <label for="actionId">Date Created</label>
+                        <label htmlFor="actionId">Date Created</label>
                         <input
                           disabled
                           name="actionId"
@@ -423,13 +423,13 @@ const EditAction = ({
                       </div> */}
 
                                             <div className="col-md-2">
-                                                <label for="actionId">Time Remaning</label>
+                                                <label htmlFor="actionId">Time Remaning</label>
                                                 {getTimeRemaining(formData?.createdAt ? formData?.createdAt : formData?.dueDate, formData?.riskScore)}
                                             </div>
 
                                             {(formData?.status === "Completed" ||  formData?.status === "completed") && formData?.completedBy && <>
                                                 <div className="col-md-6">
-                                                    <label for="actionId">Completed On</label>
+                                                    <label htmlFor="actionId">Completed On</label>
                                                     <input
                                                         disabled
                                                         name="actionId"
@@ -440,7 +440,7 @@ const EditAction = ({
                                                 </div>
                                                 <div className="col-md-6">
                                                     <div className="form-group mt-2">
-                                                        <label for="desc">Completed By</label>
+                                                        <label htmlFor="desc">Completed By</label>
                                                         <input
                                                             disabled
                                                             name="desc"
@@ -459,7 +459,7 @@ const EditAction = ({
 
                                             <div className="col-md-12">
                                                 <div className="form-group mt-2">
-                                                    <label for="desc">Inspection Name</label>
+                                                    <label htmlFor="desc">Inspection Name</label>
                                                     <input
                                                         disabled
                                                         name="desc"
@@ -473,7 +473,7 @@ const EditAction = ({
 
                                             <div className="col-md-6">
                                                 <div className="form-group mt-2">
-                                                    <label for="observation">Observation</label>
+                                                    <label htmlFor="observation">Observation</label>
                                                     <textarea
                                                         disabled
                                                         name="observation"
@@ -490,7 +490,7 @@ const EditAction = ({
 
                                             <div className="col-md-6">
                                                 <div className="form-group mt-2">
-                                                    <label for="requiredAction">Required Actions</label>
+                                                    <label htmlFor="requiredAction">Required Actions</label>
                                                     <textarea
                                                         disabled
                                                         name="requiredAction"
@@ -506,7 +506,7 @@ const EditAction = ({
 
                                             <div className="col-md-4">
                                                 <div className="form-group mt-2">
-                                                    <label for="internalExternal">Internal/External</label>
+                                                    <label htmlFor="internalExternal">Internal/External</label>
                                                     <select
                                                         name="internalExternal"
                                                         disabled={!isTopLevelUser(loggedInUserData)}
@@ -525,7 +525,7 @@ const EditAction = ({
                                             </div>
                                             <div className="col-md-4">
                                                 <div className="form-group mt-2">
-                                                    <label for="floor">Floor</label>
+                                                    <label htmlFor="floor">Floor</label>
                                                     <select
                                                         name="floor"
                                                         className="form-control form-select"
@@ -553,7 +553,7 @@ const EditAction = ({
                                             </div>
                                             <div className="col-md-4">
                                                 <div className="form-group mt-2">
-                                                    <label for="room">Room</label>
+                                                    <label htmlFor="room">Room</label>
                                                     <select
                                                         name="room"
                                                         className="form-control form-select"
@@ -876,7 +876,7 @@ autoComplete="off"
                                                     <br />
                                                     <h5>Comments </h5>
                                                     <Comments actionId={actionId}/>
-                                                    {/* <label for="comments">Comments</label>
+                                                    {/* <label htmlFor="comments">Comments</label>
                           <textarea
                             name="comments"
                             id="comments"

@@ -68,7 +68,7 @@ const Cost = ({
           <Fragment>
             <Grid container spacing={1} rowGap={2}>
               <Grid sm={8}>
-                <label for="reference">Meter Reference</label>
+                <label htmlFor="reference">Meter Reference</label>
                 <input
                   style={{ maxWidth: "600px" }}
                   type="reference"
@@ -79,7 +79,7 @@ const Cost = ({
                 />
               </Grid>
               <Grid sm={4}>
-                <label for="budgetCategory">Budget Category</label>
+                <label htmlFor="budgetCategory">Budget Category</label>
                 <select
                   name="budgetCategory"
                   className="form-control form-select"
@@ -96,7 +96,7 @@ const Cost = ({
                 </select>
               </Grid>
               <Grid sm={4}>
-                {/* <label for="fromDate">From Date</label> */}
+                {/* <label htmlFor="fromDate">From Date</label> */}
                 <div>
                   <DatePicker
                     label="From Date"
@@ -133,7 +133,7 @@ const Cost = ({
                 </div>
               </Grid>
               <Grid sm={4}>
-                <label for="cost">Cost (GBP)</label>
+                <label htmlFor="cost">Cost (GBP)</label>
                 <input
                   style={{ maxWidth: "300px" }}
                   type="number"
