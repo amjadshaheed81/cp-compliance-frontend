@@ -56,7 +56,7 @@
     "slick-carousel": "^1.8.1",
     "sweetalert2": "^11.10.8",
     "web-vitals": "^2.1.4",
-    "xlsx": "^0.18.5"
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "http-proxy-middleware": "^2.0.6"
