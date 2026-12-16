@@ -2,12 +2,12 @@
 
 The visible build number uses this format:
 
-`Year.ReactMajor.ApplicationMajor.Build`
+`Year.ReleaseMajor.ApplicationMajor.Build`
 
-Example: `2026.18.1.1`
+Example: `2026.21.1.1`
 
 - `2026` is generated from the build year.
-- `18` is generated from the React major version in `package.json`.
+- `21` is `releaseMajor` in `build-version.json`, changed manually. If `releaseMajor` is removed, the React major version from `package.json` is used instead. The React version is still shown in the build tooltip and console line.
 - `1` is the application major version in `build-version.json` and is changed manually for a major application release.
 - The final number is increased automatically by `npm run build`.
 

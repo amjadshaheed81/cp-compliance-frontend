@@ -44,6 +44,13 @@ const reactVersion = normaliseVersion(packageJson.dependencies?.react);
 const reactMajor = Number.parseInt(reactVersion.split(".")[0], 10);
 const applicationMajor = Number.parseInt(versionState.applicationMajor, 10);
 let build = Number.parseInt(versionState.build, 10);
+// The second part of the build number. Set "releaseMajor" in
+// build-version.json to pin it; without it, the React major version is used.
+const hasReleaseMajor =
+  versionState.releaseMajor !== undefined && versionState.releaseMajor !== null;
+const releaseMajor = hasReleaseMajor
+  ? Number.parseInt(versionState.releaseMajor, 10)
+  : reactMajor;
 const hasExternalBuild =
   externalBuildRaw !== undefined && String(externalBuildRaw).trim() !== "";
 const externalBuild = hasExternalBuild
@@ -55,6 +62,9 @@ if (!Number.isInteger(reactMajor) || reactMajor < 1) {
 }
 if (!Number.isInteger(applicationMajor) || applicationMajor < 1) {
   throw new Error("build-version.json applicationMajor must be a positive integer.");
+}
+if (!Number.isInteger(releaseMajor) || releaseMajor < 1) {
+  throw new Error("build-version.json releaseMajor must be a positive integer.");
 }
 if (!Number.isInteger(build) || build < 0) {
   throw new Error("build-version.json build must be zero or a positive integer.");
@@ -69,17 +79,22 @@ if (hasExternalBuild) {
   build = externalBuild;
 } else if (shouldIncrement) {
   build += 1;
-  writeJson(versionPath, { applicationMajor, build });
+  writeJson(versionPath, {
+    ...(hasReleaseMajor ? { releaseMajor } : {}),
+    applicationMajor,
+    build,
+  });
 }
 
 const year = new Date().getFullYear();
-const buildNumber = `${year}.${reactMajor}.${applicationMajor}.${build}`;
+const buildNumber = `${year}.${releaseMajor}.${applicationMajor}.${build}`;
 const buildInfo = {
   buildNumber,
   year,
   framework: "React",
   frameworkVersion: reactVersion,
   frameworkMajor: reactMajor,
+  releaseMajor,
   applicationMajor,
   build,
   environment,
