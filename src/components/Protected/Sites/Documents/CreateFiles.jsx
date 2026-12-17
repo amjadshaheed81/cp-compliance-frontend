@@ -167,6 +167,10 @@ const CreateFiles = ({
                 : reqData.documentRequestString.files[0].fileVersion;
 
         delete reqData.documentRequestString.files[0].fileUpload;
+        // The read-only "Version" box is a registered form field. Since react-hook-form 7.52
+        // disabled fields are included in submitted data, but the API only accepts
+        // "fileVersion" (set above) and rejects unknown fields, so drop it here.
+        delete reqData.documentRequestString.files[0].version;
         reqData.documentRequestString.files[0].issueDate = data?.files[0].issueDate;
         reqData.documentRequestString.files[0].originalFileName =
             formData.fileUpload[0].name;
