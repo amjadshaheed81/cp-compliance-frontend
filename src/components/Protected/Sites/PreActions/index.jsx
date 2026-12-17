@@ -13,6 +13,7 @@ import { useNavigate } from "react-router-dom";
 import AddPreActions from "./AddPreActions";
 import { get } from "../../../../api";
 import { deletePreAction } from "../../../../store/thunk/preActions";
+import { getSiteLayout } from "../../../../store/thunk/site";
 import { ROLE } from "../../../../Constant/Role";
 import { Chip } from "@mui/material";
 
@@ -20,6 +21,8 @@ const PreActions = ({
   siteSelectedForGlobal,
   deletePreAction,
   loggedInUserData,
+  siteLayout,
+  getSiteLayout,
 }) => {
   const [filteredPreActions, setFilteredPreActions] = useState([]);
   const [preActions, setPreActions] = useState([]);
@@ -43,7 +46,17 @@ const PreActions = ({
 
   useEffect(() => {
     getPreActions();
+    if (siteSelectedForGlobal?.siteId) {
+      getSiteLayout(siteSelectedForGlobal.siteId);
+    }
   }, [siteSelectedForGlobal]);
+
+  // Pre-actions store the building part and floor as site layout node ids (the room is stored
+  // by name), so show the node names instead of the raw ids.
+  const layoutName = (value) => {
+    const node = siteLayout?.find((n) => String(n.id) === String(value));
+    return node?.nodeName || value;
+  };
   const getPreActions = async () => {
     if (!siteSelectedForGlobal?.siteId) {
       Swal.fire({
@@ -231,7 +244,7 @@ autoComplete="off"
                       <th scope="col">{action?.raisedByUserName}</th>
                       <th scope="col">{action?.description}</th>
                       <th scope="col">
-                        {action?.category} &gt; {action?.floor} &gt;{" "}
+                        {layoutName(action?.category)} &gt; {layoutName(action?.floor)} &gt;{" "}
                         {action?.room}
                       </th>
                       <th scope="col">
@@ -332,5 +345,6 @@ autoComplete="off"
 const mapStateToProps = (state) => ({
   loggedInUserData: state.site.loggedInUserData,
   siteSelectedForGlobal: state.site.siteSelectedForGlobal,
+  siteLayout: state.site.siteLayout,
 });
-export default connect(mapStateToProps, { deletePreAction })(PreActions);
+export default connect(mapStateToProps, { deletePreAction, getSiteLayout })(PreActions);

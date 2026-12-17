@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useRef, useState } from "react";
 import { connect } from "react-redux";
 import Header from "../../../common/Header/Header";
 import BreadCrumHeader from "../../../common/BreadCrumHeader/BreadCrumHeader";
@@ -29,7 +29,9 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
   const [clickedDate, setClickedDate] = useState(undefined);
 
   const [calendarEvent, setCalendarEvent] = useState([]);
-  const [todayEvents, settodayEvents] = useState([]);
+  const [allEvents, setAllEvents] = useState([]);
+  const [selectedDate, setSelectedDate] = useState(moment().format("YYYY-MM-DD"));
+  const calendarRef = useRef(null);
    const [openInvite, setOpenInvite] = useState(false);
     const [currentInvite, setCurrentInvite] = useState(null);
     
@@ -91,8 +93,7 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
     //     data = [...data, ...invitedata]
     data = data.filter(d=> d.section !== 'proposed'  && d.section !== 'dismissed' )
     data = filterDuplicates(data);
-    const todays = data.filter(e => isToday(new Date(e.endDate)));
-    settodayEvents(todays);
+    setAllEvents(data);
     const event = data?.map(d => {
       return {
         title: JSON.stringify([
@@ -108,6 +109,11 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
     })
     setCalendarEvent(event);
   }
+
+  // Events of the day shown in the side panel (today, or the day the user clicked).
+  const dayEvents = allEvents.filter(
+    (e) => moment(e.endDate).format("YYYY-MM-DD") === selectedDate
+  );
 
   const handleAppointmentChange = (e) => {
     const { name, value } = e.target;
@@ -177,14 +183,41 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
     searchSiteCalendar();
   }, [formData.searchField, formData.month, formData.year]);
   
+  // Month / year jump the calendar to that month; search keeps only events whose text matches.
   const searchSiteCalendar = () => {
-    const searchField = formData?.searchField;
     const month = formData?.month;
     const year = formData?.year;
-    if (searchField || month || year) {
-    } else {
+    const api = calendarRef.current?.getApi();
+    if (api && (month !== "" || year !== "")) {
+      const current = api.getDate();
+      api.gotoDate(new Date(
+        year !== "" ? Number(year) : current.getFullYear(),
+        month !== "" ? Number(month) : current.getMonth(),
+        1
+      ));
     }
   };
+
+  const searchText = (formData?.searchField || "").trim().toLowerCase();
+  const visibleEvents = searchText
+    ? calendarEvent.filter((ev) => {
+        const item = JSON.parse(ev.title)?.[0];
+        return `${item?.label || ""} ${item?.type || ""}`.toLowerCase().includes(searchText);
+      })
+    : calendarEvent;
+
+  // Clicking an event opens the page it belongs to (site check, document folder, contract...).
+  // Appointment invites keep their own click, which opens the invite.
+  const handleEventClick = (info) => {
+    const item = JSON.parse(info.event.title)?.[0];
+    if (item?.type?.includes("Appointment")) return;
+    const section = item?.section;
+    if (typeof section === "string" && section.startsWith("/")) {
+      navigate(section);
+    }
+  };
+
+  const yearOptions = Array.from({ length: 9 }, (_, i) => moment().year() - 3 + i);
   
   const msg = async (date) => {
     setClickedDate(date?._def?.extendedProps?.getDate);
@@ -202,25 +235,25 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
           {title?.map((itm, index) => (
             <Tooltip title={itm?.type?.includes("Appointment") ? `${itm?.label} - ${getUserName(itm)}- Timing : ${itm?.data?.startTime} - : ${itm?.data?.endTime}` : itm?.label} arrow key={index}>
               {itm?.type?.includes("Audit") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-primary"  >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-primary"  >{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Assessment") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-dark" >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-dark" >{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Inspection") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-success" >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-success" >{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Survey") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-danger" >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-danger" >{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Asbestos") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-warning text-dark" >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-warning text-dark" >{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Document") && (
                 <p><span className="badge bg-info">{truncateString(itm?.type, 15)}</span></p>
               )}
               {itm?.type?.includes("Contract") && (
-                <p onClick={()=>{navigateTo(itm?.section)}}><span className="badge bg-info" >{truncateString(itm?.type, 15)}</span></p>
+                <p><span className="badge bg-info" >{truncateString(itm?.type, 15)}</span></p>
               )}
              {itm?.type?.includes("Appointment") &&  itm?.data?.section === "accepted" && (
                   <p><span className="badge bg-info" >{itm?.type}</span></p>
@@ -438,18 +471,18 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                     onChange={handleInputChange}
                   >
                     <option value="">Select Month</option>
-                    <option value="January">January</option>
-                    <option value="February">February</option>
-                    <option value="March">March</option>
-                    <option value="April">April</option>
-                    <option value="May">May</option>
-                    <option value="May">June</option>
-                    <option value="July">July</option>
-                    <option value="August">August</option>
-                    <option value="September">September</option>
-                    <option value="October">October</option>
-                    <option value="Novembar">Novembar</option>
-                    <option value="December">December</option>
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                    <option value="6">July</option>
+                    <option value="7">August</option>
+                    <option value="8">September</option>
+                    <option value="9">October</option>
+                    <option value="10">November</option>
+                    <option value="11">December</option>
                   </select>
                 </div>
                 <div className="col">
@@ -460,11 +493,9 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                     onChange={handleInputChange}
                   >
                     <option value="">Select Year</option>
-                    <option value="2024">2024</option>
-                    <option value="2024">2023</option>
-                    <option value="2024">2022</option>
-                    <option value="2024">2021</option>
-                    <option value="2024">2020</option>
+                    {yearOptions.map((y) => (
+                      <option value={y} key={y}>{y}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -476,32 +507,32 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
             <div className="col-md-9 p-4">
               <section className="calendar__days">
                 <FullCalendar
+                  ref={calendarRef}
                   plugins={[dayGridPlugin, interactionPlugin]}
                   initialView="dayGridMonth"
-                  events={calendarEvent}
+                  events={visibleEvents}
                   eventContent={renderEventContent}
-                  datesSet={(e) => {
-                    console.log("===>", e);
-                  }}
+                  eventClick={handleEventClick}
+                  dateClick={(info) => setSelectedDate(info.dateStr)}
                 />
               </section>
             </div>
             <div className="col-md-3 pt-4" style={{ marginTop: "4rem" }}>
               <div>
                 <p className="h6">
-                  12 July 2024{" "}
+                  {moment(selectedDate).format("D MMMM YYYY")}{" "}
                   <span
                     style={{
                       position: "absolute",
                       right: "2rem",
                     }}
                   >
-                    <span className="badge bg-primary">{todayEvents.length}</span>
+                    <span className="badge bg-primary">{dayEvents.length}</span>
                   </span>
                 </p>
                 <ul className="list-group">
-                {todayEvents.map(e => (
-                  <li className="list-group-item text-primary">
+                {dayEvents.map((e, i) => (
+                  <li className="list-group-item text-primary" key={i}>
                     {e.shortText}
                   </li>
                   ))

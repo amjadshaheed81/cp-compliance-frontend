@@ -428,12 +428,23 @@ should be carried out more frequently.`;
             if (!state.currentCheckId) return;
 
             const apiData = await get(`/api/site-check/fire-fighting-equipment/${state.currentCheckId}`);
+            // The API returns one inspection object (not a list), with the people stored as
+            // siteContactUserId / clientUserId / engineerUserId and the rows as assetDetails.
+            // Map it to the names this form uses, so a saved inspection shows its values again.
+            const savedItems = (Array.isArray(apiData) ? apiData : (apiData ? [apiData] : []))
+                .map(item => ({
+                    ...item,
+                    siteContact: item.siteContact ?? item.siteContactUserId ?? "",
+                    client: item.client ?? item.clientUserId ?? "",
+                    engineer: item.engineer ?? item.engineerUserId ?? "",
+                    assets: item.assets ?? item.assetDetails ?? [],
+                }));
 
-            if (apiData && apiData.length > 0) {
-                const mostRecentItem = apiData[apiData.length - 1];
+            if (savedItems.length > 0) {
+                const mostRecentItem = savedItems[savedItems.length - 1];
 
-                const clientUser = users.find(user => user.id === mostRecentItem.client);
-                const siteContactUser = users.find(user => user.id === mostRecentItem.siteContact);
+                const clientUser = users.find(user => String(user.id) === String(mostRecentItem.client));
+                const siteContactUser = users.find(user => String(user.id) === String(mostRecentItem.siteContact));
                 const engineerUser = users.find(
                     user => String(user.id) === String(mostRecentItem.engineer)
                 );
@@ -871,6 +882,10 @@ should be carried out more frequently.`;
                 // send the entity field explicitly so the saved inspection retains
                 // the selected engineer and immutable History can verify it.
                 engineerUserId: Number(formData.engineer),
+                // The entity stores the chosen people by user id; the form keeps them as
+                // siteContactUser / clientUser, which the API does not read.
+                siteContactUserId: formData.siteContactUser?.id ?? null,
+                clientUserId: formData.clientUser?.id ?? null,
                 type: 'Inspection',
                 subType: 'Fire Equipment',
                 category: 'Fire Fighting Equipment',
@@ -1072,7 +1087,12 @@ should be carried out more frequently.`;
                 actionId: verifiedAction.actionId,
                 type: 'Inspection',
                 subType: 'Fire Equipment',
-                category: 'Fire Fighting Equipment'
+                category: 'Fire Fighting Equipment',
+                // Same id fields as the main submit, so saving after raising an action does not
+                // clear the engineer, site contact or client.
+                engineerUserId: formData.engineer ? Number(formData.engineer) : null,
+                siteContactUserId: formData.siteContactUser?.id ?? null,
+                clientUserId: formData.clientUser?.id ?? null,
             };
 
             if (state.currentCheckId) {

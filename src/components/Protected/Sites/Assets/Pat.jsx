@@ -122,8 +122,15 @@ const Pat = ({
   };
 
   // Initialize formData with URL params or saved filters
+  // A filter in the page link wins over saved filters; saved ones apply only when the link has none.
+  const linkHasFilters = () => {
+    const params = new URLSearchParams(location.search);
+    return ["assetName", "manufacturer", "category", "subCategory", "subCategory2", "subCategory3",
+      "position", "floor", "room"].some((key) => params.get(key));
+  };
+
   const [formData, setFormData] = useState(() => {
-    const savedFilters = localStorage.getItem('patAssetFilters');
+    const savedFilters = linkHasFilters() ? null : localStorage.getItem('patAssetFilters');
 
     if (savedFilters) {
       try {
@@ -171,7 +178,7 @@ const Pat = ({
   }, [formData, location.pathname, navigate]);
 
   useEffect(() => {
-    const savedFilters = localStorage.getItem('patAssetFilters');
+    const savedFilters = linkHasFilters() ? null : localStorage.getItem('patAssetFilters');
     if (savedFilters) {
       try {
         const parsedFilters = JSON.parse(savedFilters);

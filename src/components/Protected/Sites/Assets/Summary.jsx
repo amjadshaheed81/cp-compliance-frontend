@@ -95,8 +95,16 @@ const Summary = ({
         );
     };
 
+    // A filter in the page link (for example a link from another page) wins over the filters
+    // saved from the last visit; saved filters are only used when the link has none.
+    const linkHasFilters = () => {
+        const params = new URLSearchParams(location.search);
+        return ["assetName", "manufacturer", "category", "subCategory", "subCategory2", "subCategory3",
+            "location", "floor", "room", "powerOutput", "roomLabel"].some((key) => params.get(key));
+    };
+
     const [formData, setFormData] = useState(() => {
-        const savedFilters = localStorage.getItem('assetFilters');
+        const savedFilters = linkHasFilters() ? null : localStorage.getItem('assetFilters');
 
         if (savedFilters) {
             try {
@@ -396,7 +404,7 @@ const Summary = ({
 
     // Load filters when component mounts
     useEffect(() => {
-        const savedFilters = localStorage.getItem('assetFilters');
+        const savedFilters = linkHasFilters() ? null : localStorage.getItem('assetFilters');
         if (savedFilters) {
             try {
                 const parsedFilters = JSON.parse(savedFilters);

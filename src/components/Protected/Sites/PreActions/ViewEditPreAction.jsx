@@ -431,14 +431,16 @@ const ViewEditPreAction = ({
                           }}
                         >
                           <label htmlFor="room">Floor</label>
+                          {/* The floor is stored as a site layout node id: show its name. */}
                           <input
                             className="form-control form-select"
                             type="text"
-autoComplete="off"
-          readOnly
-          onFocus={(e) => e.target.removeAttribute("readonly")}
+                            autoComplete="off"
                             disabled
-                            {...register("floor")}
+                            value={
+                              siteLayout?.find((n) => String(n.id) === String(values?.floor))
+                                ?.nodeName || values?.floor || ""
+                            }
                           />
                         </div>
                         <div

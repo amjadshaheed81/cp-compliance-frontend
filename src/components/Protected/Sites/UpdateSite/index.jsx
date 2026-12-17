@@ -70,7 +70,9 @@ const UpdateSite = ({
       getSiteDetailsById(paramSiteId || getPlatformWorkspace()?.selectedSite?.siteId, paramViewMode === "view");
       return;
     }
-    if (updateSite?.siteId) {
+    // The site in the link wins: the stored site is only the last one opened, which may be a
+    // different site from the one now selected.
+    if (updateSite?.siteId && (!paramSiteId || String(paramSiteId) === String(updateSite.siteId))) {
       getSiteDetailsById(updateSite?.siteId, isViewMode);
     } else {
       getSiteDetailsById(paramSiteId, paramViewMode === "edit" ? true : false);
