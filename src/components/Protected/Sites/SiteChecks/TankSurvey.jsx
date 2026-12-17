@@ -5,7 +5,7 @@ import { get, post, put, uploadSiteCheckDoc } from "../../../../api";
 
 import HelpIcon from '@mui/icons-material/Help';
 import {
-  Grid, TextField, Checkbox, Typography, Box, List, ListItem, ListItemAvatar, ListItemText, Avatar,
+  GridLegacy as Grid, TextField, Checkbox, Typography, Box, List, ListItem, ListItemAvatar, ListItemText, Avatar,
   Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete
 } from '@mui/material';
 import { UploadFile, Close, ExpandMore } from '@mui/icons-material';

@@ -6,7 +6,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  Grid,
+  GridLegacy as Grid,
   TextField,
 } from "@mui/material";
 import { toast } from "react-toastify";

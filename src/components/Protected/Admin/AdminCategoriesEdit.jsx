@@ -4,7 +4,7 @@ import Header from "../../common/Header/Header";
 import BreadCrumHeader from "../../common/BreadCrumHeader/BreadCrumHeader";
 import SidebarNew from "../../common/Sidebar/SidebarNew";
 import { deleteUser, getSites, getUsers } from "../../../store/thunk/site";
-import { TextField, Button, Grid, Paper, IconButton } from '@mui/material';
+import { TextField, Button, GridLegacy as Grid, Paper, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { get, post, del, put } from "../../../api";

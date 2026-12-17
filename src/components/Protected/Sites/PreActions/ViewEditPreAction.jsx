@@ -18,7 +18,7 @@ import {
   DialogActions,
   Dialog,
   Typography,
-  Grid,
+  GridLegacy as Grid,
 } from "@mui/material";
 import { createUpdatePreActions } from "../../../../store/thunk/preActions";
 import { get, put, putMultiPartFormData } from "../../../../api";

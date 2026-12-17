@@ -6,7 +6,7 @@ import {
   CircularProgress,
   Paper,
   Typography,
-  Grid,
+  GridLegacy as Grid,
   FormControl,
   InputLabel,
   Select,

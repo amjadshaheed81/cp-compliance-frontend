@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, uploadSiteCheckDoc } from "../../../../api";
 import {
-  Grid,
+  GridLegacy as Grid,
   Chip,
   Typography,
   Box,

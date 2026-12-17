@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogActions,
   Dialog,
-  Grid,
+  GridLegacy as Grid,
 } from "@mui/material";
 import { toast } from "react-toastify";
 import SortableOrderControl from "../../common/SortableOrderControl";

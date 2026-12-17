@@ -6,7 +6,7 @@ import { get, post, uploadSiteCheckDoc } from "../../../../api";
 import { UploadFile } from "@mui/icons-material";
 import {
   Typography,
-  Grid,
+  GridLegacy as Grid,
   IconButton,
   TextField,
   FormControlLabel,

@@ -28,7 +28,7 @@ import {
     post,
     SITE_CHECK_DATA_CHANGED_EVENT,
 } from "../../../../api";
-import { Grid, Stack, Paper, styled, Tabs, Tab } from "@mui/material";
+import { GridLegacy as Grid, Stack, Paper, styled, Tabs, Tab } from "@mui/material";
 import {
     deleteUser,
     getSites,

@@ -9,7 +9,7 @@ import {
   DialogContent,
   DialogTitle,
   Dialog,
-  Grid,
+  GridLegacy as Grid,
 } from "@mui/material";
 import { formatToCurrency } from "../../../../utils/formatToCurrency";
 

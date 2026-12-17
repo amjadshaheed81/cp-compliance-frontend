@@ -14,7 +14,7 @@ import {
   DialogActions,
   Dialog,
   Typography,
-  Grid,
+  GridLegacy as Grid,
   Autocomplete,
 } from "@mui/material";
 import { formatToCurrency } from "../../../../utils/formatToCurrency";

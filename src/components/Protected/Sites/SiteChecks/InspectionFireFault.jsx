@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, uploadSiteCheckDoc, put } from "../../../../api";
 import moment from 'moment';
-import { Typography, Grid, Autocomplete, Chip, Divider } from "@mui/material";
+import { Typography, GridLegacy as Grid, Autocomplete, Chip, Divider } from "@mui/material";
 import { getSiteAssets } from "../../../../store/thunk/site";
 
 const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, siteSelectedForGlobal, siteCheck, loggedInUserData }) => {

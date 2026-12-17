@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { get, post, put, uploadSiteCheckDoc } from "../../../../api";
 
-import { Typography, Grid, Autocomplete } from "@mui/material";
+import { Typography, GridLegacy as Grid, Autocomplete } from "@mui/material";
 import { deleteUser, getSites, getUsers, getSiteAssets } from "../../../../store/thunk/site";
 import moment from "moment";
 

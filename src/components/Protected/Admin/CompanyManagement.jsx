@@ -5,7 +5,7 @@ import BreadCrumHeader from "../../common/BreadCrumHeader/BreadCrumHeader";
 import SidebarNew from "../../common/Sidebar/SidebarNew";
 import { get, post, del, put } from "../../../api";
 import CircularProgress from '@mui/material/CircularProgress';
-import { Button, DialogContent, DialogTitle, DialogActions, Dialog, Grid } from "@mui/material";
+import { Button, DialogContent, DialogTitle, DialogActions, Dialog, GridLegacy as Grid } from "@mui/material";
 import { toast } from "react-toastify";
 
 const CompanyManagement = ({ }) => {

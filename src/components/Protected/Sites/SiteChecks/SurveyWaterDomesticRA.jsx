@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { get, post, put } from "../../../../api";
 import {
-  Grid, TextField, Typography, Box, Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete,
+  GridLegacy as Grid, TextField, Typography, Box, Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete,
 } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
 import { getSiteCheckAssets, getSiteLayout } from "../../../../store/thunk/site";

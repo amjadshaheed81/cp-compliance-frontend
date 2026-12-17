@@ -13,7 +13,7 @@ import {
     DialogActions,
     Dialog,
     Typography,
-    Grid,
+    GridLegacy as Grid,
     Autocomplete,
 } from "@mui/material";
 

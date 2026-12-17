@@ -13,7 +13,7 @@ import DatePicker from "../../../common/DatePicker";
 import {
   Chip,
   CircularProgress,
-  Grid,
+  GridLegacy as Grid,
   Autocomplete,
   Switch,
 } from "@mui/material";

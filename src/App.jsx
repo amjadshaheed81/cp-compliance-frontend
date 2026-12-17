@@ -6,7 +6,6 @@ import { Provider, useDispatch, useSelector } from 'react-redux';
 import store from './store/store';
 import { getRoutes } from './utils/getRoutes';
 import { ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
 import NotAuthorized from './components/NotAuthorized/NotAuthorized';
 import ProtectedRoute from './components/common/ProtectedRoute/ProtectedRoute';
 import Notification from './Notification';

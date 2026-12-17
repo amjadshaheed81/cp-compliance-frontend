@@ -28,7 +28,7 @@ import {
   Chip,
   CircularProgress,
   Box,
-  Grid,
+  GridLegacy as Grid,
   InputAdornment,
   Autocomplete,
   TextField,

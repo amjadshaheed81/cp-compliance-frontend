@@ -39,7 +39,7 @@ import Swal from "sweetalert2";
 
 import CircularProgress from "@mui/material/CircularProgress";
 import {
-    Grid,
+    GridLegacy as Grid,
     TextField,
     Checkbox,
     Typography,

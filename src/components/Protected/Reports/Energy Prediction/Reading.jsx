@@ -8,7 +8,7 @@ import {
   DialogContent,
   DialogTitle,
   Dialog,
-  Grid,
+  GridLegacy as Grid,
 } from "@mui/material";
 
 const Reading = ({
