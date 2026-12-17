@@ -8,8 +8,8 @@ import {
   saveMonthlyAuditResponse, uploadMonthlyAuditPdf,
 } from "./monthlyAuditWorkflow";
 
-jest.mock("../../../../../api", () => ({
-  del: jest.fn(), get: jest.fn(), post: jest.fn(), postMultiPartFormData: jest.fn(),
+vi.mock("../../../../../api", () => ({
+  del: vi.fn(), get: vi.fn(), post: vi.fn(), postMultiPartFormData: vi.fn(),
 }));
 
 const context = { checkId: 408, siteId: 296, periodToken: "period-1", status: "OPEN", canEdit: true, canTestFill: true };
@@ -32,7 +32,7 @@ const actions = [
   { actionId: 53, siteId: 296, assetIds: [12], status: "Completed" },
 ];
 
-beforeEach(() => jest.clearAllMocks());
+beforeEach(() => vi.clearAllMocks());
 
 describe("Monthly Audit real site answers and existing fault choices", () => {
   test("Test Fill leaves a failed question unchanged so it cannot create an Action", () => {
@@ -176,7 +176,7 @@ describe("Monthly Audit real site answers and existing fault choices", () => {
 describe("Monthly Audit period and submission API guards", () => {
   test.each([true, false])("request IDs remain canonical UUID v4 without randomUUID (getRandomValues: %s)", (hasRandomValues) => {
     const originalCrypto = Object.getOwnPropertyDescriptor(window, "crypto");
-    const getRandomValues = jest.fn((bytes) => { bytes.fill(0xab); return bytes; });
+    const getRandomValues = vi.fn((bytes) => { bytes.fill(0xab); return bytes; });
     try {
       Object.defineProperty(window, "crypto", {
         configurable: true, value: hasRandomValues ? { getRandomValues } : undefined,

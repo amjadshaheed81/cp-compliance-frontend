@@ -1,7 +1,7 @@
 import { monthlyAuditPrintState, monthlyAuditRiskCounts, replaceMonthlySavedResponse } from './monthlyAuditDisplayState';
 
-jest.mock('../../../../../api', () => ({
-  del: jest.fn(), get: jest.fn(), post: jest.fn(), postMultiPartFormData: jest.fn(),
+vi.mock('../../../../../api', () => ({
+  del: vi.fn(), get: vi.fn(), post: vi.fn(), postMultiPartFormData: vi.fn(),
 }));
 
 const assets = [{ assetId: 12, category: 'Lighting' }];

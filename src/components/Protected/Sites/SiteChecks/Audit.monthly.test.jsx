@@ -7,25 +7,25 @@ import {
   completeMonthlyAuditSubmission, getMonthlyAuditActions, getMonthlyAuditContext, getMonthlyAuditResponses, saveMonthlyAuditResponse,
 } from "./shared/monthlyAuditWorkflow";
 
-jest.mock("react-redux", () => ({ connect: () => (component) => component }));
-jest.mock("react-slick", () => ({ __esModule: true, default: ({ children }) => <div>{children}</div> }));
-jest.mock("../../../../api", () => ({
-  get: jest.fn(), post: jest.fn(), put: jest.fn(), del: jest.fn(),
-  postMultiPartFormData: jest.fn(), putMultiPartFormData: jest.fn(), uploadSiteCheckDoc: jest.fn(),
+vi.mock("react-redux", () => ({ connect: () => (component) => component }));
+vi.mock("react-slick", () => ({ __esModule: true, default: ({ children }) => <div>{children}</div> }));
+vi.mock("../../../../api", () => ({
+  get: vi.fn(), post: vi.fn(), put: vi.fn(), del: vi.fn(),
+  postMultiPartFormData: vi.fn(), putMultiPartFormData: vi.fn(), uploadSiteCheckDoc: vi.fn(),
 }));
-jest.mock("../../../../store/thunk/site", () => ({
-  deleteUser: jest.fn(), getSites: jest.fn(), getUsers: jest.fn(), getSiteCheckAssets: jest.fn(), getSiteLayout: jest.fn(),
+vi.mock("../../../../store/thunk/site", () => ({
+  deleteUser: vi.fn(), getSites: vi.fn(), getUsers: vi.fn(), getSiteCheckAssets: vi.fn(), getSiteLayout: vi.fn(),
 }));
-jest.mock("react-toastify", () => ({ toast: { success: jest.fn(), error: jest.fn(), info: jest.fn(), warn: jest.fn() } }));
-jest.mock("./shared/monthlyAuditWorkflow", () => ({
-  ...jest.requireActual("./shared/monthlyAuditWorkflow"),
-  getMonthlyAuditContext: jest.fn(), getMonthlyAuditResponses: jest.fn(), getMonthlyAuditActions: jest.fn(async () => []),
-  saveMonthlyAuditResponse: jest.fn(), completeMonthlyAuditSubmission: jest.fn(),
+vi.mock("react-toastify", () => ({ toast: { success: vi.fn(), error: vi.fn(), info: vi.fn(), warn: vi.fn() } }));
+vi.mock("./shared/monthlyAuditWorkflow", async () => ({
+  ...(await vi.importActual("./shared/monthlyAuditWorkflow")),
+  getMonthlyAuditContext: vi.fn(), getMonthlyAuditResponses: vi.fn(), getMonthlyAuditActions: vi.fn(async () => []),
+  saveMonthlyAuditResponse: vi.fn(), completeMonthlyAuditSubmission: vi.fn(),
 }));
-jest.mock("jspdf", () => ({ jsPDF: jest.fn(() => ({
-  setFontSize: jest.fn(), setFont: jest.fn(), splitTextToSize: (text) => [String(text)],
-  getTextWidth: () => 10, setDrawColor: jest.fn(), line: jest.fn(), setFillColor: jest.fn(),
-  rect: jest.fn(), addPage: jest.fn(), addImage: jest.fn(), text: jest.fn(),
+vi.mock("jspdf", () => ({ jsPDF: vi.fn(() => ({
+  setFontSize: vi.fn(), setFont: vi.fn(), splitTextToSize: (text) => [String(text)],
+  getTextWidth: () => 10, setDrawColor: vi.fn(), line: vi.fn(), setFillColor: vi.fn(),
+  rect: vi.fn(), addPage: vi.fn(), addImage: vi.fn(), text: vi.fn(),
   output: () => new Blob(["test pdf"], { type: "application/pdf" }),
 })) }));
 
@@ -39,12 +39,12 @@ const baseContext = {
 };
 const definition = { qid: 7, order: "1.1.1", question: "Inspect the lights", assetCategory: "Lighting" };
 const baseProps = {
-  checkId: 408, subType: "Monthly Audit", sasToken: "", getSiteCheckAssets: jest.fn(), getSiteLayout: jest.fn(),
+  checkId: 408, subType: "Monthly Audit", sasToken: "", getSiteCheckAssets: vi.fn(), getSiteLayout: vi.fn(),
   siteAssets: [{ assetId: 12, assetName: "Hall light", category: "Lighting" }],
   siteSelectedForGlobal: { siteId: 296, siteName: "Test Site" },
   siteCheck: { checkId: 408, siteId: 296, type: "Audit", subType: "Monthly Audit", repeatFrequency: "Monthly", startDate: "2026-10-08T00:00:00" },
   loggedInUserData: { id: 56, email: "amjad.shaheed81@gmail.com", role: "Admin" },
-  managerList: [], onAuditSubmitted: jest.fn(),
+  managerList: [], onAuditSubmitted: vi.fn(),
 };
 
 let currentContext;
@@ -52,10 +52,10 @@ let states;
 let errorSpy;
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   currentContext = { ...baseContext };
   states = [];
-  errorSpy = jest.spyOn(console, "error").mockImplementation(() => {});
+  errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
   get.mockImplementation(async (url) => {
     if (url === "/api/site/296/assets?siteCheckSummary=true") return { assets: baseProps.siteAssets };
     if (url === "/api/lov/SITE_CHECK_AUDIT_HEADER") return [{ lovDesc: "1.1", lovValue: "Lighting", attribite1: "monthly-inspection" }];

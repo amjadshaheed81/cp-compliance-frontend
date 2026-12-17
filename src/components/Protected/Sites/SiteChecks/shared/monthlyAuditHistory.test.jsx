@@ -4,7 +4,7 @@ import {
   recordMonthlyAuditHistory,
 } from "./monthlyAuditHistory";
 
-jest.mock("../../../../../api", () => ({ getPdfFromUrl: jest.fn(), post: jest.fn() }));
+vi.mock("../../../../../api", () => ({ getPdfFromUrl: vi.fn(), post: vi.fn() }));
 
 const request = { checkId: 123, sourceReference: "Audit-123-20261006" };
 const saved = {
@@ -16,7 +16,7 @@ const saved = {
 
 describe("Monthly Audit History save verification", () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   test("confirms the exact saved-data History row returned in an Axios response", async () => {
@@ -119,18 +119,18 @@ describe("Stored Monthly Audit data download", () => {
   let click;
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.useFakeTimers();
+    vi.clearAllMocks();
+    vi.useFakeTimers();
     originalCreateObjectURL = URL.createObjectURL;
     originalRevokeObjectURL = URL.revokeObjectURL;
-    URL.createObjectURL = jest.fn().mockReturnValue("blob:verified-history");
-    URL.revokeObjectURL = jest.fn();
-    click = jest.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    URL.createObjectURL = vi.fn().mockReturnValue("blob:verified-history");
+    URL.revokeObjectURL = vi.fn();
+    click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
   });
 
   afterEach(() => {
-    jest.runOnlyPendingTimers();
-    jest.useRealTimers();
+    vi.runOnlyPendingTimers();
+    vi.useRealTimers();
     click.mockRestore();
     URL.createObjectURL = originalCreateObjectURL;
     URL.revokeObjectURL = originalRevokeObjectURL;
@@ -150,7 +150,7 @@ describe("Stored Monthly Audit data download", () => {
     expect(downloadedName).toBe("Monthly_Audit_123_History_456.json");
     expect(document.querySelector('a[download="Monthly_Audit_123_History_456.json"]')).toBeNull();
     expect(URL.revokeObjectURL).not.toHaveBeenCalled();
-    jest.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(1000);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:verified-history");
   });
 
@@ -202,7 +202,7 @@ describe("Stored Monthly Audit data download", () => {
     getPdfFromUrl.mockResolvedValue(jsonBlob(JSON.stringify(snapshot)));
     click.mockImplementation(() => { throw new Error("Download blocked"); });
     await expect(downloadMonthlyAuditHistorySnapshot(saved)).rejects.toThrow("Download blocked");
-    jest.advanceTimersByTime(1000);
+    vi.advanceTimersByTime(1000);
     expect(URL.revokeObjectURL).toHaveBeenCalledWith("blob:verified-history");
     expect(document.querySelector('a[href="blob:verified-history"]')).toBeNull();
   });

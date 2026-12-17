@@ -5,7 +5,7 @@ import {
 } from "./waterTemperaturePdf";
 import { jsPDF } from "jspdf";
 
-jest.mock("jspdf", () => ({ jsPDF: jest.fn() }));
+vi.mock("jspdf", () => ({ jsPDF: vi.fn() }));
 
 const saved = (assetId, r1Date, sortOrder, extra = {}) => ({
   assetId,
@@ -27,15 +27,15 @@ const mockDocument = () => {
   const calls = { texts: [], saved: [], pageAdds: 0, pages: 1 };
   const doc = {
     internal: { pageSize: { getWidth: () => 297, getHeight: () => 210 } },
-    setFont: jest.fn(),
-    setFontSize: jest.fn(),
-    setFillColor: jest.fn(),
-    setTextColor: jest.fn(),
-    setDrawColor: jest.fn(),
-    setLineWidth: jest.fn(),
-    rect: jest.fn(),
-    line: jest.fn(),
-    splitTextToSize: jest.fn((text, width) => {
+    setFont: vi.fn(),
+    setFontSize: vi.fn(),
+    setFillColor: vi.fn(),
+    setTextColor: vi.fn(),
+    setDrawColor: vi.fn(),
+    setLineWidth: vi.fn(),
+    rect: vi.fn(),
+    line: vi.fn(),
+    splitTextToSize: vi.fn((text, width) => {
       const maxChars = Math.max(3, Math.floor(width / 1.25));
       const string = String(text);
       const lines = [];
@@ -44,11 +44,11 @@ const mockDocument = () => {
       }
       return lines.length ? lines : [""];
     }),
-    text: jest.fn((value) => calls.texts.push(value)),
-    addPage: jest.fn(() => { calls.pages += 1; calls.pageAdds += 1; }),
-    getNumberOfPages: jest.fn(() => calls.pages),
-    setPage: jest.fn(),
-    save: jest.fn((value) => calls.saved.push(value)),
+    text: vi.fn((value) => calls.texts.push(value)),
+    addPage: vi.fn(() => { calls.pages += 1; calls.pageAdds += 1; }),
+    getNumberOfPages: vi.fn(() => calls.pages),
+    setPage: vi.fn(),
+    save: vi.fn((value) => calls.saved.push(value)),
   };
   return { doc, calls };
 };
@@ -94,7 +94,7 @@ describe("on-demand Water Temperature PDF with grid-matching layout", () => {
 
   test("draws matching headings and one combined readings column", () => {
     const { doc, calls } = mockDocument();
-    jsPDF.mockImplementation(() => doc);
+    jsPDF.mockImplementation(function () { return doc; });
     const file = downloadWaterTemperaturePdf({
       records: [saved(3, "2026-10-09T10:20:00", 1, { reading1: 40.4 })],
       siteName: "Newcastle", siteId: 296, checkId: 37,
@@ -114,7 +114,7 @@ describe("on-demand Water Temperature PDF with grid-matching layout", () => {
 
   test("repeats grid-style headings and page numbers for many outlets", () => {
     const { doc, calls } = mockDocument();
-    jsPDF.mockImplementation(() => doc);
+    jsPDF.mockImplementation(function () { return doc; });
     const records = Array.from({ length: 100 }, (_, i) =>
       saved(1000 + i, "2026-10-09T10:20:00", i + 1)
     );

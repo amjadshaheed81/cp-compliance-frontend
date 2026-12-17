@@ -4,20 +4,20 @@ import "@testing-library/jest-dom";
 import SiteCheckHealth from "./SiteCheckHealth";
 import { get, post } from "../../../../api";
 
-jest.mock("react-redux", () => ({ connect: () => (component) => component }));
-jest.mock("react-router-dom", () => ({ useNavigate: () => jest.fn() }));
-jest.mock("../../../common/Header/Header", () => () => <div />);
-jest.mock("../../../common/BreadCrumHeader/BreadCrumHeader", () => () => <div />);
-jest.mock("../../../common/Sidebar/SidebarNew", () => () => <div />);
-jest.mock("../../../../api", () => ({ get: jest.fn(), post: jest.fn(), del: jest.fn(), postMultiPartFormData: jest.fn() }));
-jest.mock("react-toastify", () => ({ toast: { error: jest.fn(), success: jest.fn() } }));
+vi.mock("react-redux", () => ({ connect: () => (component) => component }));
+vi.mock("react-router-dom", () => ({ useNavigate: () => vi.fn() }));
+vi.mock("../../../common/Header/Header", () => ({ default: () => <div /> }));
+vi.mock("../../../common/BreadCrumHeader/BreadCrumHeader", () => ({ default: () => <div /> }));
+vi.mock("../../../common/Sidebar/SidebarNew", () => ({ default: () => <div /> }));
+vi.mock("../../../../api", () => ({ get: vi.fn(), post: vi.fn(), del: vi.fn(), postMultiPartFormData: vi.fn() }));
+vi.mock("react-toastify", () => ({ toast: { error: vi.fn(), success: vi.fn() } }));
 
 const props = { siteSelectedForGlobal: { siteId: 296, siteName: "Test Site" }, loggedInUserData: { role: "Admin" } };
 const issue = { checkId: 408, type: "Audit", subType: "Monthly Audit", status: "Done", repeatFrequency: "Monthly",
   startDate: "2026-10-08", dueDate: "2026-11-08", recommendedAction: "REVIEW_ONLY", problems: ["OVERDUE_BUT_DONE"] };
 
 beforeEach(() => {
-  jest.clearAllMocks();
+  vi.clearAllMocks();
   get.mockResolvedValue([issue]);
 });
 

@@ -4,7 +4,7 @@ import { get } from "../../../../api";
 import DocumentLinks, { canPreview } from "./DocumentLinks";
 import DocumentSearch, { locateDocument } from "./DocumentSearch";
 
-jest.mock("../../../../api", () => ({ get: jest.fn() }));
+vi.mock("../../../../api", () => ({ get: vi.fn() }));
 
 const url = "/api/platform/workspace/files/content/file-v2";
 const file = {
@@ -19,8 +19,8 @@ const folders = {
 };
 
 afterEach(() => {
-  jest.useRealTimers();
-  jest.restoreAllMocks();
+  vi.useRealTimers();
+  vi.restoreAllMocks();
   get.mockReset();
 });
 
@@ -49,7 +49,7 @@ test.each(["docx", "zip", "dwg", "svg", "html", "pdf.js"])("%s goes directly to 
 test("images, text and supported media use preview", () => {
   ["PNG", "jpg", "jpeg", "gif", "webp", "avif", "bmp", "txt"].forEach(ext =>
     expect(canPreview("file." + ext)).toBe(true));
-  const media = jest.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("");
+  const media = vi.spyOn(HTMLMediaElement.prototype, "canPlayType").mockReturnValue("");
   expect(canPreview("file.mp4")).toBe(false);
   media.mockReturnValue("probably");
   expect(canPreview("file.mp4")).toBe(true);
@@ -63,7 +63,7 @@ test("missing or invalid named links cannot open raw storage", () => {
 });
 
 test("deep path and same-name results use IDs, without changing the API response", async () => {
-  const load = jest.fn(async id => folders[id]);
+  const load = vi.fn(async id => folders[id]);
   const match = await locateDocument(file, root, load, () => true);
   expect(match.columns.map(col => col.id)).toEqual(["root", 2, 3, 4]);
   expect(match.target.id).toBe(12);
@@ -72,7 +72,7 @@ test("deep path and same-name results use IDs, without changing the API response
 });
 
 test("cancelling navigation stops the next request, and missing files never select a namesake", async () => {
-  const load = jest.fn(async id => folders[id]);
+  const load = vi.fn(async id => folders[id]);
   expect(await locateDocument(file, root, load, () => false)).toBeNull();
   expect(load).toHaveBeenCalledTimes(1);
   await expect(locateDocument({ ...file, id: 40 }, root, load, () => true)).rejects.toThrow();
@@ -80,16 +80,16 @@ test("cancelling navigation stops the next request, and missing files never sele
 });
 
 test("search ignores outdated replies, escapes special characters and locates without opening", async () => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   let resolve;
   get.mockReturnValueOnce(new Promise(done => { resolve = done; })).mockResolvedValueOnce({ files: [file] });
-  const onLocate = jest.fn();
-  const open = jest.spyOn(window, "open").mockImplementation(() => null);
-  render(<DocumentSearch siteId={8} onReset={jest.fn()} onLocate={onLocate} />);
+  const onLocate = vi.fn();
+  const open = vi.spyOn(window, "open").mockImplementation(() => null);
+  render(<DocumentSearch siteId={8} onReset={vi.fn()} onLocate={onLocate} />);
   const input = screen.getByRole("textbox");
   for (const value of ["abc", "a&b+#"]) {
     fireEvent.change(input, { target: { value } });
-    await act(async () => { jest.advanceTimersByTime(260); });
+    await act(async () => { vi.advanceTimersByTime(260); });
   }
   expect(get).toHaveBeenLastCalledWith("/api/document/file/search?q=a%26b%2B%23&siteId=8");
   await act(async () => { resolve({ files: [] }); });
@@ -104,15 +104,15 @@ test("search ignores outdated replies, escapes special characters and locates wi
 });
 
 test("clearing or changing site cannot restore a pending search", async () => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   const requests = [];
   get.mockImplementation(() => new Promise(done => requests.push(done)));
-  const props = { onReset: jest.fn(), onLocate: jest.fn() };
+  const props = { onReset: vi.fn(), onLocate: vi.fn() };
   const view = render(<DocumentSearch siteId={1} {...props} />);
   const input = screen.getByRole("textbox");
   for (const value of ["first", "second"]) {
     fireEvent.change(input, { target: { value } });
-    await act(async () => { jest.advanceTimersByTime(260); });
+    await act(async () => { vi.advanceTimersByTime(260); });
     if (value === "first") fireEvent.keyDown(input, { key: "Escape" });
   }
   view.rerender(<DocumentSearch siteId={2} {...props} />);

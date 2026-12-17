@@ -9,7 +9,7 @@ const input = {
 };
 
 test('uses the original Leicester Split Condenser document ID', async () => {
-  const fetchJson = jest.fn(async () => ({exists: true, fileId: 31892, fileVersion: 7, folderId: 141965}));
+  const fetchJson = vi.fn(async () => ({exists: true, fileId: 31892, fileVersion: 7, folderId: 141965}));
   const result = await resolveSiteCheckPdfTarget({...input, fetchJson});
   expect(result.fileId).toBe(31892);
   expect(result.fileVersion + 1).toBe(8);
@@ -51,7 +51,7 @@ test('never falls back to new upload when resolver fails or responds incorrectly
 });
 
 test('rejects missing asset and folder IDs', async () => {
-  const fetchJson = jest.fn();
+  const fetchJson = vi.fn();
   await expect(resolveSiteCheckPdfTarget({...input, assetId: null, fetchJson})).rejects.toThrow('valid site');
   await expect(resolveSiteCheckPdfTarget({...input, folderId: 0, fetchJson})).rejects.toThrow('valid site');
   expect(fetchJson).not.toHaveBeenCalled();

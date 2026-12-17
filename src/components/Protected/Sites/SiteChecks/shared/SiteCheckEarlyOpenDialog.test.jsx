@@ -4,7 +4,7 @@ import "@testing-library/jest-dom";
 import SiteCheckEarlyOpenDialog from "./SiteCheckEarlyOpenDialog";
 
 const defaults = () => ({ open: true, frequency: "Yearly", currentDueDate: "2027-10-07",
-  onClose: jest.fn(), onConfirm: jest.fn() });
+  onClose: vi.fn(), onConfirm: vi.fn() });
 
 test("the Inspection dialog retains its title, dates and supplied planned-date controls", () => {
   const props = defaults();
