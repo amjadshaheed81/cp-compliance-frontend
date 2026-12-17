@@ -234,6 +234,21 @@ const UpdateAsset = ({
         setPatRecord(updatedRecords);
     };
 
+    // The row's Save used to only leave edit mode, so a new PAT record was lost unless the
+    // tab's own Save was pressed as well. Saving a row now stores it straight away.
+    const savePatRow = (index) => {
+        const row = patRecord[index];
+        if (!row?.patUserId || !row?.patDate || !row?.patNextDate) {
+            toast.error("Please choose the tester, test date and next test date.");
+            return;
+        }
+        const updatedRecords = patRecord.map((itm, i) =>
+            i === index ? { ...itm, isEditing: false } : itm
+        );
+        setPatRecord(updatedRecords);
+        savePatDetails(updatedRecords);
+    };
+
     const updatePatStatus = (index, status) => {
         const updatedRecords = [...patRecord];
         updatedRecords[index].patStatus = status;
@@ -247,9 +262,9 @@ const UpdateAsset = ({
         setPatRecord(updatedRecords);
     };
 
-    const savePatDetails = async () => {
+    const savePatDetails = async (records = patRecord) => {
         setLoader(true);
-        const data = patRecord?.map((itm) => {
+        const data = records?.map((itm) => {
             return {
                 ...itm,
                 patDate: itm?.patDate?.includes("T")
@@ -393,6 +408,8 @@ const UpdateAsset = ({
             patDate: null,
             patNextDate: null,
             patStatus: "",
+            // Open new rows ready to fill in, instead of showing "Invalid date".
+            isEditing: true,
         });
         setPatRecord(d);
     };
@@ -2425,8 +2442,9 @@ const UpdateAsset = ({
                                                         <td>
                                                             {itm?.isEditing ? (
                                                                 <button
+                                                                    type="button"
                                                                     className="btn btn-success"
-                                                                    onClick={() => toggleEditMode(index)}
+                                                                    onClick={() => savePatRow(index)}
                                                                 >
                                                                     Save
                                                                 </button>

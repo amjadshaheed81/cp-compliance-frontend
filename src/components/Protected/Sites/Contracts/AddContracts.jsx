@@ -141,11 +141,8 @@ const AddContracts = ({
           contractorQuotes: [],
           frequency: data?.frequency,
         };
-        checkAndAddExpiryCalenderEvent(data)
         const url = "api/project/manage";
         const res = await put(url, formData);
-        data.projectContractId = res.projectContractId;
-        checkAndAddExpiryCalenderEvent(data)
         if (res?.status === 200) {
           let mandatoryFolders = selectedMandatoryFolder?.map((itm) => {
             if (!itm?.isSaved) {
@@ -195,6 +192,17 @@ const AddContracts = ({
               `api/project/visits`,
               scheduleData
             );
+            // One calendar entry for the first visit, sent only once the contract exists (so
+            // the link has its id) and only when a visit date was given; the API rejects an
+            // event without a date. A calendar failure must not undo the saved contract.
+            try {
+              await checkAndAddExpiryCalenderEvent({
+                ...data,
+                projectContractId: res?.data?.projectContractId,
+              });
+            } catch (calendarError) {
+              console.error("Could not add contract visit to calendar", calendarError);
+            }
           }
           toast.success("Successully added contract.");
           handleClose();
