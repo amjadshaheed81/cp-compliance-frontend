@@ -200,13 +200,13 @@ const AddPatDetails = ({
                   })}
                   getOptionLabel={(option) => option.label}
                   renderInput={(params) => (
-                    <div ref={params.InputProps.ref}>
+                    <div ref={params.slotProps.input.ref}>
                       <input
                         type="text"
 autoComplete="off"
           readOnly
           onFocus={(e) => e.target.removeAttribute("readonly")}
-                        {...params.inputProps}
+                        {...params.slotProps.htmlInput}
                         required
                         className="form-control"
                         placeholder="Select User"

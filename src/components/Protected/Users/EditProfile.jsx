@@ -480,7 +480,7 @@ const EditProfile = ({
                                 String(option?.key) === String(value?.key)
                               }
                               renderInput={(params) => (
-                                <div ref={params.InputProps.ref}>
+                                <div ref={params.slotProps.input.ref}>
                                   <input
                                     type="text"
                                     autoComplete="off"
@@ -488,7 +488,7 @@ const EditProfile = ({
                                     onFocus={(e) =>
                                       e.target.removeAttribute("readonly")
                                     }
-                                    {...params.inputProps}
+                                    {...params.slotProps.htmlInput}
                                     className="form-control"
                                     placeholder="Select Company"
                                   />
@@ -592,7 +592,7 @@ const EditProfile = ({
                           isOptionEqualToValue={(option, value) =>
                             String(option?.key) === String(value?.key)
                           }
-                          renderTags={() => null}
+                          renderValue={() => null}
                           renderInput={(params) => (
                             <TextField
                               {...params}

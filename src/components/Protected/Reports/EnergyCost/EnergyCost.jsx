@@ -629,7 +629,9 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
                   <Switch
                     checked={state.isIndividual}
                     onChange={handleChange}
-                    inputProps={{ "aria-label": "controlled" }}
+                    slotProps={{
+                      input: { "aria-label": "controlled" }
+                    }}
                   />
                   <label>Individual Site</label>
                 </div>

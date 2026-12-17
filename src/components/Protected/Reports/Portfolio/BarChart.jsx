@@ -26,13 +26,7 @@ const BarChart = ({ data }) => {
   const options = {
     responsive: true,
     scales: {
-      yAxes: [
-        {
-          ticks: {
-            beginAtZero: true, // Start y-axis at zero
-          },
-        },
-      ],
+      y: { beginAtZero: true }, // Chart.js 3+ form of the old yAxes setting
     },
   };
 

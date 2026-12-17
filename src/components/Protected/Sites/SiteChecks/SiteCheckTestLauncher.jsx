@@ -6,7 +6,7 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
-  GridLegacy as Grid,
+  Grid,
   TextField,
 } from "@mui/material";
 import { toast } from "react-toastify";
@@ -893,7 +893,7 @@ const SiteCheckTestLauncher = ({
           </div>
 
           <Grid container spacing={2}>
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <label htmlFor="site-check-test-type">Inspection Type</label>
               <select
                 id="site-check-test-type"
@@ -909,7 +909,7 @@ const SiteCheckTestLauncher = ({
               </select>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <label>Site</label>
               <input
                 className="form-control"
@@ -923,7 +923,7 @@ const SiteCheckTestLauncher = ({
               />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <DatePicker
                 label="Start Date"
                 value={startDate}
@@ -932,7 +932,7 @@ const SiteCheckTestLauncher = ({
               />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <label htmlFor="site-check-test-frequency">Frequency</label>
               <select
                 id="site-check-test-frequency"
@@ -949,7 +949,7 @@ const SiteCheckTestLauncher = ({
             </Grid>
 
             {selectedType?.categoryOptions?.length > 0 && (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <label htmlFor="site-check-test-category">Category</label>
                 <select
                   id="site-check-test-category"
@@ -968,7 +968,7 @@ const SiteCheckTestLauncher = ({
 
             {requiresAssignees ? (
               <>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <label>Lead</label>
                   <Autocomplete
                     options={activeUsers}
@@ -986,7 +986,7 @@ const SiteCheckTestLauncher = ({
                   />
                 </Grid>
 
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <label>Assistant</label>
                   <Autocomplete
                     options={activeUsers}
@@ -1009,7 +1009,7 @@ const SiteCheckTestLauncher = ({
                 </Grid>
               </>
             ) : (
-              <Grid item xs={12}>
+              <Grid size={{ xs: 12 }}>
                 <div className="alert alert-info py-2 mb-0">
                   The normal Start New flow does not request Lead/Assistant for Air
                   Conditioning F-Gas Report, so this test helper leaves them unset too.
@@ -1017,7 +1017,7 @@ const SiteCheckTestLauncher = ({
               </Grid>
             )}
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <label>Estimated Next Due</label>
               <input
                 className="form-control"
@@ -1026,7 +1026,7 @@ const SiteCheckTestLauncher = ({
               />
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
               <label>Route</label>
               <input
                 className="form-control"

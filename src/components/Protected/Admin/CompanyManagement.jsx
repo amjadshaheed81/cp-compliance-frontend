@@ -5,7 +5,7 @@ import BreadCrumHeader from "../../common/BreadCrumHeader/BreadCrumHeader";
 import SidebarNew from "../../common/Sidebar/SidebarNew";
 import { get, post, del, put } from "../../../api";
 import CircularProgress from '@mui/material/CircularProgress';
-import { Button, DialogContent, DialogTitle, DialogActions, Dialog, GridLegacy as Grid } from "@mui/material";
+import { Button, DialogContent, DialogTitle, DialogActions, Dialog, Grid } from "@mui/material";
 import { toast } from "react-toastify";
 
 const CompanyManagement = ({ }) => {
@@ -134,7 +134,7 @@ const CompanyManagement = ({ }) => {
         <DialogContent dividers>
           <Fragment>
             <Grid container>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="companyName">Company Name</label>
                 <input
                   style={{ maxWidth: '300px' }}
@@ -148,7 +148,7 @@ autoComplete="off"
                 />
                 {errors.companyName && <span className="text-danger">{errors.companyName}</span>}
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="email">Email</label>
                 <input
                   style={{ maxWidth: '300px' }}
@@ -162,7 +162,7 @@ autoComplete="off"
                 />
                 {errors.email && <span className="text-danger">{errors.email}</span>}
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="phone">Phone</label>
                 <input
                   style={{ maxWidth: '300px' }}
@@ -193,7 +193,7 @@ autoComplete="off"
           <BreadCrumHeader header={"Company Management"} page={"Manage"} />
 
           <Grid container>
-            <Grid sm={12}>
+            <Grid size={{ sm: 12 }}>
               <button
                 style={{ width: "250px", margin: '20px' }}
                 className="btn btn-primary"

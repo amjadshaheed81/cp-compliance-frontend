@@ -6,7 +6,7 @@ import { get, post, uploadSiteCheckDoc } from "../../../../api";
 import { UploadFile } from "@mui/icons-material";
 import {
   Typography,
-  GridLegacy as Grid,
+  Grid,
   IconButton,
   TextField,
   FormControlLabel,
@@ -273,13 +273,13 @@ const AsbestonSample = ({
   return (
     <form onSubmit={addAsbestosSample}>
       <Grid container>
-        <Grid sm={6}>
+        <Grid size={{ sm: 6 }}>
           <br />
           <Typography variant="h6" gutterBottom>
             Asbestos Samples
           </Typography>
         </Grid>
-        <Grid sm={6}>
+        <Grid size={{ sm: 6 }}>
           <button
             type="button"
             style={{
@@ -301,7 +301,7 @@ const AsbestonSample = ({
           </button>
         </Grid>
 
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="table-responsive">
             <table className="table table-bordered f-11">
               <thead className="table-dark">
@@ -393,13 +393,15 @@ const AsbestonSample = ({
                           >
                             <Box>
                               <Grid container>
-                                <Grid sm={6}>
+                                <Grid size={{ sm: 6 }}>
                                   <Box
-                                    p={2}
                                     style={{
                                       backgroundColor: "white",
                                       margin: "10px",
                                       borderRadius: "5px",
+                                    }}
+                                    sx={{
+                                      p: 2
                                     }}
                                   >
                                     <Typography variant="h6" gutterBottom>
@@ -407,15 +409,8 @@ const AsbestonSample = ({
                                     </Typography>
                                     <hr />
                                     <Grid container spacing={1}>
-                                      <Grid item xs={12}>
+                                      <Grid size={{ xs: 12 }}>
                                         <Box
-                                          display="flex"
-                                          flexDirection="column"
-                                          alignItems="center"
-                                          justifyContent="center"
-                                          border="1px dashed grey"
-                                          p={2}
-                                          mb={2}
                                           style={{
                                             backgroundColor: "#f9f9f9",
                                             height: "130px",
@@ -424,7 +419,15 @@ const AsbestonSample = ({
                                             margin: "20px",
                                             width: "600px",
                                           }}
-                                        >
+                                          sx={{
+                                            display: "flex",
+                                            flexDirection: "column",
+                                            alignItems: "center",
+                                            justifyContent: "center",
+                                            border: "1px dashed grey",
+                                            p: 2,
+                                            mb: 2
+                                          }}>
                                           <IconButton component="label">
                                             <input
                                               hidden
@@ -447,10 +450,12 @@ const AsbestonSample = ({
                                           </Typography>
                                         </Box>
                                         {formData?.[idx]?.file && (
-                                          <Grid
-                                            xs={12}
-                                            alignItems="center"
+                                          <Grid size={{ xs: 12 }}
+
                                             style={{ margin: "5px" }}
+                                            sx={{
+                                              alignItems: "center"
+                                            }}
                                           >
                                             <Chip
                                               label={
@@ -486,7 +491,7 @@ const AsbestonSample = ({
                                           </a>
                                         )}
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -515,7 +520,7 @@ autoComplete="off"
                                           }}
                                         />
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="riskType"
                                           name="riskType"
@@ -548,7 +553,7 @@ autoComplete="off"
                                           )}
                                         </select>
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="floor"
                                           name="floor"
@@ -583,7 +588,7 @@ autoComplete="off"
                                             ))}
                                         </select>
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="room"
                                           name="room"
@@ -617,7 +622,7 @@ autoComplete="off"
                                             ))}
                                         </select>
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -643,7 +648,7 @@ autoComplete="off"
                                           }}
                                         />
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -669,7 +674,7 @@ autoComplete="off"
                                           }}
                                         />
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="riskType"
                                           name="riskType"
@@ -697,7 +702,7 @@ autoComplete="off"
                                           ))}
                                         </select>
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -725,7 +730,7 @@ autoComplete="off"
                                           }}
                                         />
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -752,7 +757,7 @@ autoComplete="off"
                                           }}
                                         />
                                       </Grid>
-                                      <Grid item xs={12} sm={6}>
+                                      <Grid size={{ xs: 12, sm: 6 }}>
                                         <FormControlLabel
                                           control={
                                             <Checkbox
@@ -768,7 +773,7 @@ autoComplete="off"
                                           label="Mark sample as removed"
                                         />
                                       </Grid>
-                                      <Grid item sm={12}>
+                                      <Grid size={{ sm: 12 }}>
                                         <label
                                           htmlFor="folder"
                                           name="folder"
@@ -795,15 +800,17 @@ autoComplete="off"
                                     </Grid>
                                   </Box>
                                 </Grid>
-                                <Grid sm={6}>
+                                <Grid size={{ sm: 6 }}>
                                   <Grid container>
-                                    <Grid sm={12}>
+                                    <Grid size={{ sm: 12 }}>
                                       <Box
-                                        padding={2}
                                         style={{
                                           backgroundColor: "white",
                                           margin: "10px",
                                           borderRadius: "5px",
+                                        }}
+                                        sx={{
+                                          padding: 2
                                         }}
                                       >
                                         <Typography variant="h6" gutterBottom>
@@ -811,7 +818,7 @@ autoComplete="off"
                                         </Typography>
                                         <hr />
                                         <Grid container spacing={1}>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -846,7 +853,7 @@ autoComplete="off"
                                               )}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -878,7 +885,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -912,7 +919,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -953,13 +960,15 @@ autoComplete="off"
                                         </Grid>
                                       </Box>
                                     </Grid>
-                                    <Grid sm={12}>
+                                    <Grid size={{ sm: 12 }}>
                                       <Box
-                                        padding={2}
                                         style={{
                                           backgroundColor: "white",
                                           margin: "10px",
                                           borderRadius: "5px",
+                                        }}
+                                        sx={{
+                                          padding: 2
                                         }}
                                       >
                                         <Typography variant="h6" gutterBottom>
@@ -967,12 +976,12 @@ autoComplete="off"
                                         </Typography>
                                         <hr />
                                         <Grid container spacing={1}>
-                                          <Grid item xs={12} sm={12}>
+                                          <Grid size={{ xs: 12, sm: 12 }}>
                                             <b style={{ color: "gray" }}>
                                               &nbsp;NORMAL ACTIVITY
                                             </b>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1006,7 +1015,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1042,12 +1051,12 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={12}>
+                                          <Grid size={{ xs: 12, sm: 12 }}>
                                             <b style={{ color: "gray" }}>
                                               &nbsp;DISTURBANCE LIKELIHOOD
                                             </b>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1079,7 +1088,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1113,7 +1122,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1146,12 +1155,12 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={12}>
+                                          <Grid size={{ xs: 12, sm: 12 }}>
                                             <b style={{ color: "gray" }}>
                                               &nbsp;HUMAN EXPOSURE POTENTIAL
                                             </b>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1195,7 +1204,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1229,7 +1238,7 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={4}>
+                                          <Grid size={{ xs: 12, sm: 4 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1264,12 +1273,12 @@ autoComplete="off"
                                               ))}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={12}>
+                                          <Grid size={{ xs: 12, sm: 12 }}>
                                             <b style={{ color: "gray" }}>
                                               &nbsp;HUMAN EXPOSURE POTENTIAL
                                             </b>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1307,7 +1316,7 @@ autoComplete="off"
                                               )}
                                             </select>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1352,13 +1361,15 @@ autoComplete="off"
                                   </Grid>
                                 </Grid>
 
-                                <Grid sm={12}>
+                                <Grid size={{ sm: 12 }}>
                                   <Box
-                                    p={2}
                                     style={{
                                       backgroundColor: "white",
                                       margin: "10px",
                                       borderRadius: "5px",
+                                    }}
+                                    sx={{
+                                      p: 2
                                     }}
                                   >
                                     <Typography variant="h6" gutterBottom>
@@ -1366,9 +1377,9 @@ autoComplete="off"
                                     </Typography>
                                     <hr />
                                     <Grid container spacing={1}>
-                                      <Grid item xs={6}>
+                                      <Grid size={{ xs: 6 }}>
                                         <Grid container>
-                                          <Grid xs={12}>
+                                          <Grid size={{ xs: 12 }}>
                                             <div
                                               style={{
                                                 display: "flex",
@@ -1462,7 +1473,7 @@ autoComplete="off"
                                               </div>
                                             </div>
                                           </Grid>
-                                          <Grid item sm={12}>
+                                          <Grid size={{ sm: 12 }}>
                                             <label
                                               htmlFor="folder"
                                               name="folder"
@@ -1487,7 +1498,7 @@ autoComplete="off"
                                               }}
                                             />
                                           </Grid>
-                                          <Grid item sm={12}>
+                                          <Grid size={{ sm: 12 }}>
                                             <label
                                               htmlFor="folder"
                                               name="folder"
@@ -1517,20 +1528,21 @@ autoComplete="off"
                                           </Grid>
                                         </Grid>
                                       </Grid>
-                                      <Grid item xs={6}>
+                                      <Grid size={{ xs: 6 }}>
                                         <Grid container>
-                                          <Grid xs={12}>
+                                          <Grid size={{ xs: 12 }}>
                                             <Box
-                                              display="flex"
-                                              alignItems="center"
-                                              justifyContent="center"
-                                              p={2}
-                                              mb={2}
                                               style={{
                                                 height: "290px",
                                                 marginTop: "-40px",
                                               }}
-                                            >
+                                              sx={{
+                                                display: "flex",
+                                                alignItems: "center",
+                                                justifyContent: "center",
+                                                p: 2,
+                                                mb: 2
+                                              }}>
                                               <img
                                                 src="/RiskScore.png"
                                                 alt="Risk Score Matrix"
@@ -1541,7 +1553,7 @@ autoComplete="off"
                                               />
                                             </Box>
                                           </Grid>
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1573,7 +1585,7 @@ autoComplete="off"
                                             />
                                           </Grid>
 
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1603,7 +1615,7 @@ autoComplete="off"
                                             />
                                           </Grid>
 
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1636,7 +1648,7 @@ autoComplete="off"
                                             </select>
                                           </Grid>
 
-                                          <Grid item xs={12} sm={6}>
+                                          <Grid size={{ xs: 12, sm: 6 }}>
                                             <label
                                               htmlFor="riskType"
                                               name="riskType"
@@ -1675,11 +1687,10 @@ autoComplete="off"
                                   </Box>
                                 </Grid>
                                 <Grid container spacing={1}>
-                                  <Grid item lg={12}>
+                                  <Grid size={{ lg: 12 }}>
                                     <Grid container>
-                                      <Grid xs={12}>
+                                      <Grid size={{ xs: 12 }}>
                                         <Box
-                                          p={2}
                                           style={{
                                             margin: "10px",
                                             borderRadius: "5px",
@@ -1688,6 +1699,9 @@ autoComplete="off"
                                             flexDirection: "row",
                                             alignItems: "center",
                                             gap: "10px",
+                                          }}
+                                          sx={{
+                                            p: 2
                                           }}
                                         >
                                           {/* Why are these two buttons not visible, i want one to be blue and other to be blue outline and i'm using mui */}

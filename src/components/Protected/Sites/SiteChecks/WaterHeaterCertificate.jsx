@@ -1101,7 +1101,7 @@ const WaterHeaterCertificate = ({
       }
 
       const filesToUpload = files.slice(0, availableParams.length);
-      const token = sasToken || await getSasToken();
+      const token = sasToken || (await getSasToken());
       if (!sasToken && token) {
         setSasToken(token);
       }

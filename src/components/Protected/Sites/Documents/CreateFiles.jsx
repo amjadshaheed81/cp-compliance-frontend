@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Modal, Typography, Box, GridLegacy as Grid, Paper, InputAdornment } from "@mui/material";
+import { Button, Modal, Typography, Box, Grid, Paper, InputAdornment } from "@mui/material";
 import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { useForm } from "react-hook-form";
@@ -262,38 +262,63 @@ const CreateFiles = ({
                 onClose={handleClose}
                 maxWidth="lg"
                 fullWidth
-                PaperProps={{
-                    component: "form",
-                    onSubmit: handleSubmit(async (formData) => {
-                        try {
-                            setIsLoading(true);
-                            let folderIdForUpload = selectedMandatoryFolder?.[0]?.id;
-                            const isStautoryFolderSelected = !!(
-                                !selectedMandatoryFolder?.[0]?.requirement &&
-                                selectedMandatoryFolder?.[0]?.id &&
-                                isStatutory
-                            );
-                            const isStautoryFileSelected = !!(
-                                selectedMandatoryFile?.length > 0 && isStatutory
-                            );
-                            let fileExtensionValue = "";
-
-                            if (isStautoryFolderSelected && !isStautoryFileSelected) {
-                                const res = await get(
-                                    `/api/document/parent/${selectedMandatoryFolder?.[0]?.id}/folders?siteId=${siteSelectedForGlobal?.siteId}`
+                slotProps={{
+                    paper: {
+                        component: "form",
+                        onSubmit: handleSubmit(async (formData) => {
+                            try {
+                                setIsLoading(true);
+                                let folderIdForUpload = selectedMandatoryFolder?.[0]?.id;
+                                const isStautoryFolderSelected = !!(
+                                    !selectedMandatoryFolder?.[0]?.requirement &&
+                                    selectedMandatoryFolder?.[0]?.id &&
+                                    isStatutory
                                 );
-                                const files = res?.document?.files;
-                                if (files) {
-                                    const fileIds = files?.map((item) => item.id);
+                                const isStautoryFileSelected = !!(
+                                    selectedMandatoryFile?.length > 0 && isStatutory
+                                );
+                                let fileExtensionValue = "";
+
+                                if (isStautoryFolderSelected && !isStautoryFileSelected) {
+                                    const res = await get(
+                                        `/api/document/parent/${selectedMandatoryFolder?.[0]?.id}/folders?siteId=${siteSelectedForGlobal?.siteId}`
+                                    );
+                                    const files = res?.document?.files;
+                                    if (files) {
+                                        const fileIds = files?.map((item) => item.id);
+                                        const url = `/api/document/tag-file`;
+                                        const data = {
+                                            fileIds: fileIds,
+                                            statutoryCategoryId: folderData?.id,
+                                        };
+                                        const res = await put(url, data);
+                                        if (res?.status === 200) {
+                                            setIsLoading(false);
+                                            toast.success("Files tagged successfully.");
+                                            handleClose();
+                                            refresh();
+                                        } else {
+                                            setIsLoading(false);
+                                            toast.error("Something went wrong while tagging files.");
+                                            handleClose();
+                                        }
+                                    } else {
+                                        setIsLoading(false);
+                                        toast.warning(
+                                            "There are no files available in this document to tag."
+                                        );
+                                    }
+                                } else if (isStautoryFileSelected && !isStautoryFolderSelected) {
+                                    const fileId = selectedMandatoryFile[0]?.id;
                                     const url = `/api/document/tag-file`;
                                     const data = {
-                                        fileIds: fileIds,
+                                        fileId: fileId,
                                         statutoryCategoryId: folderData?.id,
                                     };
                                     const res = await put(url, data);
                                     if (res?.status === 200) {
                                         setIsLoading(false);
-                                        toast.success("Files tagged successfully.");
+                                        toast.success("File tagged successfully.");
                                         handleClose();
                                         refresh();
                                     } else {
@@ -302,87 +327,88 @@ const CreateFiles = ({
                                         handleClose();
                                     }
                                 } else {
-                                    setIsLoading(false);
-                                    toast.warning(
-                                        "There are no files available in this document to tag."
-                                    );
-                                }
-                            } else if (isStautoryFileSelected && !isStautoryFolderSelected) {
-                                const fileId = selectedMandatoryFile[0]?.id;
-                                const url = `/api/document/tag-file`;
-                                const data = {
-                                    fileId: fileId,
-                                    statutoryCategoryId: folderData?.id,
-                                };
-                                const res = await put(url, data);
-                                if (res?.status === 200) {
-                                    setIsLoading(false);
-                                    toast.success("File tagged successfully.");
-                                    handleClose();
-                                    refresh();
-                                } else {
-                                    setIsLoading(false);
-                                    toast.error("Something went wrong while tagging files.");
-                                    handleClose();
-                                }
-                            } else {
-                                if (isStatutory) {
-                                    if (
-                                        selectedMandatoryFolder?.length === 0 &&
-                                        selectedMandatoryFile?.length === 0
-                                    ) {
-                                        setIsLoading(false);
-                                        toast.warn(
-                                            "Please select folder to upload file in Statutory"
-                                        );
-                                        return;
-                                    } else {
-                                        if (selectedMandatoryFolder?.length > 0) {
-                                            folderIdForUpload = selectedMandatoryFolder[0].id;
+                                    if (isStatutory) {
+                                        if (
+                                            selectedMandatoryFolder?.length === 0 &&
+                                            selectedMandatoryFile?.length === 0
+                                        ) {
+                                            setIsLoading(false);
+                                            toast.warn(
+                                                "Please select folder to upload file in Statutory"
+                                            );
+                                            return;
+                                        } else {
+                                            if (selectedMandatoryFolder?.length > 0) {
+                                                folderIdForUpload = selectedMandatoryFolder[0].id;
+                                            }
                                         }
                                     }
-                                }
 
-                                const data = {
-                                    folderId: folderIdForUpload,
-                                    files: [],
-                                };
+                                    const data = {
+                                        folderId: folderIdForUpload,
+                                        files: [],
+                                    };
 
-                                if (isStatutory) {
-                                    if (selectedMandatoryFile?.length > 0) {
-                                        // Handle mandatory file selection
-                                        data.folderId = selectedMandatoryFile[0].folderId;
-                                        const response = await fetch(
-                                            selectedMandatoryFile[0].fileBlobUrl
-                                        );
-                                        const fileBlob = await response.blob();
-                                        fileExtensionValue =
-                                            selectedMandatoryFile[0]?.name?.split(".")?.[1];
-                                        const file = new File(
-                                            [fileBlob],
-                                            selectedMandatoryFile[0].fileName,
-                                            {
-                                                type: fileBlob.type,
+                                    if (isStatutory) {
+                                        if (selectedMandatoryFile?.length > 0) {
+                                            // Handle mandatory file selection
+                                            data.folderId = selectedMandatoryFile[0].folderId;
+                                            const response = await fetch(
+                                                selectedMandatoryFile[0].fileBlobUrl
+                                            );
+                                            const fileBlob = await response.blob();
+                                            fileExtensionValue =
+                                                selectedMandatoryFile[0]?.name?.split(".")?.[1];
+                                            const file = new File(
+                                                [fileBlob],
+                                                selectedMandatoryFile[0].fileName,
+                                                {
+                                                    type: fileBlob.type,
+                                                }
+                                            );
+                                            const dataTransfer = new DataTransfer();
+                                            for (let i = 0; i < formData.fileUpload?.length || 0; i++) {
+                                                dataTransfer.items.add(formData.fileUpload[i]);
                                             }
-                                        );
-                                        const dataTransfer = new DataTransfer();
-                                        for (let i = 0; i < formData.fileUpload?.length || 0; i++) {
-                                            dataTransfer.items.add(formData.fileUpload[i]);
-                                        }
-                                        dataTransfer.items.add(file);
-                                        formData.fileUpload = dataTransfer.files;
+                                            dataTransfer.items.add(file);
+                                            formData.fileUpload = dataTransfer.files;
 
-                                        data.files.push({
-                                            ...formData,
-                                            name: formData?.name || selectedMandatoryFile[0].fileName,
-                                            fileVersion: selectedMandatoryFolder?.[0]?.fileVersion
-                                                ? Number(selectedMandatoryFolder?.[0]?.fileVersion) + 1
-                                                : 1,
-                                            siteId: siteSelectedForGlobal?.siteId,
-                                            issueDate: formatDateForAPI(formData?.issueDate),
-                                            expiryDate: formatDateForAPI(formData?.expiryDate),
-                                        });
-                                    } else if (formData?.fileUpload?.length > 0) {
+                                            data.files.push({
+                                                ...formData,
+                                                name: formData?.name || selectedMandatoryFile[0].fileName,
+                                                fileVersion: selectedMandatoryFolder?.[0]?.fileVersion
+                                                    ? Number(selectedMandatoryFolder?.[0]?.fileVersion) + 1
+                                                    : 1,
+                                                siteId: siteSelectedForGlobal?.siteId,
+                                                issueDate: formatDateForAPI(formData?.issueDate),
+                                                expiryDate: formatDateForAPI(formData?.expiryDate),
+                                            });
+                                        } else if (formData?.fileUpload?.length > 0) {
+                                            data.files.push({
+                                                ...formData,
+                                                name: formData?.name,
+                                                fileVersion: selectedMandatoryFolder?.[0]?.fileVersion
+                                                    ? Number(selectedMandatoryFolder?.[0]?.fileVersion) + 1
+                                                    : 1,
+                                                siteId: siteSelectedForGlobal?.siteId,
+                                                issueDate: formatDateForAPI(formData?.issueDate),
+                                                expiryDate: formatDateForAPI(formData?.expiryDate),
+                                            });
+                                        } else {
+                                            setIsLoading(false);
+                                            toast.warn(
+                                                "Please select file from select file or upload new version to proceed."
+                                            );
+                                            return;
+                                        }
+                                    } else {
+                                        // Non-statutory upload
+                                        if (!formData?.fileUpload?.[0]) {
+                                            setIsLoading(false);
+                                            toast.error("Please select a file to upload");
+                                            return;
+                                        }
+
                                         data.files.push({
                                             ...formData,
                                             name: formData?.name,
@@ -393,63 +419,39 @@ const CreateFiles = ({
                                             issueDate: formatDateForAPI(formData?.issueDate),
                                             expiryDate: formatDateForAPI(formData?.expiryDate),
                                         });
-                                    } else {
-                                        setIsLoading(false);
-                                        toast.warn(
-                                            "Please select file from select file or upload new version to proceed."
-                                        );
-                                        return;
-                                    }
-                                } else {
-                                    // Non-statutory upload
-                                    if (!formData?.fileUpload?.[0]) {
-                                        setIsLoading(false);
-                                        toast.error("Please select a file to upload");
-                                        return;
                                     }
 
-                                    data.files.push({
-                                        ...formData,
-                                        name: formData?.name,
-                                        fileVersion: selectedMandatoryFolder?.[0]?.fileVersion
-                                            ? Number(selectedMandatoryFolder?.[0]?.fileVersion) + 1
-                                            : 1,
-                                        siteId: siteSelectedForGlobal?.siteId,
-                                        issueDate: formatDateForAPI(formData?.issueDate),
-                                        expiryDate: formatDateForAPI(formData?.expiryDate),
-                                    });
+                                    const fileExtension = isStatutory
+                                        ? fileExtensionValue
+                                        : formData.fileUpload[0].name?.split(".")?.pop()?.toLowerCase();
+                                    const originalFileName = formData.fileUpload[0].name;
+                                    const lastDotIndex = originalFileName.lastIndexOf('.');
+                                    const fileNameWithoutExt = lastDotIndex >= 0
+                                        ? originalFileName.substring(0, lastDotIndex)
+                                        : originalFileName;
+
+                                    data.files[0].name =
+                                        formData?.name?.length > 0
+                                            ? `${formData?.name}.${fileExtension}`
+                                            : `${fileNameWithoutExt}.${fileExtension}`;
+
+                                    await submitFile(data, formData.fileUpload[0], formData);
+
+                                    if (!isStatutory && data.files[0].expiryDate) {
+                                        await checkAndAddExpiryCalenderEvent(data.files[0], data.folderId);
+                                    }
+
+                                    setIsLoading(false);
                                 }
-
-                                const fileExtension = isStatutory
-                                    ? fileExtensionValue
-                                    : formData.fileUpload[0].name?.split(".")?.pop()?.toLowerCase();
-                                const originalFileName = formData.fileUpload[0].name;
-                                const lastDotIndex = originalFileName.lastIndexOf('.');
-                                const fileNameWithoutExt = lastDotIndex >= 0
-                                    ? originalFileName.substring(0, lastDotIndex)
-                                    : originalFileName;
-
-                                data.files[0].name =
-                                    formData?.name?.length > 0
-                                        ? `${formData?.name}.${fileExtension}`
-                                        : `${fileNameWithoutExt}.${fileExtension}`;
-
-                                await submitFile(data, formData.fileUpload[0], formData);
-
-                                if (!isStatutory && data.files[0].expiryDate) {
-                                    await checkAndAddExpiryCalenderEvent(data.files[0], data.folderId);
-                                }
-
+                            } catch (e) {
+                                console.error("Upload error:", e);
+                                toast.error(
+                                    "Something went wrong while adding new file. Please try again!!"
+                                );
                                 setIsLoading(false);
                             }
-                        } catch (e) {
-                            console.error("Upload error:", e);
-                            toast.error(
-                                "Something went wrong while adding new file. Please try again!!"
-                            );
-                            setIsLoading(false);
-                        }
-                    }),
+                        }),
+                    }
                 }}
             >
                 <DialogTitle sx={{ borderBottom: 1, borderColor: 'divider', pb: 2 }}>
@@ -457,9 +459,9 @@ const CreateFiles = ({
                 </DialogTitle>
                 <DialogContent dividers sx={{ pt: 3 }}>
                     <Grid container spacing={3}>
-                        <Grid item xs={12} md={8}>
+                        <Grid size={{ xs: 12, md: 8 }}>
                             <Grid container spacing={2}>
-                                <Grid item xs={12} sm={6}>
+                                <Grid size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         label={isStatutory ? "Requirement" : "Folder"}
                                         fullWidth
@@ -475,7 +477,7 @@ const CreateFiles = ({
                                         {...register("folderName")}
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={6}>
+                                <Grid size={{ xs: 12, sm: 6 }}>
                                     <TextField
                                         label="File Name"
                                         fullWidth
@@ -485,7 +487,7 @@ const CreateFiles = ({
                                         helperText="Leave empty to use original file name"
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <TextField
                                         label="Version"
                                         fullWidth
@@ -500,14 +502,13 @@ const CreateFiles = ({
                                         {...register("version")}
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <TextField
                                         label="Issue Date"
                                         type="date"
                                         fullWidth
                                         variant="outlined"
                                         size="small"
-                                        InputLabelProps={{ shrink: true }}
                                         {...register("issueDate", {
                                             onChange: (e) => {
                                                 if (e.target.value) {
@@ -519,20 +520,23 @@ const CreateFiles = ({
                                                 }
                                             }
                                         })}
-                                    />
+                                        slotProps={{
+                                            inputLabel: { shrink: true }
+                                        }} />
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <TextField
                                         label="Expiry Date"
                                         type="date"
                                         fullWidth
                                         variant="outlined"
                                         size="small"
-                                        InputLabelProps={{ shrink: true }}
                                         {...register("expiryDate")}
-                                    />
+                                        slotProps={{
+                                            inputLabel: { shrink: true }
+                                        }} />
                                 </Grid>
-                                <Grid item xs={12}>
+                                <Grid size={{ xs: 12 }}>
                                     <TextField
                                         label={isStatutory ? "Reference Number" : "Notes"}
                                         fullWidth
@@ -545,7 +549,7 @@ const CreateFiles = ({
                                     />
                                 </Grid>
                                 {!isStatutory && (
-                                    <Grid item xs={12}>
+                                    <Grid size={{ xs: 12 }}>
                                         <MandatoryFolders
                                             isStatutory={isStatutory}
                                             isSingleFolderSelect={isStatutory ? false : true}
@@ -557,7 +561,7 @@ const CreateFiles = ({
                             </Grid>
                         </Grid>
 
-                        <Grid item xs={12} md={4}>
+                        <Grid size={{ xs: 12, md: 4 }}>
                             <Paper
                                 elevation={0}
                                 sx={{
@@ -591,11 +595,15 @@ const CreateFiles = ({
                                     Drag & Drop or Click to Upload
                                 </Typography>
 
-                                <Typography variant="body2" color="text.secondary" gutterBottom>
+                                <Typography variant="body2" gutterBottom sx={{
+                                    color: "text.secondary"
+                                }}>
                                     Supports all file types
                                 </Typography>
 
-                                <Typography variant="caption" color="text.secondary" gutterBottom>
+                                <Typography variant="caption" gutterBottom sx={{
+                                    color: "text.secondary"
+                                }}>
                                     Maximum file size: 100MB
                                 </Typography>
 
@@ -615,7 +623,9 @@ const CreateFiles = ({
                                             📎 {fileName}
                                         </Typography>
                                         {fileSize && (
-                                            <Typography variant="caption" color="text.secondary">
+                                            <Typography variant="caption" sx={{
+                                                color: "text.secondary"
+                                            }}>
                                                 Size: {fileSize}
                                             </Typography>
                                         )}
@@ -645,7 +655,9 @@ const CreateFiles = ({
                         {isLoading && (
                             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
                                 <CircularProgress size={20} />
-                                <Typography variant="body2" color="text.secondary">
+                                <Typography variant="body2" sx={{
+                                    color: "text.secondary"
+                                }}>
                                     Uploading...
                                 </Typography>
                             </Box>

@@ -18,7 +18,7 @@ import {
   DialogActions,
   Dialog,
   Typography,
-  GridLegacy as Grid,
+  Grid,
 } from "@mui/material";
 import { createUpdatePreActions } from "../../../../store/thunk/preActions";
 import { get, put, putMultiPartFormData } from "../../../../api";
@@ -232,13 +232,13 @@ const ViewEditPreAction = ({
           <DialogContent dividers>
             <Fragment>
               <Grid container>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Typography variant="h6" gutterBottom>
                     Action
                   </Typography>
                   <Grid container spacing={2}>
-                    <Grid item xs={12} sm={4}>
-                      <Grid item xs={12} sm={12}>
+                    <Grid size={{ xs: 12, sm: 4 }}>
+                      <Grid size={{ xs: 12, sm: 12 }}>
                         <label htmlFor="consequence" name="consequence">
                           Consequence
                         </label>
@@ -254,7 +254,7 @@ const ViewEditPreAction = ({
                           ))}
                         </select>
                       </Grid>
-                      <Grid item xs={12} sm={12}>
+                      <Grid size={{ xs: 12, sm: 12 }}>
                         <label htmlFor="likelihood" name="likelihood">
                           Likelihood
                         </label>
@@ -271,18 +271,19 @@ const ViewEditPreAction = ({
                         </select>
                       </Grid>
                     </Grid>
-                    <Grid item xs={12} sm={8}>
+                    <Grid size={{ xs: 12, sm: 8 }}>
                       <Box
-                        display="flex"
-                        alignItems="center"
-                        justifyContent="center"
-                        p={2}
-                        mb={2}
                         style={{
                           height: "290px",
                           marginTop: "-20px",
                         }}
-                      >
+                        sx={{
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "center",
+                          p: 2,
+                          mb: 2
+                        }}>
                         <img
                           src="/RiskScore.png"
                           alt="Risk Score Matrix"
@@ -290,7 +291,7 @@ const ViewEditPreAction = ({
                         />
                       </Box>
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <label htmlFor="observation" name="observation">
                         Observation
                       </label>
@@ -311,7 +312,7 @@ const ViewEditPreAction = ({
                         }}
                       />
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <label htmlFor="requiredAction" name="requiredAction">
                         Required Action
                       </label>

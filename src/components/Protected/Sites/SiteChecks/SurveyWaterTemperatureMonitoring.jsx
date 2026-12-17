@@ -14,7 +14,7 @@ import {
   DialogActions,
   Dialog,
   Typography,
-  GridLegacy as Grid,
+  Grid,
   Autocomplete,
   Box,
 } from "@mui/material";
@@ -559,964 +559,965 @@ const SurveyWaterTemperatureMonitoring = ({
 
 
   return (
-      <>
-        <Dialog
-            open={readingPopShow}
-            onClose={() => {
-              setReadingPop(null);
-              setReadingPopShow(false)
-              getSurvey()
-            }}
-            maxWidth="lg"
-            fullWidth
-        >
-          <form onSubmit={addReadingSave}>
-            <DialogTitle>
-              Add Reading{" "}
-              {formData[readingPop]?.assetId
-                  ? "(" +
-                  siteAssets
-                      .filter((a) => a.assetId == formData[readingPop]?.assetId)
-                      .map(
-                          (option) => option.assetId + " "+ option.assetName + " - " + option.category
-                      )[0] +
-                  ")"
-                  : ""}
-            </DialogTitle>
-            <DialogContent dividers>
-              <Fragment>
-                <Grid container>
-                  <>
-                    <Grid sm={4}>
-                      <label htmlFor="outletType">Outlet Type</label>
-                      <input
-                          style={{ maxWidth: "300px" }}
-                          type="text"
-                          autoComplete="off"
-                          readOnly
-                          onFocus={(e) => e.target.removeAttribute("readonly")}
-                          className="form-control"
-                          id="outletType"
-                          disabled
-                          value={formData?.[readingPop]?.outletType}
-                      />
-                    </Grid>
-                    <Grid sm={4}>
-                      <label htmlFor="outletType">Temperature</label>
-                      <input
-                          style={{ maxWidth: "300px" }}
-                          type="text"
-                          autoComplete="off"
-                          readOnly
-                          onFocus={(e) => e.target.removeAttribute("readonly")}
-                          className="form-control"
-                          id="outletType"
-                          disabled
-                          value={formData?.[readingPop]?.temperature}
-                      />
-                    </Grid>
-                    <Grid sm={4}>
-                      <label htmlFor="outletType">Location</label>
-                      <input
-                          style={{ maxWidth: "300px" }}
-                          type="text"
-                          autoComplete="off"
-                          readOnly
-                          onFocus={(e) => e.target.removeAttribute("readonly")}
-                          className="form-control"
-                          id="outletType"
-                          disabled
-                          value={getName(readingPop)}
-                      />
-                    </Grid>
-                    <Grid sm={12}>
-                      <div
-                          className="table-responsive"
-                          style={{ marginTop: "30px" }}
-                      >
-                        <table className="table table-bordered f-11">
-                          <thead className="table-dark">
-                          <tr>
-                            <th></th>
-                            <th>Test Date</th>
-                            <th>Reading</th>
-                          </tr>
-                          </thead>
-                          <tbody>
-                          <tr>
-                            <td>
-                              Reading 1{" "}
-                              <b style={{ color: "red" }}> 30 seconds </b>
-                            </td>
-                            <td
-                                rowSpan={3}
-                                style={{ verticalAlign: "middle" }}
-                            >
-                              <DatePicker
-                                  value={
-                                    formData?.[readingPop]?.update
-                                        ? formData?.[readingPop]?.r1Date
-                                        : moment()
-                                  }
-                                  onChange={(date) => {
-                                    const uformData = [...formData];
-                                    const udata = {
-                                      ...formData[readingPop],
-                                      r1Date: new Date(
-                                          date.getTime() -
-                                          date.getTimezoneOffset() * 60000
-                                      ).toISOString(),
-                                      update: true,
-                                    };
-                                    uformData[readingPop] = udata;
-                                    setFormData(uformData);
-                                  }}
-                              />
-                              {/* // <input
-                              //   type="date"
-                              //   className="form-control"
-                              //     name="r1Date"
-                              //     required
-                              //   onChange={(e) => handleInputChange(e, readingPop)}
-                              // /> */}
-                            </td>
-                            <td>
-                              <input
-                                  type="number"
-                                  onWheel={(e) => e.target.blur()}
-                                  className="form-control"
-                                  name="reading1"
-                                  value={formData?.[readingPop]?.reading1 || ""}
-                                  required
-                                  style={{
-                                    color:
-                                        isRed1 ? "red" : "green",
-                                    fontWeight: "600",
-                                  }}
-                                  onChange={(e) =>
-                                      handleInputChange(e, readingPop)
-                                  }
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              Reading 2{" "}
-
-                              <b style={{ color: "red" }}> 60 seconds </b>
-                            </td>
-                            <td>
-                              <input
-                                  type="number"
-                                  onWheel={(e) => e.target.blur()}
-                                  className="form-control"
-                                  name="reading2"
-                                  required
-                                  value={formData?.[readingPop]?.reading2 || ""}
-                                  style={{
-                                    color:isRed2 ? "red" : "green",
-                                    fontWeight: "600",
-                                  }}
-                                  onChange={(e) =>
-                                      handleInputChange(e, readingPop)
-                                  }
-                              />
-                            </td>
-                          </tr>
-                          <tr>
-                            <td>
-                              Reading 3{" "}
-                              <b style={{ color: "red" }}> 120 seconds </b>
-                            </td>
-                            <td>
-                              <input
-                                  type="number"
-                                  onWheel={(e) => e.target.blur()}
-                                  required
-                                  className="form-control"
-                                  name="reading3"
-                                  value={formData?.[readingPop]?.reading3 || ""}
-                                  style={{
-                                    color:isRed3 ? "red" : "green",
-                                    fontWeight: "600",
-                                  }}
-                                  onChange={(e) =>
-                                      handleInputChange(e, readingPop)
-                                  }
-                              />
-                            </td>
-                          </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </Grid>
-                  </>
-
-                  {/* {action && (
-                  <Grid item xs={12}>
-                    <Typography variant="h6" gutterBottom>
-                      Action
-                    </Typography>
-                    <Grid container spacing={2}>
-                      <Grid item xs={12} sm={4}>
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-danger text-light"
-                          onClick={() => {
-                            setAction2(true);
-                            setAction(false);
-                          }}
-                        >
-                          <i className="fas fa-circle-exclamation" /> Add Action
-                        </button>
-                      </Grid>
-                    </Grid>
-                  </Grid>
-                )} */}
-                  {isRed && (
-                      <Grid item xs={12}>
-                        <Typography variant="h6" gutterBottom>
-                          Action
-                        </Typography>
-                        <Grid container spacing={2}>
-                          <Grid item xs={12} sm={4}>
-                            <Grid item xs={12} sm={12}>
-                              <label htmlFor="consequence" name="consequence">
-                                Consequence
-                              </label>
-                              <select
-                                  required
-                                  className="form-control form-select"
-                                  value={formData?.[readingPop]?.consequence}
-                                  name="consequence"
-                                  onChange={(e) => handleInputChange2(e)}
-                              >
-                                <option value="">Select </option>
-                                {[1, 2, 3, 4, 5].map((num) => (
-                                    <option value={num}>{num} </option>
-                                ))}
-                              </select>
-                            </Grid>
-                            <Grid item xs={12} sm={12}>
-                              <label htmlFor="likelihood" name="likelihood">
-                                Likelihood
-                              </label>
-                              <select
-                                  required
-                                  className="form-control form-select"
-                                  name="likelihood"
-                                  value={formData?.[readingPop]?.likelihood}
-                                  onChange={(e) => handleInputChange2(e)}
-                              >
-                                <option value="">Select </option>
-                                {[1, 2, 3, 4, 5].map((num) => (
-                                    <option value={num}>{num} </option>
-                                ))}
-                              </select>
-                            </Grid>
-                          </Grid>
-                          <Grid item xs={12} sm={8}>
-                            <Box
-                                display="flex"
-                                alignItems="center"
-                                justifyContent="center"
-                                p={2}
-                                mb={2}
-                                style={{
-                                  height: "290px",
-                                  marginTop: "-20px",
-                                }}
-                            >
-                              <img
-                                  src="/RiskScore.png"
-                                  alt="Risk Score Matrix"
-                                  style={{ width: "100%", height: "100%" }}
-                              />
-                            </Box>
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <label htmlFor="observation" name="observation">
-                              Observation
-                            </label>
-                            <textarea
-                                //disabled={quest[idx]?.completed}
-                                value={formData?.[readingPop]?.observation}
-                                name="observation"
-                                className="form-control"
-                                id="observation"
-                                rows="2"
-                                required
-                                onChange={(e) => handleInputChange2(e)}
-                                style={{
-                                  width: "100%",
-                                  padding: "10px",
-                                  margin: "8px 0",
-                                  borderRadius: "4px",
-                                  border: "1px solid #ccc",
-                                }}
-                            />
-                          </Grid>
-                          <Grid item xs={12} sm={6}>
-                            <label htmlFor="requiredAction" name="requiredAction">
-                              Required Action
-                            </label>
-                            <textarea
-                                name="requiredAction"
-                                className="form-control"
-                                id="requiredAction"
-                                rows="2"
-                                value={formData?.[readingPop]?.requiredAction}
-                                required
-                                onChange={(e) => handleInputChange2(e)}
-                                style={{
-                                  width: "100%",
-                                  padding: "10px",
-                                  margin: "8px 0",
-                                  borderRadius: "4px",
-                                  border: "1px solid #ccc",
-                                }}
-                            />
-                          </Grid>
-                        </Grid>
-                      </Grid>
-                  )}
-                </Grid>
-                {/* <div className="float-end"><small className="alert alert-info p-2">Please click on Save before proceeding to the next Asset</small></div> */}
-              </Fragment>
-            </DialogContent>
-            <DialogActions>
-              <Button
-                  type="button"
-                  onClick={() => { setReadingPop(null);
-                    setReadingPopShow(false);
-                    getSurvey();
-                  }}
-                  className="bg-light text-primary"
-              >
-                Cancel
-              </Button>
-              <button
-                  type="submit"
-                  //onClick={addReadingSave}
-                  style={{
-                    width: "150px",
-                    marginBottom: "20px",
-                    margin: "10px",
-                    float: "right",
-                  }}
-                  className="btn btn-primary text-white pr-2"
-              >
-                {readingPop === (formData?.length -1)? 'Save & Close' : 'Next'}
-              </button>
-              {/* <button
-              type="button"
-              onClick={(e) => {
-                if(!action) {
-                  addReadingSave(e);
-                  return;
-                }
-                setReadingPop((prev) => {
-                  const nextIndex = prev < formData.length - 1 ? prev + 1 : prev;
-                  // Ensure the next index has default/blank values
-                  setFormData((prevData) => {
-                    const updatedData = [...prevData];
-                    updatedData[nextIndex] = { ...updatedData[nextIndex], reading1: "", reading2: "", reading3: "", r1Date: new Date().toISOString(), update: true };
-                    return updatedData;
-                  });
-                  return nextIndex;
-                });
-              }}
-              style={{
-                width: "150px",
-                marginBottom: "20px",
-                margin: "10px",
-                float: "right",
-              }}
-              className="btn btn-primary text-white pr-2"
-            >
-              Next
-            </button> */}
-
-            </DialogActions>
-          </form>
-        </Dialog>
-
-        <Dialog
-            open={showHistory !== null}
-            onClose={() => {
-              setShowHistory(null);
-            }}
-            maxWidth="lg"
-            fullWidth
-        >
-          <DialogTitle>Reading History {" "}
-            {formData[showHistory]?.assetId
+    <>
+      <Dialog
+          open={readingPopShow}
+          onClose={() => {
+            setReadingPop(null);
+            setReadingPopShow(false)
+            getSurvey()
+          }}
+          maxWidth="lg"
+          fullWidth
+      >
+        <form onSubmit={addReadingSave}>
+          <DialogTitle>
+            Add Reading{" "}
+            {formData[readingPop]?.assetId
                 ? "(" +
                 siteAssets
-                    .filter((a) => a.assetId == formData[showHistory]?.assetId)
+                    .filter((a) => a.assetId == formData[readingPop]?.assetId)
                     .map(
                         (option) => option.assetId + " "+ option.assetName + " - " + option.category
                     )[0] +
                 ")"
-                : ""} {" - "} {getName(showHistory)}</DialogTitle>
+                : ""}
+          </DialogTitle>
           <DialogContent dividers>
             <Fragment>
               <Grid container>
-                <Grid sm={12}>
-                  <div className="table-responsive" style={{ marginTop: "30px" }}>
-                    <table className="table table-bordered f-11">
-                      <thead className="table-dark">
-                      <tr>
-                        <th>Test Date</th>
-                        <th>Expiry Date</th>
-                        <th>Reading 1</th>
-                        <th>Reading 2</th>
-                        <th>Reading 3</th>
-                      </tr>
-                      </thead>
-                      <tbody>
-                      {alldata
-                          ?.filter(
-                              (a) =>
-                                  a.reading1 && a.reading2 && a.reading3 &&
-                                  a.assetId === formData[showHistory]?.assetId &&
-                                  a.temperature ===
-                                  formData[showHistory]?.temperature &&
-                                  a.normalRunTime ===
-                                  formData[showHistory]?.normalRunTime &&
-                                  a.outletType ===
-                                  formData[showHistory]?.outletType &&
-                                  a.usageFrequency ===
-                                  formData[showHistory]?.usageFrequency &&
-                                  a.floor === formData[showHistory]?.floor &&
-                                  a.room === formData[showHistory]?.room
-                          )
-                          ?.map((i) => (
-                              <tr>
-                                <td>
-                                  {i?.r1Date
-                                      ? moment(i?.r1Date).format("DD/MM/YYYY")
-                                      : ""}
-                                </td>
-                                <td>
-                                  {i?.r1Date
-                                      ? dateFormatFromFrequency(
-                                          i?.r1Date?.split("T")?.[0]
-                                      )
-                                      : ""}
-                                </td>
-                                <td
-                                    style={{
-                                      color:
-                                          (i?.temperature === "Hot" &&
-                                              Number(i?.reading1) < 50) ||
-                                          (i?.temperature === "Cold" &&
-                                              Number(i?.reading1) > 20)
-                                              ? "red"
-                                              : "green",
-                                      fontWeight: "600",
-                                    }}
-                                >
-                                  {i?.reading1}
-                                </td>
-                                <td
-                                    style={{
-                                      color:
-                                          (i?.temperature === "Hot" &&
-                                              Number(i?.reading1) < 50) ||
-                                          (i?.temperature === "Cold" &&
-                                              Number(i?.reading1) > 20)
-                                              ? "red"
-                                              : "green",
-                                      fontWeight: "600",
-                                    }}
-                                >
-                                  {i?.reading2}
-                                </td>
-                                <td
-                                    style={{
-                                      color:
-                                          (i?.temperature === "Hot" &&
-                                              Number(i?.reading1) < 50) ||
-                                          (i?.temperature === "Cold" &&
-                                              Number(i?.reading1) > 20)
-                                              ? "red"
-                                              : "green",
-                                      fontWeight: "600",
-                                    }}
-                                >
-                                  {i?.reading3}
-                                </td>
-                              </tr>
-                          ))}
-                      </tbody>
-                    </table>
-                  </div>
+                <>
+                  <Grid size={{ sm: 4 }}>
+                    <label htmlFor="outletType">Outlet Type</label>
+                    <input
+                        style={{ maxWidth: "300px" }}
+                        type="text"
+                        autoComplete="off"
+                        readOnly
+                        onFocus={(e) => e.target.removeAttribute("readonly")}
+                        className="form-control"
+                        id="outletType"
+                        disabled
+                        value={formData?.[readingPop]?.outletType}
+                    />
+                  </Grid>
+                  <Grid size={{ sm: 4 }}>
+                    <label htmlFor="outletType">Temperature</label>
+                    <input
+                        style={{ maxWidth: "300px" }}
+                        type="text"
+                        autoComplete="off"
+                        readOnly
+                        onFocus={(e) => e.target.removeAttribute("readonly")}
+                        className="form-control"
+                        id="outletType"
+                        disabled
+                        value={formData?.[readingPop]?.temperature}
+                    />
+                  </Grid>
+                  <Grid size={{ sm: 4 }}>
+                    <label htmlFor="outletType">Location</label>
+                    <input
+                        style={{ maxWidth: "300px" }}
+                        type="text"
+                        autoComplete="off"
+                        readOnly
+                        onFocus={(e) => e.target.removeAttribute("readonly")}
+                        className="form-control"
+                        id="outletType"
+                        disabled
+                        value={getName(readingPop)}
+                    />
+                  </Grid>
+                  <Grid size={{ sm: 12 }}>
+                    <div
+                        className="table-responsive"
+                        style={{ marginTop: "30px" }}
+                    >
+                      <table className="table table-bordered f-11">
+                        <thead className="table-dark">
+                        <tr>
+                          <th></th>
+                          <th>Test Date</th>
+                          <th>Reading</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>
+                            Reading 1{" "}
+                            <b style={{ color: "red" }}> 30 seconds </b>
+                          </td>
+                          <td
+                              rowSpan={3}
+                              style={{ verticalAlign: "middle" }}
+                          >
+                            <DatePicker
+                                value={
+                                  formData?.[readingPop]?.update
+                                      ? formData?.[readingPop]?.r1Date
+                                      : moment()
+                                }
+                                onChange={(date) => {
+                                  const uformData = [...formData];
+                                  const udata = {
+                                    ...formData[readingPop],
+                                    r1Date: new Date(
+                                        date.getTime() -
+                                        date.getTimezoneOffset() * 60000
+                                    ).toISOString(),
+                                    update: true,
+                                  };
+                                  uformData[readingPop] = udata;
+                                  setFormData(uformData);
+                                }}
+                            />
+                            {/* // <input
+                            //   type="date"
+                            //   className="form-control"
+                            //     name="r1Date"
+                            //     required
+                            //   onChange={(e) => handleInputChange(e, readingPop)}
+                            // /> */}
+                          </td>
+                          <td>
+                            <input
+                                type="number"
+                                onWheel={(e) => e.target.blur()}
+                                className="form-control"
+                                name="reading1"
+                                value={formData?.[readingPop]?.reading1 || ""}
+                                required
+                                style={{
+                                  color:
+                                      isRed1 ? "red" : "green",
+                                  fontWeight: "600",
+                                }}
+                                onChange={(e) =>
+                                    handleInputChange(e, readingPop)
+                                }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Reading 2{" "}
+
+                            <b style={{ color: "red" }}> 60 seconds </b>
+                          </td>
+                          <td>
+                            <input
+                                type="number"
+                                onWheel={(e) => e.target.blur()}
+                                className="form-control"
+                                name="reading2"
+                                required
+                                value={formData?.[readingPop]?.reading2 || ""}
+                                style={{
+                                  color:isRed2 ? "red" : "green",
+                                  fontWeight: "600",
+                                }}
+                                onChange={(e) =>
+                                    handleInputChange(e, readingPop)
+                                }
+                            />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            Reading 3{" "}
+                            <b style={{ color: "red" }}> 120 seconds </b>
+                          </td>
+                          <td>
+                            <input
+                                type="number"
+                                onWheel={(e) => e.target.blur()}
+                                required
+                                className="form-control"
+                                name="reading3"
+                                value={formData?.[readingPop]?.reading3 || ""}
+                                style={{
+                                  color:isRed3 ? "red" : "green",
+                                  fontWeight: "600",
+                                }}
+                                onChange={(e) =>
+                                    handleInputChange(e, readingPop)
+                                }
+                            />
+                          </td>
+                        </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </Grid>
+                </>
+
+                {/* {action && (
+                <Grid size={{ xs: 12 }}>
+                  <Typography variant="h6" gutterBottom>
+                    Action
+                  </Typography>
+                  <Grid container spacing={2}>
+                    <Grid size={{ xs: 12, sm: 4 }}>
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-danger text-light"
+                        onClick={() => {
+                          setAction2(true);
+                          setAction(false);
+                        }}
+                      >
+                        <i className="fas fa-circle-exclamation" /> Add Action
+                      </button>
+                    </Grid>
+                  </Grid>
                 </Grid>
+              )} */}
+                {isRed && (
+                    <Grid size={{ xs: 12 }}>
+                      <Typography variant="h6" gutterBottom>
+                        Action
+                      </Typography>
+                      <Grid container spacing={2}>
+                        <Grid size={{ xs: 12, sm: 4 }}>
+                          <Grid size={{ xs: 12, sm: 12 }}>
+                            <label htmlFor="consequence" name="consequence">
+                              Consequence
+                            </label>
+                            <select
+                                required
+                                className="form-control form-select"
+                                value={formData?.[readingPop]?.consequence}
+                                name="consequence"
+                                onChange={(e) => handleInputChange2(e)}
+                            >
+                              <option value="">Select </option>
+                              {[1, 2, 3, 4, 5].map((num) => (
+                                  <option value={num}>{num} </option>
+                              ))}
+                            </select>
+                          </Grid>
+                          <Grid size={{ xs: 12, sm: 12 }}>
+                            <label htmlFor="likelihood" name="likelihood">
+                              Likelihood
+                            </label>
+                            <select
+                                required
+                                className="form-control form-select"
+                                name="likelihood"
+                                value={formData?.[readingPop]?.likelihood}
+                                onChange={(e) => handleInputChange2(e)}
+                            >
+                              <option value="">Select </option>
+                              {[1, 2, 3, 4, 5].map((num) => (
+                                  <option value={num}>{num} </option>
+                              ))}
+                            </select>
+                          </Grid>
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 8 }}>
+                          <Box
+                            style={{
+                              height: "290px",
+                              marginTop: "-20px",
+                            }}
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              p: 2,
+                              mb: 2
+                            }}>
+                            <img
+                                src="/RiskScore.png"
+                                alt="Risk Score Matrix"
+                                style={{ width: "100%", height: "100%" }}
+                            />
+                          </Box>
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 6 }}>
+                          <label htmlFor="observation" name="observation">
+                            Observation
+                          </label>
+                          <textarea
+                              //disabled={quest[idx]?.completed}
+                              value={formData?.[readingPop]?.observation}
+                              name="observation"
+                              className="form-control"
+                              id="observation"
+                              rows="2"
+                              required
+                              onChange={(e) => handleInputChange2(e)}
+                              style={{
+                                width: "100%",
+                                padding: "10px",
+                                margin: "8px 0",
+                                borderRadius: "4px",
+                                border: "1px solid #ccc",
+                              }}
+                          />
+                        </Grid>
+                        <Grid size={{ xs: 12, sm: 6 }}>
+                          <label htmlFor="requiredAction" name="requiredAction">
+                            Required Action
+                          </label>
+                          <textarea
+                              name="requiredAction"
+                              className="form-control"
+                              id="requiredAction"
+                              rows="2"
+                              value={formData?.[readingPop]?.requiredAction}
+                              required
+                              onChange={(e) => handleInputChange2(e)}
+                              style={{
+                                width: "100%",
+                                padding: "10px",
+                                margin: "8px 0",
+                                borderRadius: "4px",
+                                border: "1px solid #ccc",
+                              }}
+                          />
+                        </Grid>
+                      </Grid>
+                    </Grid>
+                )}
               </Grid>
+              {/* <div className="float-end"><small className="alert alert-info p-2">Please click on Save before proceeding to the next Asset</small></div> */}
             </Fragment>
           </DialogContent>
           <DialogActions>
-
             <Button
-                className="bg-primary text-white"
-                onClick={() => {
-                  setShowHistory(null);
+                type="button"
+                onClick={() => { setReadingPop(null);
+                  setReadingPopShow(false);
+                  getSurvey();
                 }}
+                className="bg-light text-primary"
             >
-              Close
+              Cancel
             </Button>
-            {showHistory < (formData.length - 1) &&
-                <Button
-                    className="bg-primary text-white"
-                    onClick={() => {
-                      setShowHistory((prev) => (prev < formData.length - 1 ? prev + 1 : prev));
-                    }}
-                >
-                  Next
-                </Button>
-            }
+            <button
+                type="submit"
+                //onClick={addReadingSave}
+                style={{
+                  width: "150px",
+                  marginBottom: "20px",
+                  margin: "10px",
+                  float: "right",
+                }}
+                className="btn btn-primary text-white pr-2"
+            >
+              {readingPop === (formData?.length -1)? 'Save & Close' : 'Next'}
+            </button>
+            {/* <button
+            type="button"
+            onClick={(e) => {
+              if(!action) {
+                addReadingSave(e);
+                return;
+              }
+              setReadingPop((prev) => {
+                const nextIndex = prev < formData.length - 1 ? prev + 1 : prev;
+                // Ensure the next index has default/blank values
+                setFormData((prevData) => {
+                  const updatedData = [...prevData];
+                  updatedData[nextIndex] = { ...updatedData[nextIndex], reading1: "", reading2: "", reading3: "", r1Date: new Date().toISOString(), update: true };
+                  return updatedData;
+                });
+                return nextIndex;
+              });
+            }}
+            style={{
+              width: "150px",
+              marginBottom: "20px",
+              margin: "10px",
+              float: "right",
+            }}
+            className="btn btn-primary text-white pr-2"
+          >
+            Next
+          </button> */}
+
           </DialogActions>
-        </Dialog>
+        </form>
+      </Dialog>
 
-        <form onSubmit={addSiteCheckSurvey2}>
-          <Grid container>
-            <Grid sm={4}>
-              <Typography variant="h6" gutterBottom>
-                Water - Outlet Temperature - Tests{" "}
-                <Chip
-                    color={completed ? "success" : "warning"}
-                    label={"In progress"}
-                />
-              </Typography>
-            </Grid>
-            <Grid sm={4}>
-              <button
-                  type="button"
-                  disabled={isDownloadingPdf || isLoading || !checkId}
-                  title="Download a fresh PDF of all latest saved water temperature readings"
-                  style={{
-                    minWidth: "150px",
-                    marginBottom: "20px",
-                    margin: "10px",
-                    float: "right",
-                  }}
-                  className="btn btn-outline-primary"
-                  onClick={downloadLatestPdf}
-              >
-                {isDownloadingPdf ? "Preparing PDF..." : "Download PDF"}
-              </button>
-            </Grid>
-            <Grid sm={4}>
-              <button
-                  type="button"
-                  style={{
-                    width: "150px",
-                    marginBottom: "20px",
-                    margin: "10px",
-                    float: "right",
-                  }}
-                  className="btn btn-primary btn-light"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    const uformData = [...formData];
-                    uformData.push({new: true});
-                    setFormData(uformData);
-                  }}
-              >
-                Add outlet
-              </button>
-            </Grid>
-
-            <Grid sm={12}>
-              {isAdmin && formData.some((item) => item?.completed) && (
-                  <div className="alert alert-info py-2 mb-2">
-                    <i className="fas fa-grip-vertical me-2"></i>
-                    Admin: drag saved outlets or type an Order number to move them, and edit the saved dropdown fields directly.
-                    Click Save to persist the highlighted changes.
-                  </div>
-              )}
-              {hasUnsavedAdminChanges && (
-                  <div className="alert alert-warning py-2 mb-2">
-                    <strong>Unsaved changes:</strong> changed cells are highlighted.
-                    Save before leaving this Site Check, or you will be asked to confirm leaving without saving.
-                  </div>
-              )}
-              <div className="table-responsive">
-                <table className="table table-bordered f-11">
-                  <thead className="table-dark">
-                  <tr>
-                    <th scope="col">Order</th>
-                    <th scope="col">Asset</th>
-                    <th scope="col">Outlet Type</th>
-                    <th scope="col">Temperature</th>
-                    <th scope="col">Norm Run Time</th>
-                    <th scope="col">Usage Frequency</th>
-                    <th scope="col">Floor</th>
-                    <th scope="col">Room</th>
-                    <th scope="col">Readings</th>
-                    <th scope="col"></th>
-                  </tr>
-                  </thead>
-                  <tbody>
-                  {isLoading && (
-                      <tr>
-                        <td colSpan={9} align="center"><CircularProgress /></td>
-                      </tr>
-                  )}
-                  {!isLoading &&
-                      formData?.map((d, idx) => {
-                        const isAllFilled =
-                            formData[idx].assetId &&
-                            formData?.[idx]?.outletType &&
-                            formData?.[idx]?.temperature &&
-                            formData?.[idx]?.normalRunTime &&
-                            formData?.[idx]?.usageFrequency &&
-                            formData?.[idx]?.floor &&
-                            formData?.[idx]?.room;
-                        const assetName = siteAssets
-                            .filter((a) => a.assetId == formData[idx].assetId)
-                            .map(
-                                (option) => option.assetId + " - "+ option.assetName + " - " + option.category
-                            )?.[0];
-                        const isPersistedRow = Boolean(
-                            formData?.[idx]?.id && formData?.[idx]?.assetId
-                        );
-                        if (!(isAdmin && isPersistedRow)) {
-                          formData[idx].completed =
-                              formData?.[idx]?.completed && isAllFilled;
-                        }
-                        const canAdminEditSavedRow = isAdmin && isPersistedRow;
-                        const changedFields = getChangedFields(formData?.[idx]);
-                        const changedFieldSet = new Set(changedFields);
-                        const rowHasUnsavedChanges = changedFields.length > 0;
-                        const changedCellClass = (field) =>
-                            changedFieldSet.has(field) ? "table-warning" : "";
-                        // Asset options: exclude only other rows' assets so current row's selection stays visible
-                        // Assets must have category=Mechanical, subCategory=Water Services, subCategory2=Outlet, subCategory3=Tap or Shower (add via Site > Assets)
-                        const assetOptions = siteAssets
-                            .filter(s => s.category === "Mechanical" && s.subCategory === "Water Services" && s.subCategory2 === "Outlet" && (s.subCategory3 === "Tap" || s.subCategory3 === "Shower"))
-                            .filter(s => !formData?.filter((_, i) => i !== idx).map(a => a.assetId).includes(s.assetId))
-                            .map((option) => ({
-                              key: option.assetId,
-                              label: option.assetId + " - " + option.assetName + " - " + option.category,
-                            }));
-                        const selectedAssetOption = assetOptions.find(o => o.key == formData[idx]?.assetId) || null;
-                        console.log("[SurveyWaterTemp] row", idx, "assetId", formData[idx]?.assetId, "assetOptions", assetOptions?.length, "selected", selectedAssetOption, "siteAssets", siteAssets?.length);
-                        return (
-                            <tr
-                                key={formData?.[idx]?.assetId ? `asset-${formData[idx].assetId}` : `new-${idx}`}
-                                onDragOver={(e) => {
-                                  if (isAdmin && formData?.[idx]?.completed && draggedRowIndex !== null) {
-                                    e.preventDefault();
-                                  }
-                                }}
-                                onDrop={(e) => {
-                                  e.preventDefault();
-                                  handleCompletedOutletDrop(draggedRowIndex, idx);
-                                }}
-                            >
-                              <td className={changedCellClass("sortOrder")}>
-                                {formData?.[idx]?.completed ? (
-                                    <SortableOrderControl
-                                        value={formData?.[idx]?.sortOrder}
-                                        max={formData.filter((item) => item?.id && item?.assetId).length}
-                                        canEdit={isAdmin && isPersistedRow}
-                                        dirty={changedFieldSet.has("sortOrder")}
-                                        onMove={(position) =>
-                                            movePersistedOutletToPosition(formData?.[idx]?.id, position)
-                                        }
-                                        onDragStart={(e) => {
-                                          setDraggedRowIndex(idx);
-                                          e.dataTransfer.effectAllowed = "move";
-                                          e.dataTransfer.setData(
-                                              "text/plain",
-                                              String(formData?.[idx]?.assetId ?? idx)
-                                          );
-                                        }}
-                                        onDragEnd={() => setDraggedRowIndex(null)}
-                                        title="Drag the handle or type an order number, then Save"
-                                    />
-                                ) : (
-                                    <input
-                                        value={formData?.[idx]?.sortOrder}
-                                        type="number"
-                                        min="1"
-                                        name="sortOrder"
-                                        id="sortOrder"
-                                        className="form-control"
-                                        onChange={(e) => handleInputChange(e, idx)}
-                                        required
-                                    /> )}
+      <Dialog
+          open={showHistory !== null}
+          onClose={() => {
+            setShowHistory(null);
+          }}
+          maxWidth="lg"
+          fullWidth
+      >
+        <DialogTitle>Reading History {" "}
+          {formData[showHistory]?.assetId
+              ? "(" +
+              siteAssets
+                  .filter((a) => a.assetId == formData[showHistory]?.assetId)
+                  .map(
+                      (option) => option.assetId + " "+ option.assetName + " - " + option.category
+                  )[0] +
+              ")"
+              : ""} {" - "} {getName(showHistory)}</DialogTitle>
+        <DialogContent dividers>
+          <Fragment>
+            <Grid container>
+              <Grid size={{ sm: 12 }}>
+                <div className="table-responsive" style={{ marginTop: "30px" }}>
+                  <table className="table table-bordered f-11">
+                    <thead className="table-dark">
+                    <tr>
+                      <th>Test Date</th>
+                      <th>Expiry Date</th>
+                      <th>Reading 1</th>
+                      <th>Reading 2</th>
+                      <th>Reading 3</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {alldata
+                        ?.filter(
+                            (a) =>
+                                a.reading1 && a.reading2 && a.reading3 &&
+                                a.assetId === formData[showHistory]?.assetId &&
+                                a.temperature ===
+                                formData[showHistory]?.temperature &&
+                                a.normalRunTime ===
+                                formData[showHistory]?.normalRunTime &&
+                                a.outletType ===
+                                formData[showHistory]?.outletType &&
+                                a.usageFrequency ===
+                                formData[showHistory]?.usageFrequency &&
+                                a.floor === formData[showHistory]?.floor &&
+                                a.room === formData[showHistory]?.room
+                        )
+                        ?.map((i) => (
+                            <tr>
+                              <td>
+                                {i?.r1Date
+                                    ? moment(i?.r1Date).format("DD/MM/YYYY")
+                                    : ""}
                               </td>
                               <td>
-                                {formData?.[idx]?.completed ? (
-                                    <p>{assetName}</p>
-                                ) : (
-                                    <Autocomplete
-                                        id={`assetId-${idx}`}
-                                        disabled={formData?.[idx]?.completed}
-                                        value={selectedAssetOption}
-                                        onChange={(event, item) => {
-                                          const uformData = [...formData];
-                                          uformData[idx].assetId = item?.key;
-                                          setFormData(uformData);
-                                        }}
-                                        options={assetOptions}
-                                        getOptionLabel={(option) => option?.label ?? ""}
-                                        renderInput={(params) => (
-                                            <div ref={params.InputProps.ref}>
-                                              <input
-                                                  type="text"
-                                                  autoComplete="off"
-                                                  readOnly
-                                                  onFocus={(e) => e.target.removeAttribute("readonly")}
-                                                  {...params.inputProps}
-                                                  required
-                                                  disabled={formData?.[idx]?.completed}
-                                                  className="form-control"
-                                              />
-                                            </div>
-                                        )}
-                                    />
-                                )}
+                                {i?.r1Date
+                                    ? dateFormatFromFrequency(
+                                        i?.r1Date?.split("T")?.[0]
+                                    )
+                                    : ""}
                               </td>
-                              <td className={changedCellClass("outletType")}>
-                                <select
-                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                    name="outletType"
-                                    className="form-control form-select"
-                                    id="outletType"
-                                    value={formData?.[idx]?.outletType}
-                                    required
-                                    onChange={(e) => handleInputChange(e, idx)}
-                                >
-                                  <option value="">Select Outlet Type</option>
-                                  {outletoptions.map((option) => (
-                                      <option key={option} value={option}>
-                                        {option}
-                                      </option>
-                                  ))}
-                                </select>
-                              </td>
-                              <td className={changedCellClass("temperature")}>
-                                <select
-                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                    name="temperature"
-                                    className="form-control form-select"
-                                    id="temperature"
-                                    required
-                                    value={formData?.[idx]?.temperature}
-                                    onChange={(e) => handleInputChange(e, idx)}
-                                >
-                                  <option value="">Select temperature</option>
-                                  {tempratureoptions.map((option) => (
-                                      <option key={option} value={option}>
-                                        {option}
-                                      </option>
-                                  ))}
-                                </select>
-                              </td>
-
                               <td
-                                  className={changedCellClass("normalRunTime")}
-                                  style={{ width: "150px" }}
+                                  style={{
+                                    color:
+                                        (i?.temperature === "Hot" &&
+                                            Number(i?.reading1) < 50) ||
+                                        (i?.temperature === "Cold" &&
+                                            Number(i?.reading1) > 20)
+                                            ? "red"
+                                            : "green",
+                                    fontWeight: "600",
+                                  }}
                               >
-                                <select
-                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                    name="normalRunTime"
-                                    className="form-control form-select"
-                                    id="normalRunTime"
-                                    required
-                                    value={formData?.[idx]?.normalRunTime}
-                                    onChange={(e) => handleInputChange(e, idx)}
-                                >
-                                  <option value="">Select</option>
-                                  {normruntime.map((option) => (
-                                      <option key={option} value={option}>
-                                        {option}
-                                      </option>
-                                  ))}
-                                </select>
+                                {i?.reading1}
                               </td>
-                              <td className={changedCellClass("usageFrequency")}>
-                                <select
-                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                    name="usageFrequency"
-                                    className="form-control form-select"
-                                    id="usageFrequency"
-                                    required
-                                    value={formData?.[idx]?.usageFrequency}
-                                    onChange={(e) => handleInputChange(e, idx)}
-                                >
-                                  <option value="">Select frequency</option>
-                                  <option value="None">None</option>
-                                  <option value="Daily">Daily</option>
-                                  <option value="Weekly">Weekly</option>
-                                  <option value="Monthly">Monthly</option>
-                                  <option value="Yearly">Yearly</option>
-                                </select>
+                              <td
+                                  style={{
+                                    color:
+                                        (i?.temperature === "Hot" &&
+                                            Number(i?.reading1) < 50) ||
+                                        (i?.temperature === "Cold" &&
+                                            Number(i?.reading1) > 20)
+                                            ? "red"
+                                            : "green",
+                                    fontWeight: "600",
+                                  }}
+                              >
+                                {i?.reading2}
                               </td>
-                              <td className={changedCellClass("floor")}>
-                                {formData?.[idx]?.completed && !canAdminEditSavedRow ? (
-                                    formData?.[idx]?.floor != 'null' ? getNodeName(formData?.[idx]?.floor) : '--'
-                                ) : (
-                                    <select
-                                        disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                        className="form-control form-select"
-                                        name="floor"
-                                        value={getLayoutSelectValue(formData?.[idx]?.floor, "floor")}
-                                        required
-                                        onChange={(e) => handleInputChange(e, idx)}
-                                    >
-                                      <option value="">Select </option>
-                                      {siteLayout
-                                          .filter((site) => site.nodeType === "floor")
-                                          .map((site) => (
-                                              <option key={site.id} value={site.nodeName}>
-                                                {site.nodeName}{" "}
-                                              </option>
-                                          ))}
-                                    </select>)}
-                              </td>
-                              <td className={changedCellClass("room")}>
-                                {formData?.[idx]?.completed && !canAdminEditSavedRow ? (
-                                    formData?.[idx]?.room != 'null' ? getNodeName(formData?.[idx]?.room) : '--'
-                                ) : (
-                                    <select
-                                        disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
-                                        className="form-control form-select"
-                                        name="room"
-                                        value={getLayoutSelectValue(formData?.[idx]?.room, "room")}
-                                        required
-                                        onChange={(e) => handleInputChange(e, idx)}
-                                    >
-                                      <option value="">Select </option>
-                                      {siteLayout
-                                          //.filter((site) => site.nodeType === "room")
-                                          .filter(
-                                              (site) =>
-                                                  site.nodeType === "room" &&
-                                                  site.parentNode === getLayoutNodeByStoredValue(
-                                                      formData?.[idx]?.floor,
-                                                      "floor"
-                                                  )?.id
-                                          )
-                                          .map((site) => (
-                                              <option key={site.id} value={site.nodeName}>
-                                                {site.nodeName}{" "}
-                                              </option>
-                                          ))}
-                                    </select>
-                                )}
-                              </td>
-                              <td style={{ width: "200px" }}>
-                                <p>
-                                  1st : {formData?.[idx]?.reading1 ?? ""}{" "}
-                                  {formData?.[idx]?.r1Date
-                                      ? "(" +
-                                      moment(String(formData?.[idx]?.r1Date)).format("DD-MM-YYYY")+
-                                      ")"
-                                      : "N/A"}
-                                </p>
-                                <p>
-                                  2nd : {formData?.[idx]?.reading2 ?? ""}{" "}
-                                  {formData?.[idx]?.r1Date
-                                      ? "(" +
-                                      moment(formData?.[idx]?.r1Date).format("DD-MM-YYYY")+
-                                      ")"
-                                      : "N/A"}
-                                </p>
-                                <p>
-                                  3rd : {formData?.[idx]?.reading3 ?? ""}{" "}
-                                  {formData?.[idx]?.r1Date
-                                      ? "(" +
-                                      moment(formData?.[idx]?.r1Date).format("DD-MM-YYYY")+
-                                      ")"
-                                      : "N/A"}
-                                </p>
-                              </td>
-
-                              <td style={{ width: "120px" }}>
-                                {rowHasUnsavedChanges && (
-                                    <div className="mb-1">
-                                      <span className="badge bg-warning text-dark">
-                                        Unsaved
-                                      </span>
-                                    </div>
-                                )}
-                                {isAllFilled && (
-                                    <button
-                                        type="button"
-                                        className="btn btn-sm btn-light text-dark"
-                                        onClick={() => {
-                                          setReadingPopShow(true)
-                                          setReadingPop(() => {
-                                            const nextIndex = idx;
-                                            // Ensure the next index has default/blank values
-                                            setFormData((prevData) => {
-                                              const updatedData = [...prevData];
-                                              updatedData[nextIndex] = { ...updatedData[nextIndex], reading1: "", reading2: "", reading3: "", r1Date: new Date().toISOString(), update: true };
-                                              return updatedData;
-                                            });
-                                            return nextIndex;
-                                          });
-                                        }}
-                                    >
-                                      <i className="fas fa-chart-line"></i>
-                                    </button>
-                                )}
-                                &nbsp;
-                                {isAllFilled && (
-                                    <button
-                                        type="button"
-                                        className="btn btn-sm btn-light text-dark"
-                                        onClick={() => {
-                                          setShowHistory(idx);
-                                        }}
-                                    >
-                                      <i className="fas fa-clock"></i>
-                                    </button>
-                                )}
-                                &nbsp;
-                                {!formData?.[idx]?.completed &&
-                                    <button
-                                        disabled={formData?.[idx]?.completed}
-                                        className="btn btn-sm btn-light text-dark"
-                                        onClick={() => {
-                                          const uformData = [...formData];
-                                          uformData.splice(idx, 1);
-                                          setFormData(uformData);
-                                        }}
-                                    >
-                                      <i className="fas fa-trash"></i>
-                                    </button>
-                                }
+                              <td
+                                  style={{
+                                    color:
+                                        (i?.temperature === "Hot" &&
+                                            Number(i?.reading1) < 50) ||
+                                        (i?.temperature === "Cold" &&
+                                            Number(i?.reading1) > 20)
+                                            ? "red"
+                                            : "green",
+                                    fontWeight: "600",
+                                  }}
+                              >
+                                {i?.reading3}
                               </td>
                             </tr>
-                        );
-                      })}
-                  </tbody>
-                </table>
-              </div>
+                        ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Grid>
             </Grid>
-            <Grid sm={12}>
-              <button
-                  style={{
-                    width: "150px",
-                    marginBottom: "20px",
-                    margin: "10px",
-                    float: "right",
+          </Fragment>
+        </DialogContent>
+        <DialogActions>
+
+          <Button
+              className="bg-primary text-white"
+              onClick={() => {
+                setShowHistory(null);
+              }}
+          >
+            Close
+          </Button>
+          {showHistory < (formData.length - 1) &&
+              <Button
+                  className="bg-primary text-white"
+                  onClick={() => {
+                    setShowHistory((prev) => (prev < formData.length - 1 ? prev + 1 : prev));
                   }}
-                  className="btn btn-primary text-white pr-2"
-                  type="submit"
               >
-                Save
-              </button>
-            </Grid>
+                Next
+              </Button>
+          }
+        </DialogActions>
+      </Dialog>
+
+      <form onSubmit={addSiteCheckSurvey2}>
+        <Grid container>
+          <Grid size={{ sm: 4 }}>
+            <Typography variant="h6" gutterBottom>
+              Water - Outlet Temperature - Tests{" "}
+              <Chip
+                  color={completed ? "success" : "warning"}
+                  label={"In progress"}
+              />
+            </Typography>
           </Grid>
-        </form>
-      </>
+          <Grid size={{ sm: 4 }}>
+            <button
+                type="button"
+                disabled={isDownloadingPdf || isLoading || !checkId}
+                title="Download a fresh PDF of all latest saved water temperature readings"
+                style={{
+                  minWidth: "150px",
+                  marginBottom: "20px",
+                  margin: "10px",
+                  float: "right",
+                }}
+                className="btn btn-outline-primary"
+                onClick={downloadLatestPdf}
+            >
+              {isDownloadingPdf ? "Preparing PDF..." : "Download PDF"}
+            </button>
+          </Grid>
+          <Grid size={{ sm: 4 }}>
+            <button
+                type="button"
+                style={{
+                  width: "150px",
+                  marginBottom: "20px",
+                  margin: "10px",
+                  float: "right",
+                }}
+                className="btn btn-primary btn-light"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const uformData = [...formData];
+                  uformData.push({new: true});
+                  setFormData(uformData);
+                }}
+            >
+              Add outlet
+            </button>
+          </Grid>
+
+          <Grid size={{ sm: 12 }}>
+            {isAdmin && formData.some((item) => item?.completed) && (
+                <div className="alert alert-info py-2 mb-2">
+                  <i className="fas fa-grip-vertical me-2"></i>
+                  Admin: drag saved outlets or type an Order number to move them, and edit the saved dropdown fields directly.
+                  Click Save to persist the highlighted changes.
+                </div>
+            )}
+            {hasUnsavedAdminChanges && (
+                <div className="alert alert-warning py-2 mb-2">
+                  <strong>Unsaved changes:</strong> changed cells are highlighted.
+                  Save before leaving this Site Check, or you will be asked to confirm leaving without saving.
+                </div>
+            )}
+            <div className="table-responsive">
+              <table className="table table-bordered f-11">
+                <thead className="table-dark">
+                <tr>
+                  <th scope="col">Order</th>
+                  <th scope="col">Asset</th>
+                  <th scope="col">Outlet Type</th>
+                  <th scope="col">Temperature</th>
+                  <th scope="col">Norm Run Time</th>
+                  <th scope="col">Usage Frequency</th>
+                  <th scope="col">Floor</th>
+                  <th scope="col">Room</th>
+                  <th scope="col">Readings</th>
+                  <th scope="col"></th>
+                </tr>
+                </thead>
+                <tbody>
+                {isLoading && (
+                    <tr>
+                      <td colSpan={9} align="center"><CircularProgress /></td>
+                    </tr>
+                )}
+                {!isLoading &&
+                    formData?.map((d, idx) => {
+                      const isAllFilled =
+                          formData[idx].assetId &&
+                          formData?.[idx]?.outletType &&
+                          formData?.[idx]?.temperature &&
+                          formData?.[idx]?.normalRunTime &&
+                          formData?.[idx]?.usageFrequency &&
+                          formData?.[idx]?.floor &&
+                          formData?.[idx]?.room;
+                      const assetName = siteAssets
+                          .filter((a) => a.assetId == formData[idx].assetId)
+                          .map(
+                              (option) => option.assetId + " - "+ option.assetName + " - " + option.category
+                          )?.[0];
+                      const isPersistedRow = Boolean(
+                          formData?.[idx]?.id && formData?.[idx]?.assetId
+                      );
+                      if (!(isAdmin && isPersistedRow)) {
+                        formData[idx].completed =
+                            formData?.[idx]?.completed && isAllFilled;
+                      }
+                      const canAdminEditSavedRow = isAdmin && isPersistedRow;
+                      const changedFields = getChangedFields(formData?.[idx]);
+                      const changedFieldSet = new Set(changedFields);
+                      const rowHasUnsavedChanges = changedFields.length > 0;
+                      const changedCellClass = (field) =>
+                          changedFieldSet.has(field) ? "table-warning" : "";
+                      // Asset options: exclude only other rows' assets so current row's selection stays visible
+                      // Assets must have category=Mechanical, subCategory=Water Services, subCategory2=Outlet, subCategory3=Tap or Shower (add via Site > Assets)
+                      const assetOptions = siteAssets
+                          .filter(s => s.category === "Mechanical" && s.subCategory === "Water Services" && s.subCategory2 === "Outlet" && (s.subCategory3 === "Tap" || s.subCategory3 === "Shower"))
+                          .filter(s => !formData?.filter((_, i) => i !== idx).map(a => a.assetId).includes(s.assetId))
+                          .map((option) => ({
+                            key: option.assetId,
+                            label: option.assetId + " - " + option.assetName + " - " + option.category,
+                          }));
+                      const selectedAssetOption = assetOptions.find(o => o.key == formData[idx]?.assetId) || null;
+                      console.log("[SurveyWaterTemp] row", idx, "assetId", formData[idx]?.assetId, "assetOptions", assetOptions?.length, "selected", selectedAssetOption, "siteAssets", siteAssets?.length);
+                      return (
+                        <tr
+                            key={formData?.[idx]?.assetId ? `asset-${formData[idx].assetId}` : `new-${idx}`}
+                            onDragOver={(e) => {
+                              if (isAdmin && formData?.[idx]?.completed && draggedRowIndex !== null) {
+                                e.preventDefault();
+                              }
+                            }}
+                            onDrop={(e) => {
+                              e.preventDefault();
+                              handleCompletedOutletDrop(draggedRowIndex, idx);
+                            }}
+                        >
+                          <td className={changedCellClass("sortOrder")}>
+                            {formData?.[idx]?.completed ? (
+                                <SortableOrderControl
+                                    value={formData?.[idx]?.sortOrder}
+                                    max={formData.filter((item) => item?.id && item?.assetId).length}
+                                    canEdit={isAdmin && isPersistedRow}
+                                    dirty={changedFieldSet.has("sortOrder")}
+                                    onMove={(position) =>
+                                        movePersistedOutletToPosition(formData?.[idx]?.id, position)
+                                    }
+                                    onDragStart={(e) => {
+                                      setDraggedRowIndex(idx);
+                                      e.dataTransfer.effectAllowed = "move";
+                                      e.dataTransfer.setData(
+                                          "text/plain",
+                                          String(formData?.[idx]?.assetId ?? idx)
+                                      );
+                                    }}
+                                    onDragEnd={() => setDraggedRowIndex(null)}
+                                    title="Drag the handle or type an order number, then Save"
+                                />
+                            ) : (
+                                <input
+                                    value={formData?.[idx]?.sortOrder}
+                                    type="number"
+                                    min="1"
+                                    name="sortOrder"
+                                    id="sortOrder"
+                                    className="form-control"
+                                    onChange={(e) => handleInputChange(e, idx)}
+                                    required
+                                /> )}
+                          </td>
+                          <td>
+                            {formData?.[idx]?.completed ? (
+                                <p>{assetName}</p>
+                            ) : (
+                                <Autocomplete
+                                    id={`assetId-${idx}`}
+                                    disabled={formData?.[idx]?.completed}
+                                    value={selectedAssetOption}
+                                    onChange={(event, item) => {
+                                      const uformData = [...formData];
+                                      uformData[idx].assetId = item?.key;
+                                      setFormData(uformData);
+                                    }}
+                                    options={assetOptions}
+                                    getOptionLabel={(option) => option?.label ?? ""}
+                                    renderInput={(params) => (
+                                        <div ref={params.slotProps.input.ref}>
+                                          <input
+                                              type="text"
+                                              autoComplete="off"
+                                              readOnly
+                                              onFocus={(e) => e.target.removeAttribute("readonly")}
+                                              {...params.slotProps.htmlInput}
+                                              required
+                                              disabled={formData?.[idx]?.completed}
+                                              className="form-control"
+                                          />
+                                        </div>
+                                    )}
+                                />
+                            )}
+                          </td>
+                          <td className={changedCellClass("outletType")}>
+                            <select
+                                disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                name="outletType"
+                                className="form-control form-select"
+                                id="outletType"
+                                value={formData?.[idx]?.outletType}
+                                required
+                                onChange={(e) => handleInputChange(e, idx)}
+                            >
+                              <option value="">Select Outlet Type</option>
+                              {outletoptions.map((option) => (
+                                  <option key={option} value={option}>
+                                    {option}
+                                  </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className={changedCellClass("temperature")}>
+                            <select
+                                disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                name="temperature"
+                                className="form-control form-select"
+                                id="temperature"
+                                required
+                                value={formData?.[idx]?.temperature}
+                                onChange={(e) => handleInputChange(e, idx)}
+                            >
+                              <option value="">Select temperature</option>
+                              {tempratureoptions.map((option) => (
+                                  <option key={option} value={option}>
+                                    {option}
+                                  </option>
+                              ))}
+                            </select>
+                          </td>
+
+                          <td
+                              className={changedCellClass("normalRunTime")}
+                              style={{ width: "150px" }}
+                          >
+                            <select
+                                disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                name="normalRunTime"
+                                className="form-control form-select"
+                                id="normalRunTime"
+                                required
+                                value={formData?.[idx]?.normalRunTime}
+                                onChange={(e) => handleInputChange(e, idx)}
+                            >
+                              <option value="">Select</option>
+                              {normruntime.map((option) => (
+                                  <option key={option} value={option}>
+                                    {option}
+                                  </option>
+                              ))}
+                            </select>
+                          </td>
+                          <td className={changedCellClass("usageFrequency")}>
+                            <select
+                                disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                name="usageFrequency"
+                                className="form-control form-select"
+                                id="usageFrequency"
+                                required
+                                value={formData?.[idx]?.usageFrequency}
+                                onChange={(e) => handleInputChange(e, idx)}
+                            >
+                              <option value="">Select frequency</option>
+                              <option value="None">None</option>
+                              <option value="Daily">Daily</option>
+                              <option value="Weekly">Weekly</option>
+                              <option value="Monthly">Monthly</option>
+                              <option value="Yearly">Yearly</option>
+                            </select>
+                          </td>
+                          <td className={changedCellClass("floor")}>
+                            {formData?.[idx]?.completed && !canAdminEditSavedRow ? (
+                                formData?.[idx]?.floor != 'null' ? getNodeName(formData?.[idx]?.floor) : '--'
+                            ) : (
+                                <select
+                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                    className="form-control form-select"
+                                    name="floor"
+                                    value={getLayoutSelectValue(formData?.[idx]?.floor, "floor")}
+                                    required
+                                    onChange={(e) => handleInputChange(e, idx)}
+                                >
+                                  <option value="">Select </option>
+                                  {siteLayout
+                                      .filter((site) => site.nodeType === "floor")
+                                      .map((site) => (
+                                          <option key={site.id} value={site.nodeName}>
+                                            {site.nodeName}{" "}
+                                          </option>
+                                      ))}
+                                </select>)}
+                          </td>
+                          <td className={changedCellClass("room")}>
+                            {formData?.[idx]?.completed && !canAdminEditSavedRow ? (
+                                formData?.[idx]?.room != 'null' ? getNodeName(formData?.[idx]?.room) : '--'
+                            ) : (
+                                <select
+                                    disabled={formData?.[idx]?.completed && !canAdminEditSavedRow}
+                                    className="form-control form-select"
+                                    name="room"
+                                    value={getLayoutSelectValue(formData?.[idx]?.room, "room")}
+                                    required
+                                    onChange={(e) => handleInputChange(e, idx)}
+                                >
+                                  <option value="">Select </option>
+                                  {siteLayout
+                                      //.filter((site) => site.nodeType === "room")
+                                      .filter(
+                                          (site) =>
+                                              site.nodeType === "room" &&
+                                              site.parentNode === getLayoutNodeByStoredValue(
+                                                  formData?.[idx]?.floor,
+                                                  "floor"
+                                              )?.id
+                                      )
+                                      .map((site) => (
+                                          <option key={site.id} value={site.nodeName}>
+                                            {site.nodeName}{" "}
+                                          </option>
+                                      ))}
+                                </select>
+                            )}
+                          </td>
+                          <td style={{ width: "200px" }}>
+                            <p>
+                              1st : {formData?.[idx]?.reading1 ?? ""}{" "}
+                              {formData?.[idx]?.r1Date
+                                  ? "(" +
+                                  moment(String(formData?.[idx]?.r1Date)).format("DD-MM-YYYY")+
+                                  ")"
+                                  : "N/A"}
+                            </p>
+                            <p>
+                              2nd : {formData?.[idx]?.reading2 ?? ""}{" "}
+                              {formData?.[idx]?.r1Date
+                                  ? "(" +
+                                  moment(formData?.[idx]?.r1Date).format("DD-MM-YYYY")+
+                                  ")"
+                                  : "N/A"}
+                            </p>
+                            <p>
+                              3rd : {formData?.[idx]?.reading3 ?? ""}{" "}
+                              {formData?.[idx]?.r1Date
+                                  ? "(" +
+                                  moment(formData?.[idx]?.r1Date).format("DD-MM-YYYY")+
+                                  ")"
+                                  : "N/A"}
+                            </p>
+                          </td>
+
+                          <td style={{ width: "120px" }}>
+                            {rowHasUnsavedChanges && (
+                                <div className="mb-1">
+                                  <span className="badge bg-warning text-dark">
+                                    Unsaved
+                                  </span>
+                                </div>
+                            )}
+                            {isAllFilled && (
+                                <button
+                                    type="button"
+                                    className="btn btn-sm btn-light text-dark"
+                                    onClick={() => {
+                                      setReadingPopShow(true)
+                                      setReadingPop(() => {
+                                        const nextIndex = idx;
+                                        // Ensure the next index has default/blank values
+                                        setFormData((prevData) => {
+                                          const updatedData = [...prevData];
+                                          updatedData[nextIndex] = { ...updatedData[nextIndex], reading1: "", reading2: "", reading3: "", r1Date: new Date().toISOString(), update: true };
+                                          return updatedData;
+                                        });
+                                        return nextIndex;
+                                      });
+                                    }}
+                                >
+                                  <i className="fas fa-chart-line"></i>
+                                </button>
+                            )}
+                            &nbsp;
+                            {isAllFilled && (
+                                <button
+                                    type="button"
+                                    className="btn btn-sm btn-light text-dark"
+                                    onClick={() => {
+                                      setShowHistory(idx);
+                                    }}
+                                >
+                                  <i className="fas fa-clock"></i>
+                                </button>
+                            )}
+                            &nbsp;
+                            {!formData?.[idx]?.completed &&
+                                <button
+                                    disabled={formData?.[idx]?.completed}
+                                    className="btn btn-sm btn-light text-dark"
+                                    onClick={() => {
+                                      const uformData = [...formData];
+                                      uformData.splice(idx, 1);
+                                      setFormData(uformData);
+                                    }}
+                                >
+                                  <i className="fas fa-trash"></i>
+                                </button>
+                            }
+                          </td>
+                        </tr>
+                      );
+                    })}
+                </tbody>
+              </table>
+            </div>
+          </Grid>
+          <Grid size={{ sm: 12 }}>
+            <button
+                style={{
+                  width: "150px",
+                  marginBottom: "20px",
+                  margin: "10px",
+                  float: "right",
+                }}
+                className="btn btn-primary text-white pr-2"
+                type="submit"
+            >
+              Save
+            </button>
+          </Grid>
+        </Grid>
+      </form>
+    </>
   );
 };
 

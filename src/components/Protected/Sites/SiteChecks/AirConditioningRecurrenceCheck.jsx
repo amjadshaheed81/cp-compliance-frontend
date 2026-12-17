@@ -436,7 +436,7 @@ const AirConditioningRecurrenceCheck = ({
             }
 
             // Ensure we have the folder id
-            const acFolderId = folderIds.airConditioning || await fetchSupportFolderStructure(siteId);
+            const acFolderId = folderIds.airConditioning || (await fetchSupportFolderStructure(siteId));
             if (!acFolderId) {
                 setSupportDocsByTimestamp({});
                 return;

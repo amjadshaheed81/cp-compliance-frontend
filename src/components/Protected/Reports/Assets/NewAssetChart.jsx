@@ -98,12 +98,13 @@ const NewAssetChart = ({ siteSelectedForGlobal }) => {
           <Switch
             checked={state.isIndividualSite}
             onChange={handleChange}
-            inputProps={{ "aria-label": "controlled" }}
+            slotProps={{
+              input: { "aria-label": "controlled" }
+            }}
           />
           <label>Individual Site</label>
         </div>
       </div>
-
 
       <div className="col-md-6 mt-4">
         <ValuationBySite data={chartResponse?.valuation} />

@@ -40,7 +40,12 @@ const MonthlyAuditActionChoices = ({ question, candidates, siteId, assets, disab
             </Typography>
             {options.length > 0 ? (
               <>
-                <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+                <Typography
+                  variant="body2"
+                  sx={{
+                    color: "text.secondary",
+                    mb: 1
+                  }}>
                   Existing Actions for this asset — select one if this is the same fault.
                 </Typography>
                 <FormControl size="small" fullWidth disabled={disabled}>
@@ -59,7 +64,9 @@ const MonthlyAuditActionChoices = ({ question, candidates, siteId, assets, disab
                       <MenuItem key={action.actionId} value={String(action.actionId)} sx={{ whiteSpace: "normal" }}>
                         <Box>
                           <Typography variant="body2">{actionText(action)}</Typography>
-                          <Typography variant="caption" color="text.secondary">
+                          <Typography variant="caption" sx={{
+                            color: "text.secondary"
+                          }}>
                             {action.observation || "No observation recorded"}
                           </Typography>
                         </Box>
@@ -72,14 +79,18 @@ const MonthlyAuditActionChoices = ({ question, candidates, siteId, assets, disab
                   <Box sx={{ p: 1.5, mt: 1, bgcolor: "action.hover", borderRadius: 1 }}>
                     <Typography variant="body2">{actionText(selected)}</Typography>
                     <Typography variant="body2">{selected.observation || "No observation recorded"}</Typography>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography variant="body2" sx={{
+                      color: "text.secondary"
+                    }}>
                       Required action: {selected.requiredAction || "Not recorded"}
                     </Typography>
                   </Box>
                 )}
               </>
             ) : (
-              <Typography variant="body2" color="text.secondary">
+              <Typography variant="body2" sx={{
+                color: "text.secondary"
+              }}>
                 No outstanding Action was found for this asset. Saving this failure will create a new Action.
               </Typography>
             )}

@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react";
-import { GridLegacy as Grid, Typography, Box, Button, CircularProgress, FormControl, InputLabel, Select, MenuItem, TextareaAutosize } from "@mui/material";
+import { Grid, Typography, Box, Button, CircularProgress, FormControl, InputLabel, Select, MenuItem, TextareaAutosize } from "@mui/material";
 import { toast } from "react-toastify";
 import { put } from "../../../../api";
 import moment from "moment";
@@ -167,13 +167,13 @@ const RiskScoreCard = ({
 
     return (
         <Grid container spacing={2}>
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <Typography variant="h6" gutterBottom>
                     Risk Score Card (<strong>Total Risk Score = {totalRiskScore}</strong>)
                 </Typography>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <FormControl fullWidth>
                     <InputLabel htmlFor="observation" shrink={!!riskData.observation} // Force label to shrink when content exists
                                 sx={{
@@ -202,7 +202,7 @@ const RiskScoreCard = ({
                 </FormControl>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <FormControl fullWidth>
                     <InputLabel htmlFor="requiredAction" shrink={!!riskData.requiredAction} // Force label to shrink when content exists
                                 sx={{
@@ -231,7 +231,7 @@ const RiskScoreCard = ({
                 </FormControl>
             </Grid>
 
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <FormControl fullWidth>
                     <InputLabel id="consequence-label">Consequence</InputLabel>
                     <Select
@@ -252,7 +252,7 @@ const RiskScoreCard = ({
                 </FormControl>
             </Grid>
 
-            <Grid item xs={12} sm={6} md={3}>
+            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <FormControl fullWidth>
                     <InputLabel id="likelihood-label">Likelihood</InputLabel>
                     <Select
@@ -273,19 +273,18 @@ const RiskScoreCard = ({
                 </FormControl>
             </Grid>
 
-            <Grid item xs={12} md={6}>
+            <Grid size={{ xs: 12, md: 6 }}>
                 <Box
-                    display="flex"
-                    alignItems="center"
-                    justifyContent="center"
-                    p={2}
                     sx={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        p: 2,
                         height: "100%",
                         minHeight: "150px",
                         border: "1px solid #eee",
-                        borderRadius: 1,
-                    }}
-                >
+                        borderRadius: 1
+                    }}>
                     <img
                         src="/RiskScore.png"
                         alt="Risk Score Matrix"
@@ -298,7 +297,7 @@ const RiskScoreCard = ({
                 </Box>
             </Grid>
 
-            <Grid item xs={12}>
+            <Grid size={{ xs: 12 }}>
                 <Button
                     variant="contained"
                     color="primary"

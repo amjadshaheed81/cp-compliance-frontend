@@ -30,7 +30,7 @@ import { get } from "../../../../api";
 import { ROLE } from "../../../../Constant/Role";
 import moment from "moment";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 import "./AssetStyle.css";
 import Swal from "sweetalert2";
 import PdfViewer from "../Documents/PdfViewer";

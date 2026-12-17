@@ -45,73 +45,75 @@ const ViewUsers = ({
 
   return (
     <React.Fragment>
-       <form onSubmit={resetPassword}>
-      <Dialog
-        open={showModal}
-        onClose={handleClose}
-        maxWidth="sm"
-        fullWidth
-        PaperProps={{
-          component: "form",
-          onSubmit: (event) => {
-            event.preventDefault();
-            const formData = new FormData(event.currentTarget);
-            const formJson = Object.fromEntries(formData.entries());
-          },
-        }}
-      >
-        <DialogTitle>Reset Password</DialogTitle>
-        <DialogContent dividers>
-          {isLoading && (
-            <Box sx={{ display: "flex" }}>
-              <CircularProgress />
-            </Box>
-          )}
-          {!isLoading && (
-            <Fragment>
-              <div className="row">
-                  
-                  <div className="col-md-12">
-                    <div className="form-group">
-                      <label htmlFor="email">Email ID</label>
-                      <input
-                        type="email"
-                        className="form-control"
-                        id="email"
-                        value={selectedUser?.email}
-                        disabled
-                      />
-      
-                    </div>
-                  </div>
-                  <div className="col-md-12">
-                    <div className="form-group">
-                      <label htmlFor="password">Password</label>
-                      <input
-                        type="password"
-                        className="form-control"
-                        id="password"
-                        required
-                        onChange={(e)=>setPassword(e.target.value)}
-                      />
-                      
-                    </div>
-                  </div>
-                  </div>
-            </Fragment>
-          )}
-        </DialogContent>
-        {!isLoading && (
-          <DialogActions>
-            <Button type="button" onClick={handleClose}>Close</Button>
-            <Button type="submit" className="bg-primary text-white">
-                Save
-              </Button>
-          </DialogActions>
-          
-        )}
-      </Dialog>
-      </form>
+      <form onSubmit={resetPassword}>
+     <Dialog
+       open={showModal}
+       onClose={handleClose}
+       maxWidth="sm"
+       fullWidth
+       slotProps={{
+         paper: {
+           component: "form",
+           onSubmit: (event) => {
+             event.preventDefault();
+             const formData = new FormData(event.currentTarget);
+             const formJson = Object.fromEntries(formData.entries());
+           },
+         }
+       }}
+     >
+       <DialogTitle>Reset Password</DialogTitle>
+       <DialogContent dividers>
+         {isLoading && (
+           <Box sx={{ display: "flex" }}>
+             <CircularProgress />
+           </Box>
+         )}
+         {!isLoading && (
+           <Fragment>
+             <div className="row">
+                 
+                 <div className="col-md-12">
+                   <div className="form-group">
+                     <label htmlFor="email">Email ID</label>
+                     <input
+                       type="email"
+                       className="form-control"
+                       id="email"
+                       value={selectedUser?.email}
+                       disabled
+                     />
+     
+                   </div>
+                 </div>
+                 <div className="col-md-12">
+                   <div className="form-group">
+                     <label htmlFor="password">Password</label>
+                     <input
+                       type="password"
+                       className="form-control"
+                       id="password"
+                       required
+                       onChange={(e)=>setPassword(e.target.value)}
+                     />
+                     
+                   </div>
+                 </div>
+                 </div>
+           </Fragment>
+         )}
+       </DialogContent>
+       {!isLoading && (
+         <DialogActions>
+           <Button type="button" onClick={handleClose}>Close</Button>
+           <Button type="submit" className="bg-primary text-white">
+               Save
+             </Button>
+         </DialogActions>
+         
+       )}
+     </Dialog>
+     </form>
     </React.Fragment>
   );
 };

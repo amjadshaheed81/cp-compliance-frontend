@@ -4,9 +4,8 @@ import Header from "../../../common/Header/Header";
 import BreadCrumHeader from "../../../common/BreadCrumHeader/BreadCrumHeader";
 import SidebarNew from "../../../common/Sidebar/SidebarNew";
 import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from "@fullcalendar/daygrid";
+import { dayGridPlugin, interactionPlugin, calendarDefaults, withTheme } from "../../../../utils/fullCalendar";
 import { useNavigate } from "react-router-dom";
-import interactionPlugin from "@fullcalendar/interaction";
 import Tooltip from "@mui/material/Tooltip";
 import moment from "moment";
 import "./calendar.css";
@@ -356,7 +355,7 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                                           })}
                                           getOptionLabel={(option) => option.label}
                                           renderInput={(params) => (
-                                            <div ref={params.InputProps.ref}>
+                                            <div ref={params.slotProps.input.ref}>
                                               <input
                                                 type="text"
                                                 autoComplete="off"
@@ -364,7 +363,7 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
                                                 onFocus={(e) =>
                                                   e.target.removeAttribute("readonly")
                                                 }
-                                                {...params.inputProps}
+                                                {...params.slotProps.htmlInput}
                                                 required
                                                 className="form-control"
                                                 placeholder="Select Lead"
@@ -508,7 +507,8 @@ const SiteCalendar = ({ siteSelectedForGlobal, loggedInUserData }) => {
               <section className="calendar__days">
                 <FullCalendar
                   ref={calendarRef}
-                  plugins={[dayGridPlugin, interactionPlugin]}
+                  {...calendarDefaults}
+                  plugins={withTheme([dayGridPlugin, interactionPlugin])}
                   initialView="dayGridMonth"
                   events={visibleEvents}
                   eventContent={renderEventContent}

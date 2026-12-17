@@ -28,13 +28,15 @@ const ViewUsers = ({ showViewModal, setShowViewModal, selectedUser }) => {
         onClose={handleClose}
         maxWidth="sm"
         fullWidth
-        PaperProps={{
-          component: "form",
-          onSubmit: (event) => {
-            event.preventDefault();
-            const formData = new FormData(event.currentTarget);
-            const formJson = Object.fromEntries(formData.entries());
-          },
+        slotProps={{
+          paper: {
+            component: "form",
+            onSubmit: (event) => {
+              event.preventDefault();
+              const formData = new FormData(event.currentTarget);
+              const formJson = Object.fromEntries(formData.entries());
+            },
+          }
         }}
       >
         <DialogTitle>View User Details</DialogTitle>

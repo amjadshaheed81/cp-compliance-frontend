@@ -6,7 +6,7 @@ import {
   CircularProgress,
   Paper,
   Typography,
-  GridLegacy as Grid,
+  Grid,
   FormControl,
   InputLabel,
   Select,
@@ -469,7 +469,7 @@ const EnergyAndAssetComparisonChart = ({
                         </Typography>
 
                         <Grid container spacing={2} style={{ marginBottom: "20px" }}>
-                            <Grid item xs={12} sm={6} md={3}>
+                            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                                 <FormControl fullWidth>
                                     <InputLabel id="site-select-label">Select Site</InputLabel>
                                     <Select
@@ -489,7 +489,7 @@ const EnergyAndAssetComparisonChart = ({
                                     </Select>
                                 </FormControl>
                             </Grid>
-                            <Grid item xs={12} sm={6} md={3}>
+                            <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                                 <FormControl fullWidth>
                                     <InputLabel id="year-select-label">Select Year</InputLabel>
                                     <Select
@@ -510,7 +510,13 @@ const EnergyAndAssetComparisonChart = ({
                         </Grid>
 
                         {isLoading ? (
-                            <Box display="flex" justifyContent="center" alignItems="center" height="400px">
+                            <Box
+                                sx={{
+                                    display: "flex",
+                                    justifyContent: "center",
+                                    alignItems: "center",
+                                    height: "400px"
+                                }}>
                                 <CircularProgress />
                             </Box>
                         ) : selectedSite ? (
@@ -680,7 +686,7 @@ const EnergyAndAssetComparisonChart = ({
                                             Asset Energy Contribution Breakdown
                                         </Typography>
                                         <Grid container spacing={2}>
-                                            <Grid item xs={12} md={6}>
+                                            <Grid size={{ xs: 12, md: 6 }}>
                                                 <div style={{ height: "400px" }}>
                                                     <Pie
                                                         data={assetBreakdownData.pieChartData}
@@ -708,7 +714,7 @@ const EnergyAndAssetComparisonChart = ({
                                                     />
                                                 </div>
                                             </Grid>
-                                            <Grid item xs={12} md={6}>
+                                            <Grid size={{ xs: 12, md: 6 }}>
                                                 <Typography variant="subtitle1" gutterBottom>
                                                     Sub Category Details (Monthly Consumption)
                                                 </Typography>

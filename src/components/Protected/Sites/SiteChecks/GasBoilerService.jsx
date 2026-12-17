@@ -716,7 +716,7 @@ const GasBoilerService = ({
             const sourceReference = `GBS-${parsedCheckId}-${Date.now()}`;
             await savePdfToLocal(pdfBlob, fileName);
 
-            const targetFolderId = folderIds.boilerService || await fetchFolderStructure(authoritativeSiteId);
+            const targetFolderId = folderIds.boilerService || (await fetchFolderStructure(authoritativeSiteId));
             if (!targetFolderId) {
                 throw new Error('Could not determine target folder for PDF upload');
             }

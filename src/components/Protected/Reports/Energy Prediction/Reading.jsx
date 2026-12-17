@@ -8,7 +8,7 @@ import {
   DialogContent,
   DialogTitle,
   Dialog,
-  GridLegacy as Grid,
+  Grid,
 } from "@mui/material";
 
 const Reading = ({
@@ -66,8 +66,10 @@ const Reading = ({
         <DialogTitle>View Energy Readings</DialogTitle>
         <DialogContent dividers>
           <Fragment>
-            <Grid container spacing={1} rowGap={2}>
-              <Grid sm={4}>
+            <Grid container spacing={1} sx={{
+              rowGap: 2
+            }}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="reference">Meter Reference</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -79,7 +81,7 @@ const Reading = ({
                   value={survey?.reference}
                 />
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="reference">Usage</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -100,7 +102,7 @@ const Reading = ({
                   }
                 />
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="budgetCategory">Budget Category</label>
                 <select
                   name="budgetCategory"
@@ -117,7 +119,7 @@ const Reading = ({
                   ))}
                 </select>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <div>
                   <DatePicker
                     disabled={isView}
@@ -145,7 +147,7 @@ const Reading = ({
                 /> */}
               </Grid>
 
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="readingValue">Reading</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -157,7 +159,7 @@ const Reading = ({
                   required
                 />
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="readingUnit">Unit</label>
                 <select
                   disabled={isView}
@@ -175,7 +177,7 @@ const Reading = ({
                 </select>
               </Grid>
 
-              <Grid sm={12}>
+              <Grid size={{ sm: 12 }}>
                 <div className="table-responsive" style={{ marginTop: "30px" }}>
                   <table className="table table-bordered f-11">
                     <thead className="table-dark">
@@ -216,7 +218,7 @@ const Reading = ({
                   </table>
                 </div>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <Button
                   onClick={(e) => setOpen(false)}
                   className="bg-light text-primary"

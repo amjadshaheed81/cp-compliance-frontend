@@ -4,7 +4,7 @@ import Header from "../../common/Header/Header";
 import BreadCrumHeader from "../../common/BreadCrumHeader/BreadCrumHeader";
 import SidebarNew from "../../common/Sidebar/SidebarNew";
 import { deleteUser, getSites, getUsers } from "../../../store/thunk/site";
-import { TextField, Button, GridLegacy as Grid, Paper, IconButton } from '@mui/material';
+import { TextField, Button, Grid, Paper, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import DeleteIcon from '@mui/icons-material/Delete';
 import { get, post, del } from "../../../api";
@@ -102,7 +102,7 @@ const AdminCategoriesAdd = ({loggedInUserData }) => {
 
 
           <Grid container spacing={3} style={{ color: "white", }}>
-            <Grid item xs={6}>
+            <Grid size={{ xs: 6 }}>
               <TextField
                 fullWidth
                 label="Type"
@@ -111,17 +111,19 @@ const AdminCategoriesAdd = ({loggedInUserData }) => {
                 onChange={(e) => setType(e.target.value)}
               />
             </Grid>
-            {/* <Grid item xs={6}></Grid> */}
-            <Grid item xs={6} container >
+            {/* <Grid size={{ xs: 6 }}></Grid> */}
+            <Grid size={{ xs: 6 }} container >
               <Button variant="outlined" onClick={handleAddSubtype} startIcon={<AddIcon />}>
                 Add Subtype
               </Button>
             </Grid>
             {subtypes?.map((subtype, subtypeIndex) => (
-              <Grid item xs={6} key={subtypeIndex}>
+              <Grid size={{ xs: 6 }} key={subtypeIndex}>
                 <Paper elevation={24} style={{ padding: '30px', backgroundColor: '#f8f8fa' }}>
-                  <Grid container spacing={2} alignItems="center">
-                    <Grid item xs={6}>
+                  <Grid container spacing={2} sx={{
+                    alignItems: "center"
+                  }}>
+                    <Grid size={{ xs: 6 }}>
                       <TextField
                         fullWidth
                         label={`Subtype ${subtypeIndex + 1}`}
@@ -130,7 +132,7 @@ const AdminCategoriesAdd = ({loggedInUserData }) => {
                         onChange={(e) => handleSubtypeNameChange(subtypeIndex, e.target.value)}
                       />
                     </Grid>
-                    <Grid item xs={6}>
+                    <Grid size={{ xs: 6 }}>
                       <IconButton style={{ color: 'red' }} onClick={() => handleDeleteSubtype(subtypeIndex)}>
                         <DeleteIcon />
                       </IconButton>
@@ -143,7 +145,7 @@ const AdminCategoriesAdd = ({loggedInUserData }) => {
                       </Button>
                     </Grid>
                     {subtype.categories?.map((category, categoryIndex) => (
-                      <Grid item xs={6} key={categoryIndex}>
+                      <Grid size={{ xs: 6 }} key={categoryIndex}>
                         <Paper elevation={24} style={{ padding: '40px', backgroundColor: "#e5e6eb", display: 'flex' }}>
                           <TextField
                             fullWidth
@@ -169,12 +171,16 @@ const AdminCategoriesAdd = ({loggedInUserData }) => {
           </Grid>
           <br />
           <Grid container spacing={2}>
-            <Grid item xs={12} container justifyContent="right">
+            <Grid size={{ xs: 12 }} container sx={{
+              justifyContent: "right"
+            }}>
               <Button variant="contained" color="primary" fullWidth onClick={handleSubmit}>
                 Save
               </Button>
             </Grid>
-            <Grid item xs={12} container justifyContent="center"></Grid>
+            <Grid size={{ xs: 12 }} container sx={{
+              justifyContent: "center"
+            }}></Grid>
           </Grid>
           
          

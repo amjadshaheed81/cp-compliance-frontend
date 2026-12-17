@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, put, uploadSiteCheckDoc } from "../../../../api";
 import {
-  GridLegacy as Grid, TextField, Checkbox, Typography, Box, IconButton, FormGroup, Select, InputLabel, FormControl, FormControlLabel,
+  Grid, TextField, Checkbox, Typography, Box, IconButton, FormGroup, Select, InputLabel, FormControl, FormControlLabel,
   Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete
 } from '@mui/material';
 import { UploadFile, Close, ExpandMore } from '@mui/icons-material';
@@ -292,21 +292,47 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
 
 
   return (
-
-    <Box p={3}>
+    <Box sx={{
+      p: 3
+    }}>
       <Card>
         <CardContent>
-          <Grid container alignItems="center" justifyContent="space-between" mb={2}>
-            <Grid item>
+          <Grid
+            container
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 2
+            }}>
+            <Grid >
               <Typography variant="h6">Questions</Typography>
             </Grid>
-            <Grid item>
-              <Box display="flex" alignItems="center">
+            <Grid >
+              <Box
+                sx={{
+                  display: "flex",
+                  alignItems: "center"
+                }}>
                 <Typography variant="body1" style={{ backgroundColor: '#E0E7FF', padding: '4px 8px', borderRadius: '4px' }}>
                   Total: {quest.length}, Open: {quest.filter(q => q.status === "Open").length}, Closed: {quest.filter(q => q.status === "Closed").length}
                 </Typography>
-                <Box ml={2} display="flex" alignItems="center">
-                  <Box width={24} height={24} bgcolor="#F44336" display="flex" alignItems="center" justifyContent="center" borderRadius="4px" mx={0.5}>
+                <Box
+                  sx={{
+                    ml: 2,
+                    display: "flex",
+                    alignItems: "center"
+                  }}>
+                  <Box
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      bgcolor: "#F44336",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "4px",
+                      mx: 0.5
+                    }}>
                     {/* <Typography variant="body2" color="white">{risks[0]}</Typography> */}
                     <span className="badge bg-danger p-2 m-1 risk-span">
                       {risks[0]}
@@ -315,19 +341,49 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                    
                   
                   </Box>
-                  <Box width={24} height={24} bgcolor="#FF9800" display="flex" alignItems="center" justifyContent="center" borderRadius="4px" mx={0.5}>
+                  <Box
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      bgcolor: "#FF9800",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "4px",
+                      mx: 0.5
+                    }}>
                     {/* <Typography variant="body2" color="white">{risks[1]}</Typography> */}
                     <span className="badge bg-warning p-2 m-1 risk-span">
                       {risks[1]}
                     </span>
                   </Box>
-                  <Box width={24} height={24} bgcolor="#FFEB3B" display="flex" alignItems="center" justifyContent="center" borderRadius="4px" mx={0.5}>
+                  <Box
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      bgcolor: "#FFEB3B",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "4px",
+                      mx: 0.5
+                    }}>
                     {/* <Typography variant="body2" color="white">{risks[2]}</Typography> */}
                     <span className="badge bg-info p-2 m-1 risk-span">
                       {risks[2]}
                     </span>
                   </Box>
-                  <Box width={24} height={24} bgcolor="#4CAF50" display="flex" alignItems="center" justifyContent="center" borderRadius="4px" mx={0.5}>
+                  <Box
+                    sx={{
+                      width: 24,
+                      height: 24,
+                      bgcolor: "#4CAF50",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: "4px",
+                      mx: 0.5
+                    }}>
                     {/* <Typography variant="body2" color="white">{risks[3]}</Typography> */}
                     <span className="badge bg-success p-2 m-1 risk-span">
                       {risks[3]}
@@ -374,7 +430,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                   }}
                 >
                   <Grid container spacing={2}>
-                    {/* <Grid item xs={6}>
+                    {/* <Grid size={{ xs: 6 }}>
                       <label htmlFor="response" name="response">
                         Response
                       </label>
@@ -393,7 +449,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </select>
 
                     </Grid> */}
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <label htmlFor="riskType" name="riskType">
                         Internal/External
                       </label>
@@ -420,7 +476,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </select>
 
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
 
                       <label htmlFor="floor" name="floor">
                         Floor
@@ -447,7 +503,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </select>
 
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <label htmlFor="room" name="room">
                         Room
                       </label>
@@ -465,7 +521,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </select>
 
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       <label htmlFor="position" name="position">
                         Observation
                       </label>
@@ -481,7 +537,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                         style={{ width: '100%', padding: '10px', margin: '8px 0', borderRadius: '4px', border: '1px solid #ccc' }}
                       />
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       <Autocomplete
                         disabled={quest[idx]?.completed}
                         multiple
@@ -504,16 +560,20 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                             variant="outlined"
                             label="Search Asset (optional)"
                             required={false}
-                            inputProps={{
-                              ...params.inputProps,
-                              required: false,
+                            slotProps={{
+                              ...params.slotProps,
+
+                              htmlInput: {
+                                ...params.slotProps.htmlInput,
+                                required: false,
+                              }
                             }}
                           />
                         )}
                       />
                     </Grid>
 
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       <label htmlFor="action" name="action">
                         Suggested Action (optional)
                       </label>
@@ -529,22 +589,23 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                         style={{ width: '100%', padding: '10px', margin: '8px 0', borderRadius: '4px', border: '1px solid #ccc' }}
                       />
                     </Grid>
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       {!quest[idx]?.completed &&
                         <Box
-                          display="flex"
-                          alignItems="center"
-                          justifyContent="center"
-                          border="1px dashed grey"
-                          p={2}
-                          mb={2}
                           style={{
                             backgroundColor: '#f9f9f9',
                             height: '150px',
                             borderRadius: '4px',
                             color: '#3f51b5',
                           }}
-                        >
+                          sx={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            border: "1px dashed grey",
+                            p: 2,
+                            mb: 2
+                          }}>
                           <IconButton component="label">
                             <input hidden type="file" onChange={(e) => handleFileChange(e, idx)} />
                             <UploadFile />
@@ -557,7 +618,9 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
 
                     </Grid>
                     {!quest[idx]?.completed && quest[idx]?.response?.file && (
-                      <Grid item xs={12} container alignItems="center" >
+                      <Grid size={{ xs: 12 }} container sx={{
+                        alignItems: "center"
+                      }} >
                         <Chip
                           label={quest[idx]?.response?.file?.name}
                           onDelete={() => handleFileDelete(idx)}
@@ -567,13 +630,13 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </Grid>
                     )}
 
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
                       <Typography variant="h6" gutterBottom>
                         Risk Score Card (<strong>Total Risk Score = {(quest[idx]?.response?.consequence ?? 0) * (quest[idx]?.response?.likelihood ?? 0)}</strong>)
                       </Typography>
                       <Grid container spacing={2}>
-                        <Grid item xs={12} sm={4}>
-                          <Grid item xs={12} sm={12}>
+                        <Grid size={{ xs: 12, sm: 4 }}>
+                          <Grid size={{ xs: 12, sm: 12 }}>
                             <label htmlFor="consequence" name="consequence">
                               Consequence
                             </label>
@@ -591,7 +654,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                             </select>
 
                           </Grid>
-                          <Grid item xs={12} sm={12}>
+                          <Grid size={{ xs: 12, sm: 12 }}>
 
                             <label htmlFor="likelihood" name="likelihood">
                               Likelihood
@@ -610,18 +673,19 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                             </select>
                           </Grid>
                         </Grid>
-                        <Grid item xs={12} sm={8}>
+                        <Grid size={{ xs: 12, sm: 8 }}>
                           <Box
-                            display="flex"
-                            alignItems="center"
-                            justifyContent="center"
-                            p={2}
-                            mb={2}
                             style={{
                               height: '290px',
                               marginTop: '-70px'
                             }}
-                          >
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              p: 2,
+                              mb: 2
+                            }}>
                             <img
                               src="/RiskScore.png"
                               alt="Risk Score Matrix"
@@ -632,7 +696,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
                       </Grid>
                     </Grid>
                     {!quest[idx]?.completed &&
-                      <Grid item xs={12}>
+                      <Grid size={{ xs: 12 }}>
 
                         <button
                           style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
@@ -652,7 +716,7 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
 
 
                       </Grid>}
-                    {quest[idx]?.completed && quest[idx]?.response?.file && <Grid item xs={12}>
+                    {quest[idx]?.completed && quest[idx]?.response?.file && <Grid size={{ xs: 12 }}>
                       <a href={quest[idx]?.response?.file + "?" + sasToken} target="_blank">
                         <button
                           style={{ float: 'right' }}
@@ -670,7 +734,6 @@ const AssessmentFireRisk = ({ sasToken, checkId,subType, siteAssets, getSiteChec
         </CardContent>
       </Card>
     </Box>
-
   );
 };
 

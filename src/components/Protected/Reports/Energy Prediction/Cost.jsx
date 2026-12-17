@@ -9,7 +9,7 @@ import {
   DialogContent,
   DialogTitle,
   Dialog,
-  GridLegacy as Grid,
+  Grid,
 } from "@mui/material";
 import { formatToCurrency } from "../../../../utils/formatToCurrency";
 
@@ -66,8 +66,10 @@ const Cost = ({
         <DialogTitle>View Energy Cost</DialogTitle>
         <DialogContent dividers>
           <Fragment>
-            <Grid container spacing={1} rowGap={2}>
-              <Grid sm={8}>
+            <Grid container spacing={1} sx={{
+              rowGap: 2
+            }}>
+              <Grid size={{ sm: 8 }}>
                 <label htmlFor="reference">Meter Reference</label>
                 <input
                   style={{ maxWidth: "600px" }}
@@ -78,7 +80,7 @@ const Cost = ({
                   value={survey?.reference}
                 />
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="budgetCategory">Budget Category</label>
                 <select
                   name="budgetCategory"
@@ -95,7 +97,7 @@ const Cost = ({
                   ))}
                 </select>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 {/* <label htmlFor="fromDate">From Date</label> */}
                 <div>
                   <DatePicker
@@ -114,7 +116,7 @@ const Cost = ({
                   />
                 </div>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <div style={{}}>
                   <DatePicker
                     label="To Date"
@@ -132,7 +134,7 @@ const Cost = ({
                   />
                 </div>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="cost">Cost (GBP)</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -144,9 +146,9 @@ const Cost = ({
                   required
                 />
               </Grid>
-              <Grid sm={8}></Grid>
+              <Grid size={{ sm: 8 }}></Grid>
 
-              <Grid sm={12}>
+              <Grid size={{ sm: 12 }}>
                 <div className="table-responsive" style={{ marginTop: "30px" }}>
                   <table className="table table-bordered f-11">
                     <thead className="table-dark">
@@ -190,7 +192,7 @@ const Cost = ({
                   </table>
                 </div>
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                   <Button
                     onClick={(e) => setOpen(false)}
                     className="bg-light text-primary"

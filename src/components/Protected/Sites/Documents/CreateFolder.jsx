@@ -87,9 +87,11 @@ const CreateFolder = ({
       onClose={handleClose}
       maxWidth="sm"
       fullWidth
-      PaperProps={{
-        component: "form",
-        onSubmit: handleSubmit(submitFolder),
+      slotProps={{
+        paper: {
+          component: "form",
+          onSubmit: handleSubmit(submitFolder),
+        }
       }}
     >
       <DialogTitle>Create New Folder</DialogTitle>

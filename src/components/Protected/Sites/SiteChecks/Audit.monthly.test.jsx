@@ -90,7 +90,7 @@ test("new Monthly Audit shows Submit but keeps it disabled until answers are com
 
 test("first saved answer records Inspection Date and changes the banner to editing current audit", async () => {
   render(<Audit {...baseProps} />);
-  const inspection = await screen.findByLabelText("Inspection Date");
+  const inspection = await screen.findByLabelText(/^Inspection Date/);
   fireEvent.change(inspection, { target: { value: "2026-10-08" } });
   expect(screen.getByLabelText("Green risk count")).toHaveTextContent("0");
   fireEvent.click(await screen.findByRole("button", { name: "Fill test answers" }));
@@ -111,7 +111,7 @@ test("existing saved Monthly Audit reopens with its stored Inspection Date", asy
     response: { checkId: 408, qid: 7, responseId: 227, assets: "12", faultassets: "", status: "Closed", images: [] } }];
   render(<Audit {...baseProps} />);
 
-  const inspection = await screen.findByLabelText("Inspection Date");
+  const inspection = await screen.findByLabelText(/^Inspection Date/);
   await waitFor(() => expect(inspection).toHaveValue("2026-10-03"));
   expect(screen.getByText(/Editing current Monthly Audit\. Changes can be made until/i)).toBeInTheDocument();
 });
@@ -119,7 +119,7 @@ test("existing saved Monthly Audit reopens with its stored Inspection Date", asy
 
 test("Submit uses the shared completion request and displays the confirmed saved PDF state", async () => {
   render(<Audit {...baseProps} />);
-  fireEvent.change(await screen.findByLabelText("Inspection Date"), { target: { value: "2026-10-08" } });
+  fireEvent.change(await screen.findByLabelText(/^Inspection Date/), { target: { value: "2026-10-08" } });
   fireEvent.click(await screen.findByRole("button", { name: "Fill test answers" }));
   const submit = screen.getByRole("button", { name: /Submit audit/i });
   await waitFor(() => expect(submit).toBeEnabled());

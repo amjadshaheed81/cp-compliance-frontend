@@ -1046,7 +1046,7 @@ const StorageTankService = ({
       }
 
       const filesToUpload = files.slice(0, availableParams.length);
-      const token = sasToken || await getSasToken();
+      const token = sasToken || (await getSasToken());
 
       const uploadResults = await Promise.all(
         filesToUpload.map(async (file, index) => {

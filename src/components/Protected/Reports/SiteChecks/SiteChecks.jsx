@@ -13,7 +13,7 @@ import DatePicker from "../../../common/DatePicker";
 import {
   Chip,
   CircularProgress,
-  GridLegacy as Grid,
+  Grid,
   Autocomplete,
   Switch,
 } from "@mui/material";
@@ -386,7 +386,9 @@ const SiteChecks = ({ siteSelectedForGlobal, loggedInUserData }) => {
                       <Switch
                         checked={checked}
                         onChange={handleChange}
-                        inputProps={{ "aria-label": "controlled" }}
+                        slotProps={{
+                          input: { "aria-label": "controlled" }
+                        }}
                       />
                       <label>Individual Site</label>
                     </div>

@@ -39,7 +39,7 @@ import Swal from "sweetalert2";
 
 import CircularProgress from "@mui/material/CircularProgress";
 import {
-    GridLegacy as Grid,
+    Grid,
     TextField,
     Checkbox,
     Typography,
@@ -1306,602 +1306,592 @@ const AssessmentFireRisk = ({
 
     return (
         <>
-        <Box p={3}>
-            <Card>
-                {isMonthlyAudit && <MonthlyAuditHistoricalEntry checkId={checkId} onSaved={onAuditSubmitted} />}
-                {isMonthlyAudit && monthlyContext?.canRenewOverdue && (
-                    <CardContent sx={{ px: { xs: 2, sm: 3 }, py: 3 }}>
-                        <Box sx={{ maxWidth: 760, mx: "auto" }} role="region" aria-label="Overdue Monthly Audit">
-                            <Box sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", mb: 3 }}>
-                                <Box sx={{ p: 1, bgcolor: "#fff3e3", color: "#b86d1d", borderRadius: 2, display: "flex" }}>
-                                    <WarningAmberRounded />
-                                </Box>
-                                <Box>
-                                    <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 0.5 }}>
-                                        Monthly Audit overdue
-                                    </Typography>
-                                    <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.7 }}>
-                                        The previous audit was due <strong>{formatRenewalDate(monthlyContext.nextDueDate)}</strong>.
-                                        Its answers and PDF will be saved in History, and the new audit will have blank questions.
-                                    </Typography>
-                                </Box>
-                            </Box>
-
-                            <Grid container spacing={2} alignItems="start">
-                                <Grid item xs={12} sm={6}>
-                                    <TextField
-                                        label="New start date"
-                                        type="date"
-                                        value={recoveryStartDate}
-                                        onChange={(event) => {
-                                            setRecoveryStartDate(event.target.value);
-                                            setMonthlyError("");
-                                        }}
-                                        inputProps={{ min: earliestRecoveryDate, max: recoveryToday }}
-                                        InputLabelProps={{ shrink: true }}
-                                        helperText={recoveryStartValid
-                                            ? `${formatRenewalDate(recoveryStartDate)} · Up to one month back`
-                                            : "Choose today or a date within the last month"}
-                                        error={!recoveryStartValid}
-                                        disabled={monthlyBusy || isLoading}
-                                        size="small"
-                                        fullWidth
-                                        required
-                                    />
-                                </Grid>
-                                <Grid item xs={12} sm={6}>
-                                    <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 1,
-                                        px: 2, py: 0.8, minHeight: 64, bgcolor: "#f8fafc" }}>
-                                        <Typography variant="caption" color="text.secondary">Next due date (automatic)</Typography>
-                                        <Typography variant="body1" sx={{ fontWeight: 700 }}>
-                                            {formatRenewalDate(recoveryNextDueDate)}
+            <Box sx={{
+                p: 3
+            }}>
+                <Card>
+                    {isMonthlyAudit && <MonthlyAuditHistoricalEntry checkId={checkId} onSaved={onAuditSubmitted} />}
+                    {isMonthlyAudit && monthlyContext?.canRenewOverdue && (
+                        <CardContent sx={{ px: { xs: 2, sm: 3 }, py: 3 }}>
+                            <Box sx={{ maxWidth: 760, mx: "auto" }} role="region" aria-label="Overdue Monthly Audit">
+                                <Box sx={{ display: "flex", gap: 1.5, alignItems: "flex-start", mb: 3 }}>
+                                    <Box sx={{ p: 1, bgcolor: "#fff3e3", color: "#b86d1d", borderRadius: 2, display: "flex" }}>
+                                        <WarningAmberRounded />
+                                    </Box>
+                                    <Box>
+                                        <Typography variant="h6" component="h2" sx={{ fontWeight: 700, mb: 0.5 }}>
+                                            Monthly Audit overdue
+                                        </Typography>
+                                        <Typography variant="body2" sx={{ color: "text.secondary", lineHeight: 1.7 }}>
+                                            The previous audit was due <strong>{formatRenewalDate(monthlyContext.nextDueDate)}</strong>.
+                                            Its answers and PDF will be saved in History, and the new audit will have blank questions.
                                         </Typography>
                                     </Box>
-                                </Grid>
-                            </Grid>
+                                </Box>
 
-                            {recoveryNextDueDate === recoveryToday && (
-                                <Alert severity="info" sx={{ mt: 2 }}>
-                                    This start date makes the new audit due today.
-                                </Alert>
-                            )}
-                            {monthlyError && <Alert severity="error" sx={{ mt: 2 }}>{monthlyError}</Alert>}
-
-                            <Box role="group" aria-label="Confirm new Monthly Audit"
-                                sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5, mt: 3 }}>
-                                {confirmOverdueRenewal ? (
-                                    <>
-                                        <Button variant="contained" size="large" onClick={handleMonthlyOverdueRenewal}
-                                            disabled={monthlyBusy || isLoading || !recoveryStartValid || !recoveryNextDueDate}
-                                            sx={{ textTransform: "none", fontWeight: 700 }}>
-                                            {monthlyBusy ? "Starting new audit…" : "Save & start new audit"}
-                                        </Button>
-                                        <Button variant="outlined" color="inherit" size="large"
-                                            onClick={() => setConfirmOverdueRenewal(false)} disabled={monthlyBusy}
-                                            sx={{ textTransform: "none" }}>
-                                            Cancel
-                                        </Button>
-                                    </>
-                                ) : (
-                                    <Button variant="contained" size="large"
-                                        onClick={() => {
-                                            setMonthlyError("");
-                                            setConfirmOverdueRenewal(true);
-                                        }}
-                                        disabled={monthlyBusy || isLoading || !recoveryStartValid || !recoveryNextDueDate}
-                                        sx={{ textTransform: "none", fontWeight: 700 }}>
-                                        Start new audit
-                                    </Button>
-                                )}
-                            </Box>
-                            {monthlyBusy && (
-                                <Typography variant="body2" role="status" sx={{ mt: 1.5, color: "text.secondary" }}>
-                                    Saving the previous audit. Please wait…
-                                </Typography>
-                            )}
-                        </Box>
-                    </CardContent>
-                )}
-                {isMonthlyAudit && monthlyContext?.canOpenEarly && !monthlyContext?.canRenewOverdue && (
-                    <CardContent>
-                        <Alert severity="info" sx={{ mb: 2 }}>
-                            <Typography sx={{ fontWeight: 600 }}>Next Monthly Audit is ready</Typography>
-                            Your last audit is saved in History. The next audit is due on{" "}
-                            {formatSiteCheckDisplayDate(monthlyContext.nextDueDate)}.
-                            You can start it now with {monthlyContext.nextCarryForwardEnabled
-                                ? "previous answers for review" : "blank questions"}.
-                        </Alert>
-                        <Button variant="contained" onClick={handleMonthlyOpenEarly}
-                            disabled={monthlyBusy || isLoading} sx={{ textTransform: "none" }}>
-                            {monthlyBusy ? "Starting new audit…" : "Start next audit"}
-                        </Button>
-                        {monthlyError && <Alert severity="error" sx={{ mt: 2 }}>{monthlyError}</Alert>}
-                    </CardContent>
-                )}
-                {!(isMonthlyAudit && (monthlyContext?.canRenewOverdue || monthlyContext?.canOpenEarly)) && (
-                    <CardContent>
-                        {isMonthlyAudit && (
-                            <Box className="dont-print" sx={{ mb: 2 }}>
-                                <Grid container spacing={2} alignItems="center">
-                                    <Grid item xs={12} sm={4}>
+                                <Grid container spacing={2} sx={{
+                                    alignItems: "start"
+                                }}>
+                                    <Grid size={{ xs: 12, sm: 6 }}>
                                         <TextField
-                                            id={`monthly-inspection-date-${checkId}`}
+                                            label="New start date"
                                             type="date"
-                                            label="Inspection Date"
-                                            value={inspectionDate}
-                                            onChange={(event) => setInspectionDate(event.target.value)}
-                                            inputProps={{
-                                                min: moment(getUkLocalDate()).subtract(1, "month").format("YYYY-MM-DD"),
-                                                max: getUkLocalDate(),
+                                            value={recoveryStartDate}
+                                            onChange={(event) => {
+                                                setRecoveryStartDate(event.target.value);
+                                                setMonthlyError("");
                                             }}
-                                            disabled={monthlyReadOnly}
-                                            InputLabelProps={{ shrink: true }}
+                                            helperText={recoveryStartValid
+                                                ? `${formatRenewalDate(recoveryStartDate)} · Up to one month back`
+                                                : "Choose today or a date within the last month"}
+                                            error={!recoveryStartValid}
+                                            disabled={monthlyBusy || isLoading}
                                             size="small"
                                             fullWidth
                                             required
-                                        />
+                                            slotProps={{
+                                                htmlInput: { min: earliestRecoveryDate, max: recoveryToday },
+                                                inputLabel: { shrink: true }
+                                            }} />
                                     </Grid>
-                                    <Grid item xs={12} sm={4}>
-                                        <TextField
-                                            label={monthlyContext?.status === "OPEN" ? "Current Due Date" : "Next Due Date"}
-                                            value={formatSiteCheckDisplayDate(monthlyContext?.nextDueDate) || ""}
-                                            InputProps={{ readOnly: true }}
-                                            InputLabelProps={{ shrink: true }}
-                                            size="small"
-                                            fullWidth
-                                            helperText={monthlyContext?.status === "OPEN" && calculatedMonthlyDue
-                                                ? `After Submit: ${formatSiteCheckDisplayDate(calculatedMonthlyDue)}`
-                                                : `Repeat frequency: ${monthlyFrequency || "Not set"}`}
-                                        />
-                                    </Grid>
-                                    <Grid item xs={12} sm={4}>
-                                        <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
-                                            {canTestFill && (
-                                                <Button variant="outlined" size="small" onClick={handleMonthlyTestFill}
-                                                    disabled={monthlyBusy || isSubmitting || isLoading || !quest.length}>
-                                                    Fill test answers
-                                                </Button>
-                                            )}
+                                    <Grid size={{ xs: 12, sm: 6 }}>
+                                        <Box sx={{ border: "1px solid", borderColor: "divider", borderRadius: 1,
+                                            px: 2, py: 0.8, minHeight: 64, bgcolor: "#f8fafc" }}>
+                                            <Typography variant="caption" sx={{
+                                                color: "text.secondary"
+                                            }}>Next due date (automatic)</Typography>
+                                            <Typography variant="body1" sx={{ fontWeight: 700 }}>
+                                                {formatRenewalDate(recoveryNextDueDate)}
+                                            </Typography>
                                         </Box>
                                     </Grid>
                                 </Grid>
-                                {isLoading && <Typography sx={{ mt: 1 }} variant="body2">Loading the current audit…</Typography>}
-                                {monthlyBusy && !isSubmitting && <Typography sx={{ mt: 1 }} variant="body2">
-                                    {savingQuestionId ? "Saving answers and Action selections…" : "Updating the audit…"}
-                                </Typography>}
-                                {monthlyContext && (
-                                    <Alert severity={monthlyContext.pdfStored ? "success" : monthlyContext.hasSavedResponses ? "info" : "success"} sx={{ mt: 1 }}>
-                                        {monthlyContext.pdfStored && monthlyContext.status === "SUBMITTED"
-                                            ? "Monthly Audit completed. Its PDF and History are saved. Submit is disabled until the next period."
-                                            : monthlyContext.hasSavedResponses
-                                                ? `Editing current Monthly Audit. Changes can be made until ${formatSiteCheckDisplayDate(monthlyContext.nextDueDate) || "the renewal date"}.`
-                                                : "New Monthly Audit. Save the first answer to start this period's record."}
+
+                                {recoveryNextDueDate === recoveryToday && (
+                                    <Alert severity="info" sx={{ mt: 2 }}>
+                                        This start date makes the new audit due today.
                                     </Alert>
                                 )}
-                                {monthlyError && <Alert severity="error" sx={{ mt: 1 }}
-                                    action={<Button color="inherit" size="small" disabled={monthlyBusy || isSubmitting}
-                                        onClick={getQuestions}>Reload</Button>}>
-                                    {monthlyError}
-                                </Alert>}
+                                {monthlyError && <Alert severity="error" sx={{ mt: 2 }}>{monthlyError}</Alert>}
+
+                                <Box role="group" aria-label="Confirm new Monthly Audit"
+                                    sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.5, mt: 3 }}>
+                                    {confirmOverdueRenewal ? (
+                                        <>
+                                            <Button variant="contained" size="large" onClick={handleMonthlyOverdueRenewal}
+                                                disabled={monthlyBusy || isLoading || !recoveryStartValid || !recoveryNextDueDate}
+                                                sx={{ textTransform: "none", fontWeight: 700 }}>
+                                                {monthlyBusy ? "Starting new audit…" : "Save & start new audit"}
+                                            </Button>
+                                            <Button variant="outlined" color="inherit" size="large"
+                                                onClick={() => setConfirmOverdueRenewal(false)} disabled={monthlyBusy}
+                                                sx={{ textTransform: "none" }}>
+                                                Cancel
+                                            </Button>
+                                        </>
+                                    ) : (
+                                        <Button variant="contained" size="large"
+                                            onClick={() => {
+                                                setMonthlyError("");
+                                                setConfirmOverdueRenewal(true);
+                                            }}
+                                            disabled={monthlyBusy || isLoading || !recoveryStartValid || !recoveryNextDueDate}
+                                            sx={{ textTransform: "none", fontWeight: 700 }}>
+                                            Start new audit
+                                        </Button>
+                                    )}
+                                </Box>
+                                {monthlyBusy && (
+                                    <Typography variant="body2" role="status" sx={{ mt: 1.5, color: "text.secondary" }}>
+                                        Saving the previous audit. Please wait…
+                                    </Typography>
+                                )}
                             </Box>
-                        )}
-                        {/* Sticky header so Print button stays visible when scrolling the long question list */}
-                        <Box
-                            sx={{
-                                position: "sticky",
-                                top: 0,
-                                zIndex: 10,
-                                backgroundColor: "background.paper",
-                                py: 1,
-                                mb: 2,
-                                borderBottom: 1,
-                                borderColor: "divider",
-                            }}
-                        >
-                            <Grid
-                                container
-                                alignItems="center"
-                                justifyContent="space-between"
-                                wrap="nowrap"
+                        </CardContent>
+                    )}
+                    {isMonthlyAudit && monthlyContext?.canOpenEarly && !monthlyContext?.canRenewOverdue && (
+                        <CardContent>
+                            <Alert severity="info" sx={{ mb: 2 }}>
+                                <Typography sx={{ fontWeight: 600 }}>Next Monthly Audit is ready</Typography>
+                                Your last audit is saved in History. The next audit is due on{" "}
+                                {formatSiteCheckDisplayDate(monthlyContext.nextDueDate)}.
+                                You can start it now with {monthlyContext.nextCarryForwardEnabled
+                                    ? "previous answers for review" : "blank questions"}.
+                            </Alert>
+                            <Button variant="contained" onClick={handleMonthlyOpenEarly}
+                                disabled={monthlyBusy || isLoading} sx={{ textTransform: "none" }}>
+                                {monthlyBusy ? "Starting new audit…" : "Start next audit"}
+                            </Button>
+                            {monthlyError && <Alert severity="error" sx={{ mt: 2 }}>{monthlyError}</Alert>}
+                        </CardContent>
+                    )}
+                    {!(isMonthlyAudit && (monthlyContext?.canRenewOverdue || monthlyContext?.canOpenEarly)) && (
+                        <CardContent>
+                            {isMonthlyAudit && (
+                                <Box className="dont-print" sx={{ mb: 2 }}>
+                                    <Grid container spacing={2} sx={{
+                                        alignItems: "center"
+                                    }}>
+                                        <Grid size={{ xs: 12, sm: 4 }}>
+                                            <TextField
+                                                id={`monthly-inspection-date-${checkId}`}
+                                                type="date"
+                                                label="Inspection Date"
+                                                value={inspectionDate}
+                                                onChange={(event) => setInspectionDate(event.target.value)}
+                                                disabled={monthlyReadOnly}
+                                                size="small"
+                                                fullWidth
+                                                required
+                                                slotProps={{
+                                                    htmlInput: {
+                                                        min: moment(getUkLocalDate()).subtract(1, "month").format("YYYY-MM-DD"),
+                                                        max: getUkLocalDate(),
+                                                    },
+
+                                                    inputLabel: { shrink: true }
+                                                }} />
+                                        </Grid>
+                                        <Grid size={{ xs: 12, sm: 4 }}>
+                                            <TextField
+                                                label={monthlyContext?.status === "OPEN" ? "Current Due Date" : "Next Due Date"}
+                                                value={formatSiteCheckDisplayDate(monthlyContext?.nextDueDate) || ""}
+                                                size="small"
+                                                fullWidth
+                                                helperText={monthlyContext?.status === "OPEN" && calculatedMonthlyDue
+                                                    ? `After Submit: ${formatSiteCheckDisplayDate(calculatedMonthlyDue)}`
+                                                    : `Repeat frequency: ${monthlyFrequency || "Not set"}`}
+                                                slotProps={{
+                                                    input: { readOnly: true },
+                                                    inputLabel: { shrink: true }
+                                                }} />
+                                        </Grid>
+                                        <Grid size={{ xs: 12, sm: 4 }}>
+                                            <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                                                {canTestFill && (
+                                                    <Button variant="outlined" size="small" onClick={handleMonthlyTestFill}
+                                                        disabled={monthlyBusy || isSubmitting || isLoading || !quest.length}>
+                                                        Fill test answers
+                                                    </Button>
+                                                )}
+                                            </Box>
+                                        </Grid>
+                                    </Grid>
+                                    {isLoading && <Typography sx={{ mt: 1 }} variant="body2">Loading the current audit…</Typography>}
+                                    {monthlyBusy && !isSubmitting && <Typography sx={{ mt: 1 }} variant="body2">
+                                        {savingQuestionId ? "Saving answers and Action selections…" : "Updating the audit…"}
+                                    </Typography>}
+                                    {monthlyContext && (
+                                        <Alert severity={monthlyContext.pdfStored ? "success" : monthlyContext.hasSavedResponses ? "info" : "success"} sx={{ mt: 1 }}>
+                                            {monthlyContext.pdfStored && monthlyContext.status === "SUBMITTED"
+                                                ? "Monthly Audit completed. Its PDF and History are saved. Submit is disabled until the next period."
+                                                : monthlyContext.hasSavedResponses
+                                                    ? `Editing current Monthly Audit. Changes can be made until ${formatSiteCheckDisplayDate(monthlyContext.nextDueDate) || "the renewal date"}.`
+                                                    : "New Monthly Audit. Save the first answer to start this period's record."}
+                                        </Alert>
+                                    )}
+                                    {monthlyError && <Alert severity="error" sx={{ mt: 1 }}
+                                        action={<Button color="inherit" size="small" disabled={monthlyBusy || isSubmitting}
+                                            onClick={getQuestions}>Reload</Button>}>
+                                        {monthlyError}
+                                    </Alert>}
+                                </Box>
+                            )}
+                            {/* Sticky header so Print button stays visible when scrolling the long question list */}
+                            <Box
+                                sx={{
+                                    position: "sticky",
+                                    top: 0,
+                                    zIndex: 10,
+                                    backgroundColor: "background.paper",
+                                    py: 1,
+                                    mb: 2,
+                                    borderBottom: 1,
+                                    borderColor: "divider",
+                                }}
                             >
-                                <Grid item>
-                                    <Typography variant="h6">Questions</Typography>
-                                </Grid>
-                                <Grid item sx={{ flexShrink: 0 }}>
-                                    <Box display="flex" alignItems="center">
-                                        {/* <Typography variant="body1" style={{ backgroundColor: '#E0E7FF', padding: '4px 8px', borderRadius: '4px' }}>
-                  Total: {quest.length}, Open: {quest.filter(q => q.status === "Open").length}, Closed: {quest.filter(q => q.status === "Closed").length}
-                </Typography> */}
-                                        <Box ml={2} display="flex" alignItems="center">
+                                <Grid
+                                    container
+                                    wrap="nowrap"
+                                    sx={{
+                                        alignItems: "center",
+                                        justifyContent: "space-between"
+                                    }}>
+                                    <Grid >
+                                        <Typography variant="h6">Questions</Typography>
+                                    </Grid>
+                                    <Grid sx={{ flexShrink: 0 }}>
+                                        <Box
+                                            sx={{
+                                                display: "flex",
+                                                alignItems: "center"
+                                            }}>
+                                            {/* <Typography variant="body1" style={{ backgroundColor: '#E0E7FF', padding: '4px 8px', borderRadius: '4px' }}>
+                      Total: {quest.length}, Open: {quest.filter(q => q.status === "Open").length}, Closed: {quest.filter(q => q.status === "Closed").length}
+                    </Typography> */}
                                             <Box
-                                                width={24}
-                                                height={24}
-                                                bgcolor="#F44336"
-                                                display="flex"
-                                                alignItems="center"
-                                                justifyContent="center"
-                                                borderRadius="4px"
-                                                mx={0.5}
-                                            >
-                                                {/* <Typography variant="body2" color="white">{risks[0]}</Typography> */}
-                                                <span aria-label="Red risk count" className="badge bg-danger p-2 m-1 risk-span">
-                        {risks[0]}
-                      </span>
+                                                sx={{
+                                                    ml: 2,
+                                                    display: "flex",
+                                                    alignItems: "center"
+                                                }}>
+                                                <Box
+                                                    sx={{
+                                                        width: 24,
+                                                        height: 24,
+                                                        bgcolor: "#F44336",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        borderRadius: "4px",
+                                                        mx: 0.5
+                                                    }}>
+                                                    {/* <Typography variant="body2" color="white">{risks[0]}</Typography> */}
+                                                    <span aria-label="Red risk count" className="badge bg-danger p-2 m-1 risk-span">
+                            {risks[0]}
+                          </span>
+                                                </Box>
+                                                <Box
+                                                    sx={{
+                                                        width: 24,
+                                                        height: 24,
+                                                        bgcolor: "#FF9800",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        borderRadius: "4px",
+                                                        mx: 0.5
+                                                    }}>
+                                                    {/* <Typography variant="body2" color="white">{risks[1]}</Typography> */}
+                                                    <span aria-label="Amber risk count" className="badge bg-warning p-2 m-1 risk-span">
+                            {risks[1]}
+                          </span>
+                                                </Box>
+                                                <Box
+                                                    sx={{
+                                                        width: 24,
+                                                        height: 24,
+                                                        bgcolor: "#FFEB3B",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        borderRadius: "4px",
+                                                        mx: 0.5
+                                                    }}>
+                                                    {/* <Typography variant="body2" color="white">{risks[2]}</Typography> */}
+                                                    <span aria-label="Yellow risk count" className="badge bg-info p-2 m-1 risk-span">
+                            {risks[2]}
+                          </span>
+                                                </Box>
+                                                <Box
+                                                    sx={{
+                                                        width: 24,
+                                                        height: 24,
+                                                        bgcolor: "#4CAF50",
+                                                        display: "flex",
+                                                        alignItems: "center",
+                                                        justifyContent: "center",
+                                                        borderRadius: "4px",
+                                                        mx: 0.5
+                                                    }}>
+                                                    {/* <Typography variant="body2" color="white">{risks[3]}</Typography> */}
+                                                    <span aria-label="Green risk count" className="badge bg-success p-2 m-1 risk-span">
+                            {risks[3]}
+                          </span>
+                                                </Box>
                                             </Box>
-                                            <Box
-                                                width={24}
-                                                height={24}
-                                                bgcolor="#FF9800"
-                                                display="flex"
-                                                alignItems="center"
-                                                justifyContent="center"
-                                                borderRadius="4px"
-                                                mx={0.5}
+                                            <Tooltip
+                                                title={
+                                                    canPrint
+                                                        ? "Print audit report"
+                                                        : visibleBlockingOrders.length > 0
+                                                            ? `Complete question(s): ${visibleBlockingOrders.join(", ")}${hiddenBlockingCount > 0 ? ` (+ ${hiddenBlockingCount} in other sections)` : ""}`
+                                                            : hiddenBlockingCount > 0
+                                                                ? `Complete question(s) in other sections (${hiddenBlockingCount})`
+                                                                : "Complete all the questions"
+                                                }
                                             >
-                                                {/* <Typography variant="body2" color="white">{risks[1]}</Typography> */}
-                                                <span aria-label="Amber risk count" className="badge bg-warning p-2 m-1 risk-span">
-                        {risks[1]}
-                      </span>
-                                            </Box>
-                                            <Box
-                                                width={24}
-                                                height={24}
-                                                bgcolor="#FFEB3B"
-                                                display="flex"
-                                                alignItems="center"
-                                                justifyContent="center"
-                                                borderRadius="4px"
-                                                mx={0.5}
-                                            >
-                                                {/* <Typography variant="body2" color="white">{risks[2]}</Typography> */}
-                                                <span aria-label="Yellow risk count" className="badge bg-info p-2 m-1 risk-span">
-                        {risks[2]}
-                      </span>
-                                            </Box>
-                                            <Box
-                                                width={24}
-                                                height={24}
-                                                bgcolor="#4CAF50"
-                                                display="flex"
-                                                alignItems="center"
-                                                justifyContent="center"
-                                                borderRadius="4px"
-                                                mx={0.5}
-                                            >
-                                                {/* <Typography variant="body2" color="white">{risks[3]}</Typography> */}
-                                                <span aria-label="Green risk count" className="badge bg-success p-2 m-1 risk-span">
-                        {risks[3]}
-                      </span>
-                                            </Box>
-                                        </Box>
-                                        <Tooltip
-                                            title={
-                                                canPrint
-                                                    ? "Print audit report"
-                                                    : visibleBlockingOrders.length > 0
-                                                        ? `Complete question(s): ${visibleBlockingOrders.join(", ")}${hiddenBlockingCount > 0 ? ` (+ ${hiddenBlockingCount} in other sections)` : ""}`
-                                                        : hiddenBlockingCount > 0
-                                                            ? `Complete question(s) in other sections (${hiddenBlockingCount})`
-                                                            : "Complete all the questions"
-                                            }
-                                        >
-                    <span style={{ marginLeft: 16 }}>
-                      <Button
-                          variant="outlined"
-                          size="small"
-                          startIcon={<Print />}
-                          onClick={async () => {
-                              try {
-                                  const r = await handlePrint();
-                                  if (r?.blob && r?.fileName) {
-                                      const url = URL.createObjectURL(r.blob);
-                                      const a = document.createElement("a");
-                                      a.href = url;
-                                      a.download = r.fileName;
-                                      a.click();
-                                      URL.revokeObjectURL(url);
-                                      toast.success("PDF downloaded.");
+                        <span style={{ marginLeft: 16 }}>
+                          <Button
+                              variant="outlined"
+                              size="small"
+                              startIcon={<Print />}
+                              onClick={async () => {
+                                  try {
+                                      const r = await handlePrint();
+                                      if (r?.blob && r?.fileName) {
+                                          const url = URL.createObjectURL(r.blob);
+                                          const a = document.createElement("a");
+                                          a.href = url;
+                                          a.download = r.fileName;
+                                          a.click();
+                                          URL.revokeObjectURL(url);
+                                          toast.success("PDF downloaded.");
+                                      }
+                                  } catch (error) {
+                                      toast.error(monthlyAuditError(error, "The report could not be downloaded."));
                                   }
-                              } catch (error) {
-                                  toast.error(monthlyAuditError(error, "The report could not be downloaded."));
-                              }
-                          }}
-                          disabled={!canPrint || (isMonthlyAudit && (!monthlyContext || isLoading || monthlyBusy || isSubmitting))}
-                          className="dont-print"
-                      >
-                        Download PDF
-                      </Button>
-                    </span>
-                                        </Tooltip>
-                                    </Box>
+                              }}
+                              disabled={!canPrint || (isMonthlyAudit && (!monthlyContext || isLoading || monthlyBusy || isSubmitting))}
+                              className="dont-print"
+                          >
+                            Download PDF
+                          </Button>
+                        </span>
+                                            </Tooltip>
+                                        </Box>
+                                    </Grid>
                                 </Grid>
-                            </Grid>
-                        </Box>
+                            </Box>
 
-                        {quest?.length > 0 &&
-                            header?.map((h) => {
-                                return (
-                                    <div>
-                                        <h5>
-                                            {h.lovDesc} {h.lovValue}
-                                        </h5>
+                            {quest?.length > 0 &&
+                                header?.map((h) => {
+                                    return (
+                                        <div>
+                                            <h5>
+                                                {h.lovDesc} {h.lovValue}
+                                            </h5>
 
-                                        {quest
-                                            //?.filter(q=> !q?.question?.includes("DELETE") && q.order.startsWith(h.lovDesc+".") )
-                                            ?.map((q, idx) => {
-                                                if (
-                                                    q?.question?.includes("DELETE") ||
-                                                    !q.order.startsWith(h.lovDesc + ".")
-                                                ) {
-                                                    return null;
-                                                }
+                                            {quest
+                                                //?.filter(q=> !q?.question?.includes("DELETE") && q.order.startsWith(h.lovDesc+".") )
+                                                ?.map((q, idx) => {
+                                                    if (
+                                                        q?.question?.includes("DELETE") ||
+                                                        !q.order.startsWith(h.lovDesc + ".")
+                                                    ) {
+                                                        return null;
+                                                    }
 
-                                                let catAsset = [];
-                                                let assetCategory = q?.assetCategory?.split(",") ?? [];
-                                                assetCategory = assetCategory.map((item) =>
-                                                    item.trim()
-                                                );
+                                                    let catAsset = [];
+                                                    let assetCategory = q?.assetCategory?.split(",") ?? [];
+                                                    assetCategory = assetCategory.map((item) =>
+                                                        item.trim()
+                                                    );
 
-                                                if (isMonthlyAudit) {
-                                                    catAsset = monthlyQuestionAssets(q, auditAssets);
-                                                } else if (assetCategory.length === 4) {
-                                                    catAsset = auditAssets?.filter(
-                                                        (s) =>
-                                                            s.category?.trim() === assetCategory[0]?.trim() &&
-                                                            s.subCategory?.trim() ===
-                                                            assetCategory[1]?.trim() &&
-                                                            (s.subCategory2?.trim() ===
-                                                                assetCategory[2]?.trim() ||
+                                                    if (isMonthlyAudit) {
+                                                        catAsset = monthlyQuestionAssets(q, auditAssets);
+                                                    } else if (assetCategory.length === 4) {
+                                                        catAsset = auditAssets?.filter(
+                                                            (s) =>
+                                                                s.category?.trim() === assetCategory[0]?.trim() &&
+                                                                s.subCategory?.trim() ===
+                                                                assetCategory[1]?.trim() &&
+                                                                (s.subCategory2?.trim() ===
+                                                                    assetCategory[2]?.trim() ||
+                                                                    s.subCategory2?.trim() ===
+                                                                    assetCategory[3]?.trim())
+                                                        );
+                                                    } else if (assetCategory.length === 3) {
+                                                        catAsset = auditAssets?.filter(
+                                                            (s) =>
+                                                                s.category?.trim() === assetCategory[0]?.trim() &&
+                                                                s.subCategory?.trim() ===
+                                                                assetCategory[1]?.trim() &&
                                                                 s.subCategory2?.trim() ===
-                                                                assetCategory[3]?.trim())
-                                                    );
-                                                } else if (assetCategory.length === 3) {
-                                                    catAsset = auditAssets?.filter(
-                                                        (s) =>
-                                                            s.category?.trim() === assetCategory[0]?.trim() &&
-                                                            s.subCategory?.trim() ===
-                                                            assetCategory[1]?.trim() &&
-                                                            s.subCategory2?.trim() ===
-                                                            assetCategory[2]?.trim()
-                                                    );
-                                                } else if (assetCategory.length === 2) {
-                                                    catAsset = auditAssets?.filter(
-                                                        (s) =>
-                                                            s.category === assetCategory[0]?.trim() &&
-                                                            s.subCategory?.trim() === assetCategory[1]?.trim()
-                                                    );
-                                                } else if (
-                                                    assetCategory.length === 1 &&
-                                                    assetCategory[0]?.trim() !== ""
-                                                ) {
-                                                    catAsset = auditAssets?.filter(
-                                                        (s) =>
-                                                            s.category?.trim() === assetCategory[0]?.trim()
-                                                    );
-                                                } else {
-                                                    catAsset = auditAssets;
-                                                }
+                                                                assetCategory[2]?.trim()
+                                                        );
+                                                    } else if (assetCategory.length === 2) {
+                                                        catAsset = auditAssets?.filter(
+                                                            (s) =>
+                                                                s.category === assetCategory[0]?.trim() &&
+                                                                s.subCategory?.trim() === assetCategory[1]?.trim()
+                                                        );
+                                                    } else if (
+                                                        assetCategory.length === 1 &&
+                                                        assetCategory[0]?.trim() !== ""
+                                                    ) {
+                                                        catAsset = auditAssets?.filter(
+                                                            (s) =>
+                                                                s.category?.trim() === assetCategory[0]?.trim()
+                                                        );
+                                                    } else {
+                                                        catAsset = auditAssets;
+                                                    }
 
-                                                // Monthly Audit eligibility matches the Java backend, while
-                                                // the original filtering for other audit types stays unchanged.
-                                                const invalidSelected = isMonthlyAudit
-                                                    ? monthlyInvalidSelectedAssetIds(q, catAsset) : [];
-                                                const needsCategoryReview = isMonthlyAudit && (
-                                                    invalidSelected.length > 0 ||
-                                                    (catAsset.length === 0 && monthlyCategoryHasParentAssets(q, auditAssets))
-                                                );
-                                                const eligibleIds = new Set((catAsset || []).map((asset) => String(asset.assetId)));
-                                                const faultAsset = (isMonthlyAudit
-                                                    ? splitMonthlyAssetIds(q.response?.faultassets).filter((id) => eligibleIds.has(id))
-                                                    : (q.response?.faultassets?.split(",") ?? []).filter((s) => s.length > 0)
-                                                ).length;
-                                                const okAsset = (isMonthlyAudit
-                                                    ? splitMonthlyAssetIds(q.response?.assets).filter((id) => eligibleIds.has(id))
-                                                    : (q.response?.assets?.split(",") ?? []).filter((s) => s.length > 0)
-                                                ).length;
+                                                    // Monthly Audit eligibility matches the Java backend, while
+                                                    // the original filtering for other audit types stays unchanged.
+                                                    const invalidSelected = isMonthlyAudit
+                                                        ? monthlyInvalidSelectedAssetIds(q, catAsset) : [];
+                                                    const needsCategoryReview = isMonthlyAudit && (
+                                                        invalidSelected.length > 0 ||
+                                                        (catAsset.length === 0 && monthlyCategoryHasParentAssets(q, auditAssets))
+                                                    );
+                                                    const eligibleIds = new Set((catAsset || []).map((asset) => String(asset.assetId)));
+                                                    const faultAsset = (isMonthlyAudit
+                                                        ? splitMonthlyAssetIds(q.response?.faultassets).filter((id) => eligibleIds.has(id))
+                                                        : (q.response?.faultassets?.split(",") ?? []).filter((s) => s.length > 0)
+                                                    ).length;
+                                                    const okAsset = (isMonthlyAudit
+                                                        ? splitMonthlyAssetIds(q.response?.assets).filter((id) => eligibleIds.has(id))
+                                                        : (q.response?.assets?.split(",") ?? []).filter((s) => s.length > 0)
+                                                    ).length;
 
-                                                const isSpecialQuestion = ['3.5.1', '8.1.1'].includes(q.order);
-                                                const isCompleted = isMonthlyAudit
-                                                    ? monthlyQuestionComplete(q, auditAssets)
-                                                    : isSpecialQuestion
-                                                        ? (okAsset > 0 || faultAsset > 0)
-                                                        : (catAsset?.length - okAsset - faultAsset) === 0;
+                                                    const isSpecialQuestion = ['3.5.1', '8.1.1'].includes(q.order);
+                                                    const isCompleted = isMonthlyAudit
+                                                        ? monthlyQuestionComplete(q, auditAssets)
+                                                        : isSpecialQuestion
+                                                            ? (okAsset > 0 || faultAsset > 0)
+                                                            : (catAsset?.length - okAsset - faultAsset) === 0;
 
-                                                return (
-                                                    <Accordion
-                                                        defaultExpanded={idx === openIndex}
-                                                        disabled={catAsset?.length === 0 && !needsCategoryReview}
-                                                    >
-                                                        <AccordionSummary expandIcon={<ExpandMore />}>
-                                                            <Typography>
-                                                                {q.order} {q.question}
-                                                                {/* <Checkbox disabled={questionReadOnly(q)} checked={q?.response?.response === "Yes"} onChange={(e)=>setResponseCheck(e, idx)}/> Yes
-                  <Checkbox disabled={questionReadOnly(q)} checked={q?.response?.response === "No"} onChange={(e) => setResponseCheck2(e, idx)} /> No */}
-                                                            </Typography>
-                                                            &nbsp;&nbsp;&nbsp;&nbsp;
-                                                            {needsCategoryReview && (
-                                                                <Chip sx={{ ml: 2 }} color="warning" label="Asset review needed" />
-                                                            )}
-                                                            {catAsset?.length > 0 && (
-                                                                <Chip
-                                                                    style={{ margin: "5px", marginLeft: "30px" }}
-                                                                    color={!q?.completed ? "success" : "primary"}
-                                                                    label={isMonthlyAudit ? (q.dirty ? "Unsaved" : q.response?.responseId ? "Saved" : "Open") : !q?.completed ? "Open" : "Closed"}
-                                                                />
-                                                            )}
-                                                        </AccordionSummary>
-                                                        {(catAsset?.length > 0 || needsCategoryReview) && (
-                                                            <AccordionDetails>
+                                                    return (
+                                                        <Accordion
+                                                            defaultExpanded={idx === openIndex}
+                                                            disabled={catAsset?.length === 0 && !needsCategoryReview}
+                                                        >
+                                                            <AccordionSummary expandIcon={<ExpandMore />}>
+                                                                <Typography>
+                                                                    {q.order} {q.question}
+                                                                    {/* <Checkbox disabled={questionReadOnly(q)} checked={q?.response?.response === "Yes"} onChange={(e)=>setResponseCheck(e, idx)}/> Yes
+                      <Checkbox disabled={questionReadOnly(q)} checked={q?.response?.response === "No"} onChange={(e) => setResponseCheck2(e, idx)} /> No */}
+                                                                </Typography>
+                                                                &nbsp;&nbsp;&nbsp;&nbsp;
                                                                 {needsCategoryReview && (
-                                                                    <Alert severity="warning" sx={{ mb: 2 }}>
-                                                                        {invalidSelected.length
-                                                                            ? `Previously selected asset ID(s) ${invalidSelected.slice(0, 8).join(", ")}${invalidSelected.length > 8 ? ` (and ${invalidSelected.length - 8} more)` : ""} no longer match this question's category. Ask the site administrator to check the asset classifications, then review the selections and save this question. Saved audit history is unchanged.`
-                                                                            : "No assets match this question's exact category path, although related assets exist. Ask the site administrator to check their classifications. Do not record unrelated assets as passing."}
-                                                                    </Alert>
+                                                                    <Chip sx={{ ml: 2 }} color="warning" label="Asset review needed" />
                                                                 )}
-                                                                {catAsset?.length > 0 && <form
-                                                                    onSubmit={(e) => {
-                                                                        //setOpenIndex(idx + 1);
-                                                                        saveAssessmentResponse(e, idx, isCompleted);
-                                                                    }}
-                                                                >
-                                                                    <Grid container spacing={2}>
-                                                                        <Grid item xs={12} sm={6}>
-                                                                            <label
-                                                                                htmlFor="totalAsset"
-                                                                                name="totalAsset"
-                                                                            >
-                                                                                Total Asset
-                                                                            </label>
-                                                                            <input
-                                                                                disabled
-                                                                                name="totalAsset"
-                                                                                className="form-control"
-                                                                                id="totalAsset"
-                                                                                value={catAsset?.length}
-                                                                                style={{
-                                                                                    width: "100%",
-                                                                                    padding: "10px",
-                                                                                    margin: "8px 0",
-                                                                                    borderRadius: "4px",
-                                                                                    border: "1px solid #ccc",
-                                                                                }}
-                                                                            />
-                                                                        </Grid>
+                                                                {catAsset?.length > 0 && (
+                                                                    <Chip
+                                                                        style={{ margin: "5px", marginLeft: "30px" }}
+                                                                        color={!q?.completed ? "success" : "primary"}
+                                                                        label={isMonthlyAudit ? (q.dirty ? "Unsaved" : q.response?.responseId ? "Saved" : "Open") : !q?.completed ? "Open" : "Closed"}
+                                                                    />
+                                                                )}
+                                                            </AccordionSummary>
+                                                            {(catAsset?.length > 0 || needsCategoryReview) && (
+                                                                <AccordionDetails>
+                                                                    {needsCategoryReview && (
+                                                                        <Alert severity="warning" sx={{ mb: 2 }}>
+                                                                            {invalidSelected.length
+                                                                                ? `Previously selected asset ID(s) ${invalidSelected.slice(0, 8).join(", ")}${invalidSelected.length > 8 ? ` (and ${invalidSelected.length - 8} more)` : ""} no longer match this question's category. Ask the site administrator to check the asset classifications, then review the selections and save this question. Saved audit history is unchanged.`
+                                                                                : "No assets match this question's exact category path, although related assets exist. Ask the site administrator to check their classifications. Do not record unrelated assets as passing."}
+                                                                        </Alert>
+                                                                    )}
+                                                                    {catAsset?.length > 0 && <form
+                                                                        onSubmit={(e) => {
+                                                                            //setOpenIndex(idx + 1);
+                                                                            saveAssessmentResponse(e, idx, isCompleted);
+                                                                        }}
+                                                                    >
+                                                                        <Grid container spacing={2}>
+                                                                            <Grid size={{ xs: 12, sm: 6 }}>
+                                                                                <label
+                                                                                    htmlFor="totalAsset"
+                                                                                    name="totalAsset"
+                                                                                >
+                                                                                    Total Asset
+                                                                                </label>
+                                                                                <input
+                                                                                    disabled
+                                                                                    name="totalAsset"
+                                                                                    className="form-control"
+                                                                                    id="totalAsset"
+                                                                                    value={catAsset?.length}
+                                                                                    style={{
+                                                                                        width: "100%",
+                                                                                        padding: "10px",
+                                                                                        margin: "8px 0",
+                                                                                        borderRadius: "4px",
+                                                                                        border: "1px solid #ccc",
+                                                                                    }}
+                                                                                />
+                                                                            </Grid>
 
-                                                                        <Grid item xs={12} sm={6}>
-                                                                            <label
-                                                                                htmlFor="totalAsset"
-                                                                                name="totalAsset"
-                                                                            >
-                                                                                Remaining Asset
-                                                                            </label>
-                                                                            <input
-                                                                                disabled
-                                                                                name="totalAsset"
-                                                                                className="form-control"
-                                                                                id="totalAsset"
-                                                                                value={
-                                                                                    catAsset?.length -
-                                                                                    okAsset -
-                                                                                    faultAsset
-                                                                                }
-                                                                                style={{
-                                                                                    width: "100%",
-                                                                                    padding: "10px",
-                                                                                    margin: "8px 0",
-                                                                                    borderRadius: "4px",
-                                                                                    border: "1px solid #ccc",
-                                                                                }}
-                                                                            />
-                                                                        </Grid>
-
-                                                                        <Grid item xs={12} sm={12}>
-                                                                            <Autocomplete
-                                                                                //limitTags={3}
-                                                                                disabled={questionReadOnly(q)}
-                                                                                multiple
-                                                                                disableCloseOnSelect={true}
-                                                                                onClose={(event, reason) => {
-                                                                                    if (reason === "toggleInput") {
-                                                                                        event.preventDefault();
+                                                                            <Grid size={{ xs: 12, sm: 6 }}>
+                                                                                <label
+                                                                                    htmlFor="totalAsset"
+                                                                                    name="totalAsset"
+                                                                                >
+                                                                                    Remaining Asset
+                                                                                </label>
+                                                                                <input
+                                                                                    disabled
+                                                                                    name="totalAsset"
+                                                                                    className="form-control"
+                                                                                    id="totalAsset"
+                                                                                    value={
+                                                                                        catAsset?.length -
+                                                                                        okAsset -
+                                                                                        faultAsset
                                                                                     }
-                                                                                }}
-                                                                                value={catAsset
-                                                                                    .filter((s) =>
-                                                                                        q?.response?.assets
-                                                                                            ?.split(",")
-                                                                                            ?.includes(s.assetId.toString())
-                                                                                    )
-                                                                                    .map((option) => option.assetId)}
-                                                                                onChange={(event, newValue) => {
-                                                                                    if (isMonthlyAudit && monthlyReadOnly) return;
-                                                                                    const assetsList = catAsset.filter(
-                                                                                        (s) =>
-                                                                                            !q?.response?.faultassets
+                                                                                    style={{
+                                                                                        width: "100%",
+                                                                                        padding: "10px",
+                                                                                        margin: "8px 0",
+                                                                                        borderRadius: "4px",
+                                                                                        border: "1px solid #ccc",
+                                                                                    }}
+                                                                                />
+                                                                            </Grid>
+
+                                                                            <Grid size={{ xs: 12, sm: 12 }}>
+                                                                                <Autocomplete
+                                                                                    //limitTags={3}
+                                                                                    disabled={questionReadOnly(q)}
+                                                                                    multiple
+                                                                                    disableCloseOnSelect={true}
+                                                                                    onClose={(event, reason) => {
+                                                                                        if (reason === "toggleInput") {
+                                                                                            event.preventDefault();
+                                                                                        }
+                                                                                    }}
+                                                                                    value={catAsset
+                                                                                        .filter((s) =>
+                                                                                            q?.response?.assets
                                                                                                 ?.split(",")
                                                                                                 ?.includes(s.assetId.toString())
-                                                                                    );
-                                                                                    const uquest = [...quest];
-                                                                                    if (
-                                                                                        newValue.find(
-                                                                                            (option) =>
-                                                                                                option === "Select All"
                                                                                         )
-                                                                                    ) {
-                                                                                        // If Select All is in newValue, select all options
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            assets: assetsList
-                                                                                                .map((i) => i.assetId)
-                                                                                                .join(","),
-                                                                                        };
-                                                                                    } else if (newValue.length === 0) {
-                                                                                        // If nothing selected, clear selection
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            assets: "",
-                                                                                        };
-                                                                                    } else {
-                                                                                        // Regular selection
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            assets: newValue.join(","),
-                                                                                        };
-                                                                                    }
-                                                                                    markQuestionChanged(uquest, idx);
-                                                                                }}
-                                                                                options={[
-                                                                                    "Select All",
-                                                                                    ...catAsset
-                                                                                        .filter(
+                                                                                        .map((option) => option.assetId)}
+                                                                                    onChange={(event, newValue) => {
+                                                                                        if (isMonthlyAudit && monthlyReadOnly) return;
+                                                                                        const assetsList = catAsset.filter(
                                                                                             (s) =>
                                                                                                 !q?.response?.faultassets
                                                                                                     ?.split(",")
-                                                                                                    ?.includes(
-                                                                                                        s.assetId.toString()
-                                                                                                    )
-                                                                                        )
-                                                                                        .map((option) => option.assetId),
-                                                                                ]}
-                                                                                getOptionLabel={(option) =>
-                                                                                    option === "Select All"
-                                                                                        ? "Select All"
-                                                                                        : catAsset
-                                                                                            .filter(
-                                                                                                (a) => a.assetId === option
-                                                                                            )
-                                                                                            .map(
+                                                                                                    ?.includes(s.assetId.toString())
+                                                                                        );
+                                                                                        const uquest = [...quest];
+                                                                                        if (
+                                                                                            newValue.find(
                                                                                                 (option) =>
-                                                                                                    option.assetId +
-                                                                                                    " - " +
-                                                                                                    option.assetName +
-                                                                                                    " (" +
-                                                                                                    `${
-                                                                                                        option?.position || "NA"
-                                                                                                    } > ${
-                                                                                                        option?.floor || "NA"
-                                                                                                    } > ${
-                                                                                                        option?.room || "NA"
-                                                                                                    }` +
-                                                                                                    ")"
-                                                                                            )[0]
-                                                                                }
-                                                                                renderInput={(params) => (
-                                                                                    <TextField
-                                                                                        {...params}
-                                                                                        label="Asset OK"
-                                                                                        size="small"
-                                                                                    />
-                                                                                )}
-                                                                                renderOption={(
-                                                                                    props,
-                                                                                    option,
-                                                                                    { selected }
-                                                                                ) => (
-                                                                                    <li {...props}>
-                                                                                        <Checkbox checked={selected} />
-                                                                                        {option === "Select All"
+                                                                                                    option === "Select All"
+                                                                                            )
+                                                                                        ) {
+                                                                                            // If Select All is in newValue, select all options
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                assets: assetsList
+                                                                                                    .map((i) => i.assetId)
+                                                                                                    .join(","),
+                                                                                            };
+                                                                                        } else if (newValue.length === 0) {
+                                                                                            // If nothing selected, clear selection
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                assets: "",
+                                                                                            };
+                                                                                        } else {
+                                                                                            // Regular selection
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                assets: newValue.join(","),
+                                                                                            };
+                                                                                        }
+                                                                                        markQuestionChanged(uquest, idx);
+                                                                                    }}
+                                                                                    options={[
+                                                                                        "Select All",
+                                                                                        ...catAsset
+                                                                                            .filter(
+                                                                                                (s) =>
+                                                                                                    !q?.response?.faultassets
+                                                                                                        ?.split(",")
+                                                                                                        ?.includes(
+                                                                                                            s.assetId.toString()
+                                                                                                        )
+                                                                                            )
+                                                                                            .map((option) => option.assetId),
+                                                                                    ]}
+                                                                                    getOptionLabel={(option) =>
+                                                                                        option === "Select All"
                                                                                             ? "Select All"
                                                                                             : catAsset
                                                                                                 .filter(
@@ -1921,159 +1911,159 @@ const AssessmentFireRisk = ({
                                                                                                             option?.room || "NA"
                                                                                                         }` +
                                                                                                         ")"
-                                                                                                )[0]}
-                                                                                    </li>
-                                                                                )}
-                                                                                renderTags={(value, getTagProps) => (
-                                                                                    <Box
-                                                                                        sx={{
-                                                                                            display: "flex",
-                                                                                            flexWrap: "wrap",
-                                                                                            gap: 0.5,
-                                                                                            maxHeight: 120,
-                                                                                            overflowY: "auto",
-                                                                                            alignItems: "flex-start",
-                                                                                            alignContent: "flex-start",
-                                                                                            padding: "4px 0",
-                                                                                        }}
-                                                                                    >
-                                                                                        {value.map((option, index) => (
-                                                                                            <Chip
-                                                                                                key={index}
-                                                                                                label={
-                                                                                                    catAsset
-                                                                                                        .filter(
-                                                                                                            (a) =>
-                                                                                                                a.assetId === option
-                                                                                                        )
-                                                                                                        .map(
-                                                                                                            (option) =>
-                                                                                                                option.assetId +
-                                                                                                                " - " +
-                                                                                                                option.assetName +
-                                                                                                                " (" +
-                                                                                                                `${
-                                                                                                                    option?.position ||
-                                                                                                                    "NA"
-                                                                                                                } > ${
-                                                                                                                    option?.floor || "NA"
-                                                                                                                } > ${
-                                                                                                                    option?.room || "NA"
-                                                                                                                }` +
-                                                                                                                ")"
-                                                                                                        )[0]
-                                                                                                }
-                                                                                                {...getTagProps({ index })}
-                                                                                            />
-                                                                                        ))}
-                                                                                    </Box>
-                                                                                )}
-                                                                            />
-                                                                        </Grid>
-                                                                        <Grid item xs={12} sm={12}>
-                                                                            <Autocomplete
-                                                                                disabled={questionReadOnly(q)}
-                                                                                multiple
-                                                                                disableCloseOnSelect={true}
-                                                                                onClose={(event, reason) => {
-                                                                                    if (reason === "toggleInput") {
-                                                                                        event.preventDefault();
+                                                                                                )[0]
                                                                                     }
-                                                                                }}
-                                                                                value={catAsset
-                                                                                    .filter((s) =>
-                                                                                        q?.response?.faultassets
-                                                                                            ?.split(",")
-                                                                                            ?.includes(s.assetId.toString())
-                                                                                    )
-                                                                                    .map((option) => option.assetId)}
-                                                                                onChange={(event, newValue) => {
-                                                                                    if (isMonthlyAudit && monthlyReadOnly) return;
-                                                                                    const assetsList = catAsset.filter(
-                                                                                        (s) =>
-                                                                                            !q?.response?.assets
+                                                                                    renderInput={(params) => (
+                                                                                        <TextField
+                                                                                            {...params}
+                                                                                            label="Asset OK"
+                                                                                            size="small"
+                                                                                        />
+                                                                                    )}
+                                                                                    renderOption={(
+                                                                                        props,
+                                                                                        option,
+                                                                                        { selected }
+                                                                                    ) => (
+                                                                                        <li {...props}>
+                                                                                            <Checkbox checked={selected} />
+                                                                                            {option === "Select All"
+                                                                                                ? "Select All"
+                                                                                                : catAsset
+                                                                                                    .filter(
+                                                                                                        (a) => a.assetId === option
+                                                                                                    )
+                                                                                                    .map(
+                                                                                                        (option) =>
+                                                                                                            option.assetId +
+                                                                                                            " - " +
+                                                                                                            option.assetName +
+                                                                                                            " (" +
+                                                                                                            `${
+                                                                                                                option?.position || "NA"
+                                                                                                            } > ${
+                                                                                                                option?.floor || "NA"
+                                                                                                            } > ${
+                                                                                                                option?.room || "NA"
+                                                                                                            }` +
+                                                                                                            ")"
+                                                                                                    )[0]}
+                                                                                        </li>
+                                                                                    )}
+                                                                                    renderValue={(value, getItemProps) => (
+                                                                                        <Box
+                                                                                            sx={{
+                                                                                                display: "flex",
+                                                                                                flexWrap: "wrap",
+                                                                                                gap: 0.5,
+                                                                                                maxHeight: 120,
+                                                                                                overflowY: "auto",
+                                                                                                alignItems: "flex-start",
+                                                                                                alignContent: "flex-start",
+                                                                                                padding: "4px 0",
+                                                                                            }}
+                                                                                        >
+                                                                                            {value.map((option, index) => (
+                                                                                                <Chip
+                                                                                                    key={index}
+                                                                                                    label={
+                                                                                                        catAsset
+                                                                                                            .filter(
+                                                                                                                (a) =>
+                                                                                                                    a.assetId === option
+                                                                                                            )
+                                                                                                            .map(
+                                                                                                                (option) =>
+                                                                                                                    option.assetId +
+                                                                                                                    " - " +
+                                                                                                                    option.assetName +
+                                                                                                                    " (" +
+                                                                                                                    `${
+                                                                                                                        option?.position ||
+                                                                                                                        "NA"
+                                                                                                                    } > ${
+                                                                                                                        option?.floor || "NA"
+                                                                                                                    } > ${
+                                                                                                                        option?.room || "NA"
+                                                                                                                    }` +
+                                                                                                                    ")"
+                                                                                                            )[0]
+                                                                                                    }
+                                                                                                    {...getItemProps({ index })}
+                                                                                                />
+                                                                                            ))}
+                                                                                        </Box>
+                                                                                    )}
+                                                                                />
+                                                                            </Grid>
+                                                                            <Grid size={{ xs: 12, sm: 12 }}>
+                                                                                <Autocomplete
+                                                                                    disabled={questionReadOnly(q)}
+                                                                                    multiple
+                                                                                    disableCloseOnSelect={true}
+                                                                                    onClose={(event, reason) => {
+                                                                                        if (reason === "toggleInput") {
+                                                                                            event.preventDefault();
+                                                                                        }
+                                                                                    }}
+                                                                                    value={catAsset
+                                                                                        .filter((s) =>
+                                                                                            q?.response?.faultassets
                                                                                                 ?.split(",")
                                                                                                 ?.includes(s.assetId.toString())
-                                                                                    );
-
-                                                                                    const uquest = [...quest];
-
-                                                                                    if (
-                                                                                        newValue.find(
-                                                                                            (option) =>
-                                                                                                option === "Select All"
                                                                                         )
-                                                                                    ) {
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            faultassets: assetsList
-                                                                                                .map((i) => i.assetId)
-                                                                                                .join(","),
-                                                                                        };
-                                                                                    } else if (newValue.length === 0) {
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            faultassets: "",
-                                                                                        };
-                                                                                    } else {
-                                                                                        uquest[idx].response = {
-                                                                                            ...uquest[idx].response,
-                                                                                            faultassets: newValue.join(","),
-                                                                                        };
-                                                                                    }
-                                                                                    markQuestionChanged(uquest, idx);
-                                                                                }}
-                                                                                options={[
-                                                                                    "Select All",
-                                                                                    ...catAsset
-                                                                                        .filter(
+                                                                                        .map((option) => option.assetId)}
+                                                                                    onChange={(event, newValue) => {
+                                                                                        if (isMonthlyAudit && monthlyReadOnly) return;
+                                                                                        const assetsList = catAsset.filter(
                                                                                             (s) =>
                                                                                                 !q?.response?.assets
                                                                                                     ?.split(",")
-                                                                                                    ?.includes(
-                                                                                                        s.assetId.toString()
-                                                                                                    )
-                                                                                        )
-                                                                                        .map((option) => option.assetId),
-                                                                                ]}
-                                                                                getOptionLabel={(option) =>
-                                                                                    option === "Select All"
-                                                                                        ? "Select All"
-                                                                                        : catAsset
-                                                                                            .filter(
-                                                                                                (a) => a.assetId === option
-                                                                                            )
-                                                                                            .map(
+                                                                                                    ?.includes(s.assetId.toString())
+                                                                                        );
+
+                                                                                        const uquest = [...quest];
+
+                                                                                        if (
+                                                                                            newValue.find(
                                                                                                 (option) =>
-                                                                                                    option.assetId +
-                                                                                                    " - " +
-                                                                                                    option.assetName +
-                                                                                                    " (" +
-                                                                                                    `${
-                                                                                                        option?.position || "NA"
-                                                                                                    } > ${
-                                                                                                        option?.floor || "NA"
-                                                                                                    } > ${
-                                                                                                        option?.room || "NA"
-                                                                                                    }` +
-                                                                                                    ")"
-                                                                                            )[0]
-                                                                                }
-                                                                                renderInput={(params) => (
-                                                                                    <TextField
-                                                                                        {...params}
-                                                                                        label="Defective OK"
-                                                                                        size="small"
-                                                                                    />
-                                                                                )}
-                                                                                renderOption={(
-                                                                                    props,
-                                                                                    option,
-                                                                                    { selected }
-                                                                                ) => (
-                                                                                    <li {...props}>
-                                                                                        <Checkbox checked={selected} />
-                                                                                        {option === "Select All"
+                                                                                                    option === "Select All"
+                                                                                            )
+                                                                                        ) {
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                faultassets: assetsList
+                                                                                                    .map((i) => i.assetId)
+                                                                                                    .join(","),
+                                                                                            };
+                                                                                        } else if (newValue.length === 0) {
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                faultassets: "",
+                                                                                            };
+                                                                                        } else {
+                                                                                            uquest[idx].response = {
+                                                                                                ...uquest[idx].response,
+                                                                                                faultassets: newValue.join(","),
+                                                                                            };
+                                                                                        }
+                                                                                        markQuestionChanged(uquest, idx);
+                                                                                    }}
+                                                                                    options={[
+                                                                                        "Select All",
+                                                                                        ...catAsset
+                                                                                            .filter(
+                                                                                                (s) =>
+                                                                                                    !q?.response?.assets
+                                                                                                        ?.split(",")
+                                                                                                        ?.includes(
+                                                                                                            s.assetId.toString()
+                                                                                                        )
+                                                                                            )
+                                                                                            .map((option) => option.assetId),
+                                                                                    ]}
+                                                                                    getOptionLabel={(option) =>
+                                                                                        option === "Select All"
                                                                                             ? "Select All"
                                                                                             : catAsset
                                                                                                 .filter(
@@ -2093,706 +2083,756 @@ const AssessmentFireRisk = ({
                                                                                                             option?.room || "NA"
                                                                                                         }` +
                                                                                                         ")"
-                                                                                                )[0]}
-                                                                                    </li>
-                                                                                )}
-                                                                                renderTags={(value, getTagProps) => (
+                                                                                                )[0]
+                                                                                    }
+                                                                                    renderInput={(params) => (
+                                                                                        <TextField
+                                                                                            {...params}
+                                                                                            label="Defective OK"
+                                                                                            size="small"
+                                                                                        />
+                                                                                    )}
+                                                                                    renderOption={(
+                                                                                        props,
+                                                                                        option,
+                                                                                        { selected }
+                                                                                    ) => (
+                                                                                        <li {...props}>
+                                                                                            <Checkbox checked={selected} />
+                                                                                            {option === "Select All"
+                                                                                                ? "Select All"
+                                                                                                : catAsset
+                                                                                                    .filter(
+                                                                                                        (a) => a.assetId === option
+                                                                                                    )
+                                                                                                    .map(
+                                                                                                        (option) =>
+                                                                                                            option.assetId +
+                                                                                                            " - " +
+                                                                                                            option.assetName +
+                                                                                                            " (" +
+                                                                                                            `${
+                                                                                                                option?.position || "NA"
+                                                                                                            } > ${
+                                                                                                                option?.floor || "NA"
+                                                                                                            } > ${
+                                                                                                                option?.room || "NA"
+                                                                                                            }` +
+                                                                                                            ")"
+                                                                                                    )[0]}
+                                                                                        </li>
+                                                                                    )}
+                                                                                    renderValue={(value, getItemProps) => (
+                                                                                        <Box
+                                                                                            sx={{
+                                                                                                display: "flex",
+                                                                                                flexWrap: "wrap",
+                                                                                                gap: 0.5,
+                                                                                                maxHeight: 120,
+                                                                                                overflowY: "auto",
+                                                                                                alignItems: "flex-start",
+                                                                                                alignContent: "flex-start",
+                                                                                                padding: "4px 0",
+                                                                                            }}
+                                                                                        >
+                                                                                            {value.map((option, index) => (
+                                                                                                <Chip
+                                                                                                    key={index}
+                                                                                                    label={
+                                                                                                        catAsset
+                                                                                                            .filter(
+                                                                                                                (a) =>
+                                                                                                                    a.assetId === option
+                                                                                                            )
+                                                                                                            .map(
+                                                                                                                (option) =>
+                                                                                                                    option.assetId +
+                                                                                                                    " - " +
+                                                                                                                    option.assetName +
+                                                                                                                    " (" +
+                                                                                                                    `${
+                                                                                                                        option?.position ||
+                                                                                                                        "NA"
+                                                                                                                    } > ${
+                                                                                                                        option?.floor || "NA"
+                                                                                                                    } > ${
+                                                                                                                        option?.room || "NA"
+                                                                                                                    }` +
+                                                                                                                    ")"
+                                                                                                            )[0]
+                                                                                                    }
+                                                                                                    {...getItemProps({ index })}
+                                                                                                />
+                                                                                            ))}
+                                                                                        </Box>
+                                                                                    )}
+                                                                                />
+                                                                            </Grid>
+                                                                            {isMonthlyAudit && faultAsset > 0 && (
+                                                                                <Grid size={{ xs: 12 }}>
+                                                                                    <MonthlyAuditActionChoices
+                                                                                        question={q}
+                                                                                        candidates={monthlyActions}
+                                                                                        siteId={monthlyContext?.siteId}
+                                                                                        assets={catAsset}
+                                                                                        disabled={monthlyReadOnly}
+                                                                                        onChange={(assetId, choice) => {
+                                                                                            if (monthlyReadOnly) return;
+                                                                                            const questions = [...quest];
+                                                                                            questions[idx] = { ...q,
+                                                                                                actionChoices: { ...q.actionChoices, [assetId]: choice } };
+                                                                                            markQuestionChanged(questions, idx);
+                                                                                        }}
+                                                                                    />
+                                                                                </Grid>
+                                                                            )}
+                                                                            {(faultAsset > 0 || (isMonthlyAudit && Boolean(q?.response?.position))) && (
+                                                                                <Grid size={{ xs: 6 }}>
+                                                                                    <label
+                                                                                        htmlFor="position"
+                                                                                        name="position"
+                                                                                    >
+                                                                                        Observation
+                                                                                    </label>
+                                                                                    <textarea
+                                                                                        disabled={questionReadOnly(q)}
+                                                                                        name="position"
+                                                                                        className="form-control"
+                                                                                        id="position"
+                                                                                        maxLength={isMonthlyAudit ? MONTHLY_AUDIT_NOTE_MAX_LENGTH : undefined}
+                                                                                        rows="4"
+                                                                                        required={faultAsset > 0}
+                                                                                        placeholder="Enter notes..."
+                                                                                        value={q?.response?.position}
+                                                                                        onChange={(e) =>
+                                                                                            handleInputChange(e, idx)
+                                                                                        }
+                                                                                        style={{
+                                                                                            width: "100%",
+                                                                                            padding: "10px",
+                                                                                            margin: "8px 0",
+                                                                                            borderRadius: "4px",
+                                                                                            border: "1px solid #ccc",
+                                                                                        }}
+                                                                                    />
+                                                                                    {isMonthlyAudit && (
+                                                                                        <Typography
+                                                                                            variant="caption"
+                                                                                            sx={{
+                                                                                                color: "text.secondary",
+                                                                                                display: "block"
+                                                                                            }}>
+                                                                                            {String(q?.response?.position || "").length} / {MONTHLY_AUDIT_NOTE_MAX_LENGTH} characters
+                                                                                        </Typography>
+                                                                                    )}
+                                                                                </Grid>
+                                                                            )}
+
+                                                                            {(faultAsset > 0 || (isMonthlyAudit && Boolean(q?.response?.action))) && (
+                                                                                <Grid size={{ xs: 6 }}>
+                                                                                    <label htmlFor="action" name="action">
+                                                                                        Suggested Action
+                                                                                    </label>
+                                                                                    <textarea
+                                                                                        disabled={questionReadOnly(q)}
+                                                                                        name="action"
+                                                                                        maxLength={isMonthlyAudit ? MONTHLY_AUDIT_NOTE_MAX_LENGTH : undefined}
+                                                                                        required={faultAsset > 0}
+                                                                                        className="form-control"
+                                                                                        id="action"
+                                                                                        rows="4"
+                                                                                        placeholder="Enter notes..."
+                                                                                        value={q?.response?.action}
+                                                                                        onChange={(e) =>
+                                                                                            handleInputChange(e, idx)
+                                                                                        }
+                                                                                        style={{
+                                                                                            width: "100%",
+                                                                                            padding: "10px",
+                                                                                            margin: "8px 0",
+                                                                                            borderRadius: "4px",
+                                                                                            border: "1px solid #ccc",
+                                                                                        }}
+                                                                                    />
+                                                                                    {isMonthlyAudit && (
+                                                                                        <Typography
+                                                                                            variant="caption"
+                                                                                            sx={{
+                                                                                                color: "text.secondary",
+                                                                                                display: "block"
+                                                                                            }}>
+                                                                                            {String(q?.response?.action || "").length} / {MONTHLY_AUDIT_NOTE_MAX_LENGTH} characters
+                                                                                        </Typography>
+                                                                                    )}
+                                                                                </Grid>
+                                                                            )}
+                                                                            {faultAsset > 0 && (
+                                                                                <Grid size={{ xs:
+                                                                                        !q?.response?.images ||
+                                                                                        q?.response?.images?.length === 0
+                                                                                            ? 12
+                                                                                            : 8
+                                                                                     }}
+
+
+                                                                                >
                                                                                     <Box
+                                                                                        style={{
+                                                                                            backgroundColor: "#f9f9f9",
+                                                                                            height: "150px",
+                                                                                            borderRadius: "4px",
+                                                                                            color: "#3f51b5",
+                                                                                        }}
+                                                                                        onDragOver={(e) => {
+                                                                                            e.preventDefault();
+                                                                                            e.stopPropagation();
+                                                                                            e.dataTransfer.dropEffect = "copy";
+                                                                                        }}
+                                                                                        onDragEnter={(e) => {
+                                                                                            e.preventDefault();
+                                                                                            e.stopPropagation();
+                                                                                        }}
+                                                                                        onDragLeave={(e) => {
+                                                                                            e.preventDefault();
+                                                                                            e.stopPropagation();
+                                                                                        }}
+                                                                                        onDrop={(e) => {
+                                                                                            e.preventDefault();
+                                                                                            e.stopPropagation();
+                                                                                            if (isMonthlyAudit && monthlyReadOnly) return;
+                                                                                            const files = Array.from(
+                                                                                                e.dataTransfer.files || []
+                                                                                            );
+                                                                                            const validImageFiles =
+                                                                                                files.filter((file) =>
+                                                                                                    [
+                                                                                                        "image/jpeg",
+                                                                                                        "image/jpg",
+                                                                                                        "image/png",
+                                                                                                    ].includes(file.type)
+                                                                                                );
+
+                                                                                            if (
+                                                                                                files.length > 0 &&
+                                                                                                validImageFiles.length === 0
+                                                                                            ) {
+                                                                                                toast.error(
+                                                                                                    "Please drop only image files (JPEG, JPG, PNG)"
+                                                                                                );
+                                                                                                return;
+                                                                                            }
+
+                                                                                            if (validImageFiles.length > 0) {
+                                                                                                const uquest = [...quest];
+                                                                                                uquest[idx].response.file = [
+                                                                                                    ...(uquest[idx].response.file ||
+                                                                                                        []),
+                                                                                                    ...validImageFiles,
+                                                                                                ];
+                                                                                                markQuestionChanged(uquest, idx);
+                                                                                            }
+                                                                                        }}
                                                                                         sx={{
                                                                                             display: "flex",
-                                                                                            flexWrap: "wrap",
-                                                                                            gap: 0.5,
-                                                                                            maxHeight: 120,
-                                                                                            overflowY: "auto",
-                                                                                            alignItems: "flex-start",
-                                                                                            alignContent: "flex-start",
-                                                                                            padding: "4px 0",
-                                                                                        }}
-                                                                                    >
-                                                                                        {value.map((option, index) => (
-                                                                                            <Chip
-                                                                                                key={index}
-                                                                                                label={
-                                                                                                    catAsset
-                                                                                                        .filter(
-                                                                                                            (a) =>
-                                                                                                                a.assetId === option
-                                                                                                        )
-                                                                                                        .map(
-                                                                                                            (option) =>
-                                                                                                                option.assetId +
-                                                                                                                " - " +
-                                                                                                                option.assetName +
-                                                                                                                " (" +
-                                                                                                                `${
-                                                                                                                    option?.position ||
-                                                                                                                    "NA"
-                                                                                                                } > ${
-                                                                                                                    option?.floor || "NA"
-                                                                                                                } > ${
-                                                                                                                    option?.room || "NA"
-                                                                                                                }` +
-                                                                                                                ")"
-                                                                                                        )[0]
-                                                                                                }
-                                                                                                {...getTagProps({ index })}
-                                                                                            />
-                                                                                        ))}
-                                                                                    </Box>
-                                                                                )}
-                                                                            />
-                                                                        </Grid>
-                                                                        {isMonthlyAudit && faultAsset > 0 && (
-                                                                            <Grid item xs={12}>
-                                                                                <MonthlyAuditActionChoices
-                                                                                    question={q}
-                                                                                    candidates={monthlyActions}
-                                                                                    siteId={monthlyContext?.siteId}
-                                                                                    assets={catAsset}
-                                                                                    disabled={monthlyReadOnly}
-                                                                                    onChange={(assetId, choice) => {
-                                                                                        if (monthlyReadOnly) return;
-                                                                                        const questions = [...quest];
-                                                                                        questions[idx] = { ...q,
-                                                                                            actionChoices: { ...q.actionChoices, [assetId]: choice } };
-                                                                                        markQuestionChanged(questions, idx);
-                                                                                    }}
-                                                                                />
-                                                                            </Grid>
-                                                                        )}
-                                                                        {(faultAsset > 0 || (isMonthlyAudit && Boolean(q?.response?.position))) && (
-                                                                            <Grid item xs={6}>
-                                                                                <label
-                                                                                    htmlFor="position"
-                                                                                    name="position"
-                                                                                >
-                                                                                    Observation
-                                                                                </label>
-                                                                                <textarea
-                                                                                    disabled={questionReadOnly(q)}
-                                                                                    name="position"
-                                                                                    className="form-control"
-                                                                                    id="position"
-                                                                                    maxLength={isMonthlyAudit ? MONTHLY_AUDIT_NOTE_MAX_LENGTH : undefined}
-                                                                                    rows="4"
-                                                                                    required={faultAsset > 0}
-                                                                                    placeholder="Enter notes..."
-                                                                                    value={q?.response?.position}
-                                                                                    onChange={(e) =>
-                                                                                        handleInputChange(e, idx)
-                                                                                    }
-                                                                                    style={{
-                                                                                        width: "100%",
-                                                                                        padding: "10px",
-                                                                                        margin: "8px 0",
-                                                                                        borderRadius: "4px",
-                                                                                        border: "1px solid #ccc",
-                                                                                    }}
-                                                                                />
-                                                                                {isMonthlyAudit && (
-                                                                                    <Typography variant="caption" color="text.secondary" display="block">
-                                                                                        {String(q?.response?.position || "").length} / {MONTHLY_AUDIT_NOTE_MAX_LENGTH} characters
-                                                                                    </Typography>
-                                                                                )}
-                                                                            </Grid>
-                                                                        )}
-
-                                                                        {(faultAsset > 0 || (isMonthlyAudit && Boolean(q?.response?.action))) && (
-                                                                            <Grid item xs={6}>
-                                                                                <label htmlFor="action" name="action">
-                                                                                    Suggested Action
-                                                                                </label>
-                                                                                <textarea
-                                                                                    disabled={questionReadOnly(q)}
-                                                                                    name="action"
-                                                                                    maxLength={isMonthlyAudit ? MONTHLY_AUDIT_NOTE_MAX_LENGTH : undefined}
-                                                                                    required={faultAsset > 0}
-                                                                                    className="form-control"
-                                                                                    id="action"
-                                                                                    rows="4"
-                                                                                    placeholder="Enter notes..."
-                                                                                    value={q?.response?.action}
-                                                                                    onChange={(e) =>
-                                                                                        handleInputChange(e, idx)
-                                                                                    }
-                                                                                    style={{
-                                                                                        width: "100%",
-                                                                                        padding: "10px",
-                                                                                        margin: "8px 0",
-                                                                                        borderRadius: "4px",
-                                                                                        border: "1px solid #ccc",
-                                                                                    }}
-                                                                                />
-                                                                                {isMonthlyAudit && (
-                                                                                    <Typography variant="caption" color="text.secondary" display="block">
-                                                                                        {String(q?.response?.action || "").length} / {MONTHLY_AUDIT_NOTE_MAX_LENGTH} characters
-                                                                                    </Typography>
-                                                                                )}
-                                                                            </Grid>
-                                                                        )}
-                                                                        {faultAsset > 0 && (
-                                                                            <Grid
-                                                                                item
-                                                                                xs={
-                                                                                    !q?.response?.images ||
-                                                                                    q?.response?.images?.length === 0
-                                                                                        ? 12
-                                                                                        : 8
-                                                                                }
-                                                                            >
-                                                                                <Box
-                                                                                    display="flex"
-                                                                                    alignItems="center"
-                                                                                    justifyContent="center"
-                                                                                    border="1px dashed grey"
-                                                                                    p={2}
-                                                                                    mb={2}
-                                                                                    style={{
-                                                                                        backgroundColor: "#f9f9f9",
-                                                                                        height: "150px",
-                                                                                        borderRadius: "4px",
-                                                                                        color: "#3f51b5",
-                                                                                    }}
-                                                                                    onDragOver={(e) => {
-                                                                                        e.preventDefault();
-                                                                                        e.stopPropagation();
-                                                                                        e.dataTransfer.dropEffect = "copy";
-                                                                                    }}
-                                                                                    onDragEnter={(e) => {
-                                                                                        e.preventDefault();
-                                                                                        e.stopPropagation();
-                                                                                    }}
-                                                                                    onDragLeave={(e) => {
-                                                                                        e.preventDefault();
-                                                                                        e.stopPropagation();
-                                                                                    }}
-                                                                                    onDrop={(e) => {
-                                                                                        e.preventDefault();
-                                                                                        e.stopPropagation();
-                                                                                        if (isMonthlyAudit && monthlyReadOnly) return;
-                                                                                        const files = Array.from(
-                                                                                            e.dataTransfer.files || []
-                                                                                        );
-                                                                                        const validImageFiles =
-                                                                                            files.filter((file) =>
-                                                                                                [
-                                                                                                    "image/jpeg",
-                                                                                                    "image/jpg",
-                                                                                                    "image/png",
-                                                                                                ].includes(file.type)
-                                                                                            );
-
-                                                                                        if (
-                                                                                            files.length > 0 &&
-                                                                                            validImageFiles.length === 0
-                                                                                        ) {
-                                                                                            toast.error(
-                                                                                                "Please drop only image files (JPEG, JPG, PNG)"
-                                                                                            );
-                                                                                            return;
-                                                                                        }
-
-                                                                                        if (validImageFiles.length > 0) {
-                                                                                            const uquest = [...quest];
-                                                                                            uquest[idx].response.file = [
-                                                                                                ...(uquest[idx].response.file ||
-                                                                                                    []),
-                                                                                                ...validImageFiles,
-                                                                                            ];
-                                                                                            markQuestionChanged(uquest, idx);
-                                                                                        }
-                                                                                    }}
-                                                                                >
-                                                                                    <IconButton
-                                                                                        component="label"
-                                                                                        disabled={questionReadOnly(q)}
-                                                                                    >
-                                                                                        <input
-                                                                                            hidden
-                                                                                            type="file"
-                                                                                            onChange={(e) =>
-                                                                                                handleFileChange(e, idx)
-                                                                                            }
-                                                                                            accept="image/jpeg, image/jpg, image/png"
-                                                                                            multiple
+                                                                                            alignItems: "center",
+                                                                                            justifyContent: "center",
+                                                                                            border: "1px dashed grey",
+                                                                                            p: 2,
+                                                                                            mb: 2
+                                                                                        }}>
+                                                                                        <IconButton
+                                                                                            component="label"
                                                                                             disabled={questionReadOnly(q)}
-                                                                                        />
-                                                                                        <UploadFile
+                                                                                        >
+                                                                                            <input
+                                                                                                hidden
+                                                                                                type="file"
+                                                                                                onChange={(e) =>
+                                                                                                    handleFileChange(e, idx)
+                                                                                                }
+                                                                                                accept="image/jpeg, image/jpg, image/png"
+                                                                                                multiple
+                                                                                                disabled={questionReadOnly(q)}
+                                                                                            />
+                                                                                            <UploadFile
+                                                                                                color={
+                                                                                                    q?.completed
+                                                                                                        ? "disabled"
+                                                                                                        : "primary"
+                                                                                                }
+                                                                                            />
+                                                                                        </IconButton>
+                                                                                        <Typography
                                                                                             color={
                                                                                                 q?.completed
-                                                                                                    ? "disabled"
-                                                                                                    : "primary"
+                                                                                                    ? "text.disabled"
+                                                                                                    : "text.primary"
                                                                                             }
-                                                                                        />
-                                                                                    </IconButton>
-                                                                                    <Typography
-                                                                                        color={
-                                                                                            q?.completed
-                                                                                                ? "text.disabled"
-                                                                                                : "text.primary"
-                                                                                        }
-                                                                                    >
-                                                                                        {
-                                                                                            "Click to upload or drag and drop PNG/JPG (max, 1MB)"
-                                                                                        }
-                                                                                    </Typography>
-                                                                                </Box>
-                                                                                {q?.response?.file &&
-                                                                                    q?.response?.file?.length > 0 &&
-                                                                                    [...q?.response?.file]?.map(
-                                                                                        (f, idx2) => (
-                                                                                            <Chip
-                                                                                                label={
-                                                                                                    f?.name ?? "Attached Image"
-                                                                                                }
-                                                                                                onDelete={() =>
-                                                                                                    handleFileDelete(idx, idx2)
-                                                                                                }
-                                                                                            />
-                                                                                        )
-                                                                                    )}
-                                                                            </Grid>
-                                                                        )}
-
-                                                                        {q?.response?.images?.length > 1 && (
-                                                                            // <Grid item xs={6} container alignItems="center" >
-                                                                            <div className="col-md-4 text-center mt-2">
-                                                                                <div className="form-group">
-                                                                                    <Slider {...carouselSettings}>
-                                                                                        {q?.response?.images?.map((i) => (
-                                                                                            <div>
-                                                                                                <img
-                                                                                                    onClick={() => {
-                                                                                                        window.open(
-                                                                                                            i?.imageUrl +
-                                                                                                            "?" +
-                                                                                                            sasToken,
-                                                                                                            "_blank"
-                                                                                                        );
-                                                                                                    }}
-                                                                                                    style={{ cursor: "pointer" }}
-                                                                                                    src={
-                                                                                                        i?.imageUrl + "?" + sasToken
+                                                                                        >
+                                                                                            {
+                                                                                                "Click to upload or drag and drop PNG/JPG (max, 1MB)"
+                                                                                            }
+                                                                                        </Typography>
+                                                                                    </Box>
+                                                                                    {q?.response?.file &&
+                                                                                        q?.response?.file?.length > 0 &&
+                                                                                        [...q?.response?.file]?.map(
+                                                                                            (f, idx2) => (
+                                                                                                <Chip
+                                                                                                    label={
+                                                                                                        f?.name ?? "Attached Image"
                                                                                                     }
-                                                                                                    className="img img-responsive border p-2 m-2 w-100"
-                                                                                                    height={200}
-                                                                                                    width={200}
-                                                                                                    alt="ActionResponse"
+                                                                                                    onDelete={() =>
+                                                                                                        handleFileDelete(idx, idx2)
+                                                                                                    }
                                                                                                 />
-                                                                                                {!questionReadOnly(q) && (
-                                                                                                    <button
-                                                                                                        type="button"
-                                                                                                        className="btn btn-sm btn-danger mb-2"
+                                                                                            )
+                                                                                        )}
+                                                                                </Grid>
+                                                                            )}
+
+                                                                            {q?.response?.images?.length > 1 && (
+                                                                                // <Grid size={{ xs: 6 }} container alignItems="center" >
+                                                                                <div className="col-md-4 text-center mt-2">
+                                                                                    <div className="form-group">
+                                                                                        <Slider {...carouselSettings}>
+                                                                                            {q?.response?.images?.map((i) => (
+                                                                                                <div>
+                                                                                                    <img
                                                                                                         onClick={() => {
-                                                                                                            deleteAssessmentResponseImage(
-                                                                                                                i
+                                                                                                            window.open(
+                                                                                                                i?.imageUrl +
+                                                                                                                "?" +
+                                                                                                                sasToken,
+                                                                                                                "_blank"
                                                                                                             );
                                                                                                         }}
-                                                                                                    >
-                                                                                                        Delete
-                                                                                                    </button>
-                                                                                                )}
-                                                                                            </div>
-                                                                                        ))}
-                                                                                    </Slider>
+                                                                                                        style={{ cursor: "pointer" }}
+                                                                                                        src={
+                                                                                                            i?.imageUrl + "?" + sasToken
+                                                                                                        }
+                                                                                                        className="img img-responsive border p-2 m-2 w-100"
+                                                                                                        height={200}
+                                                                                                        width={200}
+                                                                                                        alt="ActionResponse"
+                                                                                                    />
+                                                                                                    {!questionReadOnly(q) && (
+                                                                                                        <button
+                                                                                                            type="button"
+                                                                                                            className="btn btn-sm btn-danger mb-2"
+                                                                                                            onClick={() => {
+                                                                                                                deleteAssessmentResponseImage(
+                                                                                                                    i
+                                                                                                                );
+                                                                                                            }}
+                                                                                                        >
+                                                                                                            Delete
+                                                                                                        </button>
+                                                                                                    )}
+                                                                                                </div>
+                                                                                            ))}
+                                                                                        </Slider>
+                                                                                    </div>
                                                                                 </div>
-                                                                            </div>
-                                                                            // </Grid>
-                                                                        )}
-                                                                        {q?.response?.images?.length === 1 && (
-                                                                            <div
-                                                                                className="col-md-4 text-center mt-2"
-                                                                                style={{ marginBottom: "10px" }}
-                                                                            >
-                                                                                <div className="form-group">
-                                                                                    <img
-                                                                                        onClick={() => {
-                                                                                            window.open(
-                                                                                                q?.response?.images[0]
-                                                                                                    ?.imageUrl +
-                                                                                                "?" +
-                                                                                                sasToken,
-                                                                                                "_blank"
-                                                                                            );
-                                                                                        }}
-                                                                                        style={{ cursor: "pointer" }}
-                                                                                        src={
-                                                                                            q?.response?.images[0].imageUrl +
-                                                                                            "?" +
-                                                                                            sasToken
-                                                                                        }
-                                                                                        className="img img-responsive border p-2 m-2 w-100"
-                                                                                        height={200}
-                                                                                        width={200}
-                                                                                    />
-                                                                                    {!questionReadOnly(q) && (
-                                                                                        <button
-                                                                                            type="button"
-                                                                                            className="btn btn-sm btn-danger mb-2"
+                                                                                // </Grid>
+                                                                            )}
+                                                                            {q?.response?.images?.length === 1 && (
+                                                                                <div
+                                                                                    className="col-md-4 text-center mt-2"
+                                                                                    style={{ marginBottom: "10px" }}
+                                                                                >
+                                                                                    <div className="form-group">
+                                                                                        <img
                                                                                             onClick={() => {
-                                                                                                deleteAssessmentResponseImage(
+                                                                                                window.open(
                                                                                                     q?.response?.images[0]
+                                                                                                        ?.imageUrl +
+                                                                                                    "?" +
+                                                                                                    sasToken,
+                                                                                                    "_blank"
                                                                                                 );
                                                                                             }}
-                                                                                            style={{ margin: "10px" }}
-                                                                                        >
-                                                                                            Delete
-                                                                                        </button>
-                                                                                    )}
-                                                                                </div>
-                                                                            </div>
-                                                                        )}
-                                                                        {/* {q?.response?.file && q?.response?.file?.name === undefined &&
-                      <Grid item xs={12} style={{background: 'grey'}}>
-                      <img src={q?.response?.file+"?"+sasToken} />
-                      </Grid>
-                      } */}
-                                                                        {/* {q?.response?.file && q?.response?.file?.name === undefined && <Grid item xs={12}>
-                    &nbsp;<button
-                        type={"button"}
-                          style={{ float: 'right', margin:"20px" }}
-                          className="btn btn-sm btn-danger text-light"
-                          onClick={() => handleFileDelete(idx)}
-                        >
-                          <i className="fas fa-trash" />&nbsp;Delete Attachment
-                        </button> &nbsp;
-                      <a href={q?.response?.file + "?" + sasToken} target="_blank">
-                        <button
-                        type={"button"}
-                          style={{ float: 'right', margin:"20px" }}
-                          className="btn btn-sm btn-light text-dark"
-                        >
-                          <i className="fas fa-download" />&nbsp;Download Attachment
-                        </button>&nbsp;
-                      </a></Grid>} */}
-
-                                                                        {faultAsset > 0 && (
-                                                                            <Grid item xs={12}>
-                                                                                <Typography variant="h6" gutterBottom>
-                                                                                    Risk Score Card (
-                                                                                    <strong>
-                                                                                        Total Risk Score ={" "}
-                                                                                        {(q?.response?.consequence ?? 0) *
-                                                                                            (q?.response?.likelihood ?? 0)}
-                                                                                    </strong>
-                                                                                    )
-                                                                                </Typography>
-                                                                                <Grid container spacing={2}>
-                                                                                    <Grid item xs={12} sm={4}>
-                                                                                        <Grid item xs={12} sm={12}>
-                                                                                            <label
-                                                                                                htmlFor="consequence"
-                                                                                                name="consequence"
-                                                                                            >
-                                                                                                Consequence
-                                                                                            </label>
-                                                                                            <select
-                                                                                                required={faultAsset > 0}
-                                                                                                disabled={questionReadOnly(q)}
-                                                                                                className="form-control form-select"
-                                                                                                name="consequence"
-                                                                                                value={q?.response?.consequence}
-                                                                                                onChange={(e) =>
-                                                                                                    handleInputChange(e, idx)
-                                                                                                }
-                                                                                            >
-                                                                                                <option value="">
-                                                                                                    Select{" "}
-                                                                                                </option>
-                                                                                                {[1, 2, 3, 4, 5].map((num) => (
-                                                                                                    <option value={num}>
-                                                                                                        {num}{" "}
-                                                                                                    </option>
-                                                                                                ))}
-                                                                                            </select>
-                                                                                        </Grid>
-                                                                                        <Grid item xs={12} sm={12}>
-                                                                                            <label
-                                                                                                htmlFor="likelihood"
-                                                                                                name="likelihood"
-                                                                                            >
-                                                                                                Likelihood
-                                                                                            </label>
-                                                                                            <select
-                                                                                                required={faultAsset > 0}
-                                                                                                disabled={questionReadOnly(q)}
-                                                                                                className="form-control form-select"
-                                                                                                name="likelihood"
-                                                                                                value={q?.response?.likelihood}
-                                                                                                onChange={(e) =>
-                                                                                                    handleInputChange(e, idx)
-                                                                                                }
-                                                                                            >
-                                                                                                <option value="">
-                                                                                                    Select{" "}
-                                                                                                </option>
-                                                                                                {[1, 2, 3, 4, 5].map((num) => (
-                                                                                                    <option value={num}>
-                                                                                                        {num}{" "}
-                                                                                                    </option>
-                                                                                                ))}
-                                                                                            </select>
-                                                                                        </Grid>
-                                                                                    </Grid>
-                                                                                    <Grid item xs={12} sm={8}>
-                                                                                        <Box
-                                                                                            display="flex"
-                                                                                            alignItems="center"
-                                                                                            justifyContent="center"
-                                                                                            p={2}
-                                                                                            mb={2}
-                                                                                            style={{
-                                                                                                height: "290px",
-                                                                                                marginTop: "-70px",
-                                                                                            }}
-                                                                                        >
-                                                                                            <img
-                                                                                                src="/RiskScore.png"
-                                                                                                alt="Risk Score Matrix"
-                                                                                                style={{
-                                                                                                    width: "100%",
-                                                                                                    height: "100%",
+                                                                                            style={{ cursor: "pointer" }}
+                                                                                            src={
+                                                                                                q?.response?.images[0].imageUrl +
+                                                                                                "?" +
+                                                                                                sasToken
+                                                                                            }
+                                                                                            className="img img-responsive border p-2 m-2 w-100"
+                                                                                            height={200}
+                                                                                            width={200}
+                                                                                        />
+                                                                                        {!questionReadOnly(q) && (
+                                                                                            <button
+                                                                                                type="button"
+                                                                                                className="btn btn-sm btn-danger mb-2"
+                                                                                                onClick={() => {
+                                                                                                    deleteAssessmentResponseImage(
+                                                                                                        q?.response?.images[0]
+                                                                                                    );
                                                                                                 }}
-                                                                                            />
-                                                                                        </Box>
+                                                                                                style={{ margin: "10px" }}
+                                                                                            >
+                                                                                                Delete
+                                                                                            </button>
+                                                                                        )}
+                                                                                    </div>
+                                                                                </div>
+                                                                            )}
+                                                                            {/* {q?.response?.file && q?.response?.file?.name === undefined &&
+                          <Grid size={{ xs: 12 }} style={{background: 'grey'}}>
+                          <img src={q?.response?.file+"?"+sasToken} />
+                          </Grid>
+                          } */}
+                                                                            {/* {q?.response?.file && q?.response?.file?.name === undefined && <Grid size={{ xs: 12 }}>
+                        &nbsp;<button
+                            type={"button"}
+                              style={{ float: 'right', margin:"20px" }}
+                              className="btn btn-sm btn-danger text-light"
+                              onClick={() => handleFileDelete(idx)}
+                            >
+                              <i className="fas fa-trash" />&nbsp;Delete Attachment
+                            </button> &nbsp;
+                          <a href={q?.response?.file + "?" + sasToken} target="_blank">
+                            <button
+                            type={"button"}
+                              style={{ float: 'right', margin:"20px" }}
+                              className="btn btn-sm btn-light text-dark"
+                            >
+                              <i className="fas fa-download" />&nbsp;Download Attachment
+                            </button>&nbsp;
+                          </a></Grid>} */}
+
+                                                                            {faultAsset > 0 && (
+                                                                                <Grid size={{ xs: 12 }}>
+                                                                                    <Typography variant="h6" gutterBottom>
+                                                                                        Risk Score Card (
+                                                                                        <strong>
+                                                                                            Total Risk Score ={" "}
+                                                                                            {(q?.response?.consequence ?? 0) *
+                                                                                                (q?.response?.likelihood ?? 0)}
+                                                                                        </strong>
+                                                                                        )
+                                                                                    </Typography>
+                                                                                    <Grid container spacing={2}>
+                                                                                        <Grid size={{ xs: 12, sm: 4 }}>
+                                                                                            <Grid size={{ xs: 12, sm: 12 }}>
+                                                                                                <label
+                                                                                                    htmlFor="consequence"
+                                                                                                    name="consequence"
+                                                                                                >
+                                                                                                    Consequence
+                                                                                                </label>
+                                                                                                <select
+                                                                                                    required={faultAsset > 0}
+                                                                                                    disabled={questionReadOnly(q)}
+                                                                                                    className="form-control form-select"
+                                                                                                    name="consequence"
+                                                                                                    value={q?.response?.consequence}
+                                                                                                    onChange={(e) =>
+                                                                                                        handleInputChange(e, idx)
+                                                                                                    }
+                                                                                                >
+                                                                                                    <option value="">
+                                                                                                        Select{" "}
+                                                                                                    </option>
+                                                                                                    {[1, 2, 3, 4, 5].map((num) => (
+                                                                                                        <option value={num}>
+                                                                                                            {num}{" "}
+                                                                                                        </option>
+                                                                                                    ))}
+                                                                                                </select>
+                                                                                            </Grid>
+                                                                                            <Grid size={{ xs: 12, sm: 12 }}>
+                                                                                                <label
+                                                                                                    htmlFor="likelihood"
+                                                                                                    name="likelihood"
+                                                                                                >
+                                                                                                    Likelihood
+                                                                                                </label>
+                                                                                                <select
+                                                                                                    required={faultAsset > 0}
+                                                                                                    disabled={questionReadOnly(q)}
+                                                                                                    className="form-control form-select"
+                                                                                                    name="likelihood"
+                                                                                                    value={q?.response?.likelihood}
+                                                                                                    onChange={(e) =>
+                                                                                                        handleInputChange(e, idx)
+                                                                                                    }
+                                                                                                >
+                                                                                                    <option value="">
+                                                                                                        Select{" "}
+                                                                                                    </option>
+                                                                                                    {[1, 2, 3, 4, 5].map((num) => (
+                                                                                                        <option value={num}>
+                                                                                                            {num}{" "}
+                                                                                                        </option>
+                                                                                                    ))}
+                                                                                                </select>
+                                                                                            </Grid>
+                                                                                        </Grid>
+                                                                                        <Grid size={{ xs: 12, sm: 8 }}>
+                                                                                            <Box
+                                                                                                style={{
+                                                                                                    height: "290px",
+                                                                                                    marginTop: "-70px",
+                                                                                                }}
+                                                                                                sx={{
+                                                                                                    display: "flex",
+                                                                                                    alignItems: "center",
+                                                                                                    justifyContent: "center",
+                                                                                                    p: 2,
+                                                                                                    mb: 2
+                                                                                                }}>
+                                                                                                <img
+                                                                                                    src="/RiskScore.png"
+                                                                                                    alt="Risk Score Matrix"
+                                                                                                    style={{
+                                                                                                        width: "100%",
+                                                                                                        height: "100%",
+                                                                                                    }}
+                                                                                                />
+                                                                                            </Box>
+                                                                                        </Grid>
                                                                                     </Grid>
                                                                                 </Grid>
-                                                                            </Grid>
-                                                                        )}
-                                                                        {(isMonthlyAudit ? monthlyContext?.canEdit : !q?.completed) && (
-                                                                            <Grid item xs={12}>
-                                                                                <button
-                                                                                    style={{
-                                                                                        width: "150px",
-                                                                                        marginBottom: "20px",
-                                                                                        margin: "10px",
-                                                                                        float: "right",
-                                                                                    }}
-                                                                                    className="btn btn-primary text-white pr-2"
-                                                                                    disabled={
-                                                                                        (okAsset === 0 && faultAsset === 0) || (isMonthlyAudit && monthlyReadOnly)
-                                                                                    }
-                                                                                    type="submit"
-                                                                                >
-                                                                                    {isLoading || (isMonthlyAudit && savingQuestionId === q.qid) ? (
-                                                                                        <CircularProgress
-                                                                                            sx={{ color: "white" }}
-                                                                                        />
-                                                                                    ) : (
-                                                                                        "Save & Continue"
-                                                                                    )}
-                                                                                </button>
-                                                                            </Grid>
-                                                                        )}
-                                                                        {/* {q?.completed && q?.response?.file && <Grid item xs={12}>
-                      <a href={q?.response?.file + "?" + sasToken} target="_blank">
-                        <button
-                          style={{ float: 'right' }}
-                          disabled={q?.response?.completed}
-                          className="btn btn-sm btn-light text-dark"
-                        >
-                          <i className="fas fa-download" />&nbsp;Download Attachment
-                        </button>
-                      </a></Grid>} */}
-                                                                    </Grid>
-                                                                </form>}
-                                                            </AccordionDetails>
-                                                        )}
-                                                    </Accordion>
-                                                );
-                                            })}
-                                    </div>
-                                );
-                            })}
-
-
-                        {(isMonthlyAudit || subType === "Annual Winter Audit") && (
-                            <Box
-                                className="dont-print"
-                                sx={{
-                                    mt: 3,
-                                    pt: 2,
-                                    borderTop: 1,
-                                    borderColor: "divider",
-                                    display: "flex",
-                                    justifyContent: isMonthlyAudit ? "space-between" : "flex-end",
-                                    alignItems: isMonthlyAudit ? "center" : undefined,
-                                    flexWrap: "wrap",
-                                    gap: 2,
-                                }}
+                                                                            )}
+                                                                            {(isMonthlyAudit ? monthlyContext?.canEdit : !q?.completed) && (
+                                                                                <Grid size={{ xs: 12 }}>
+                                                                                    <button
+                                                                                        style={{
+                                                                                            width: "150px",
+                                                                                            marginBottom: "20px",
+                                                                                            margin: "10px",
+                                                                                            float: "right",
+                                                                                        }}
+                                                                                        className="btn btn-primary text-white pr-2"
+                                                                                        disabled={
+                                                                                            (okAsset === 0 && faultAsset === 0) || (isMonthlyAudit && monthlyReadOnly)
+                                                                                        }
+                                                                                        type="submit"
+                                                                                    >
+                                                                                        {isLoading || (isMonthlyAudit && savingQuestionId === q.qid) ? (
+                                                                                            <CircularProgress
+                                                                                                sx={{ color: "white" }}
+                                                                                            />
+                                                                                        ) : (
+                                                                                            "Save & Continue"
+                                                                                        )}
+                                                                                    </button>
+                                                                                </Grid>
+                                                                            )}
+                                                                            {/* {q?.completed && q?.response?.file && <Grid size={{ xs: 12 }}>
+                          <a href={q?.response?.file + "?" + sasToken} target="_blank">
+                            <button
+                              style={{ float: 'right' }}
+                              disabled={q?.response?.completed}
+                              className="btn btn-sm btn-light text-dark"
                             >
-                                {isMonthlyAudit && (
-                                    <Box>
-                                        <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
-                                            Complete Audit
-                                        </Typography>
-                                        <Typography variant="body2" color="text.secondary">
-                                            Submit when all required questions are complete. The system marks the audit Done and stores its PDF.
-                                        </Typography>
-                                    </Box>
-                                )}
-                                <Tooltip
-                                    title={
-                                        isMonthlyAudit && (monthlyContext?.pdfStored || monthlyContext?.status === "SUBMITTED")
-                                            ? "This period is already completed and its PDF is saved. Submit is disabled."
-                                            : canPrint
-                                            ? isMonthlyAudit
-                                                ? "Mark this Monthly Audit Done and generate its PDF and History."
-                                                : "Submit audit and close this site check"
-                                            : visibleBlockingOrders.length > 0
-                                                ? `Complete question(s): ${visibleBlockingOrders.join(", ")}${hiddenBlockingCount > 0 ? ` (+ ${hiddenBlockingCount} in other sections)` : ""}`
-                                                : hiddenBlockingCount > 0
-                                                    ? `Complete question(s) in other sections (${hiddenBlockingCount})`
-                                                    : "Complete all the questions before submitting"
-                                    }
+                              <i className="fas fa-download" />&nbsp;Download Attachment
+                            </button>
+                          </a></Grid>} */}
+                                                                        </Grid>
+                                                                    </form>}
+                                                                </AccordionDetails>
+                                                            )}
+                                                        </Accordion>
+                                                    );
+                                                })}
+                                        </div>
+                                    );
+                                })}
+
+
+                            {(isMonthlyAudit || subType === "Annual Winter Audit") && (
+                                <Box
+                                    className="dont-print"
+                                    sx={{
+                                        mt: 3,
+                                        pt: 2,
+                                        borderTop: 1,
+                                        borderColor: "divider",
+                                        display: "flex",
+                                        justifyContent: isMonthlyAudit ? "space-between" : "flex-end",
+                                        alignItems: isMonthlyAudit ? "center" : undefined,
+                                        flexWrap: "wrap",
+                                        gap: 2,
+                                    }}
                                 >
-                  <span>
-                    <Button
-                        variant="contained"
-                        color="primary"
-                        size="medium"
-                        startIcon={<CheckCircle />}
-                        onClick={handleSubmitAudit}
-                        disabled={!canPrint || isSubmitting ||
-                            (isMonthlyAudit && (monthlyReadOnly || monthlyContext?.canSubmit !== true || monthlyContext?.pdfStored))}
-                    >
-                      {isSubmitting
-                          ? "Submitting…"
-                          : (isMonthlyAudit
-                              ? (monthlyContext?.pdfStored || monthlyContext?.status === "SUBMITTED" ? "Submitted" : "Submit Audit")
-                              : "Submit audit")}
-                    </Button>
-                  </span>
-                                </Tooltip>
-                            </Box>
-                        )}
-                    </CardContent>
-                )}
-            </Card>
-
-
-            <div
-                ref={printRef}
-                style={{
-                    position: "absolute",
-                    left: "-9999px",
-                    top: 0,
-                    width: "210mm",
-                    padding: 16,
-                    backgroundColor: "#fff",
-                    fontSize: 12,
-                }}
-            >
-                <h2 style={{ marginBottom: 8 }}>
-                    {isMonthlyAudit ? monthlyContext?.siteName || `Site ${monthlyContext?.siteId || ""}` : siteSelectedForGlobal?.siteName || "Site"} – {subType || "Audit"}
-                </h2>
-                <p style={{ marginBottom: 16 }}>
-                    Printed on {moment().format("DD/MM/YYYY HH:mm")}
-                </p>
-                <p style={{ marginBottom: 16 }}>
-                    Total: {quest?.length || 0}, Closed:{" "}
-                    {quest?.filter((q) => q?.completed).length || 0}, Open:{" "}
-                    {(quest?.length || 0) - (quest?.filter((q) => q?.completed).length || 0)}
-                </p>
-
-                {header?.map((h) => (
-                    <div key={h.lovDesc}>
-                        <h3 style={{ marginTop: 16, marginBottom: 8 }}>
-                            {h.lovDesc} {h.lovValue}
-                        </h3>
-                        {quest
-                            ?.filter(
-                                (q) =>
-                                    !q?.question?.includes("DELETE") &&
-                                    q.order?.startsWith(h.lovDesc + ".")
-                            )
-                            .map((q) => {
-                                const { catAsset, okAsset, faultAsset } = getQuestionState(
-                                    q,
-                                    auditAssets
-                                );
-                                const okIds = (q.response?.assets?.split(",") ?? []).filter(
-                                    Boolean
-                                );
-                                const faultIds = (
-                                    q.response?.faultassets?.split(",") ?? []
-                                ).filter(Boolean);
-                                return (
-                                    <div
-                                        key={q.qid}
-                                        style={{
-                                            marginBottom: 20,
-                                            paddingBottom: 12,
-                                            borderBottom: "1px solid #eee",
-                                        }}
+                                    {isMonthlyAudit && (
+                                        <Box>
+                                            <Typography variant="subtitle1" sx={{ fontWeight: 600 }}>
+                                                Complete Audit
+                                            </Typography>
+                                            <Typography variant="body2" sx={{
+                                                color: "text.secondary"
+                                            }}>
+                                                Submit when all required questions are complete. The system marks the audit Done and stores its PDF.
+                                            </Typography>
+                                        </Box>
+                                    )}
+                                    <Tooltip
+                                        title={
+                                            isMonthlyAudit && (monthlyContext?.pdfStored || monthlyContext?.status === "SUBMITTED")
+                                                ? "This period is already completed and its PDF is saved. Submit is disabled."
+                                                : canPrint
+                                                ? isMonthlyAudit
+                                                    ? "Mark this Monthly Audit Done and generate its PDF and History."
+                                                    : "Submit audit and close this site check"
+                                                : visibleBlockingOrders.length > 0
+                                                    ? `Complete question(s): ${visibleBlockingOrders.join(", ")}${hiddenBlockingCount > 0 ? ` (+ ${hiddenBlockingCount} in other sections)` : ""}`
+                                                    : hiddenBlockingCount > 0
+                                                        ? `Complete question(s) in other sections (${hiddenBlockingCount})`
+                                                        : "Complete all the questions before submitting"
+                                        }
                                     >
-                                        <p style={{ fontWeight: 600, marginBottom: 4 }}>
-                                            {q.order} {q.question}
-                                        </p>
-                                        <p style={{ margin: "4px 0" }}>
-                                            <strong>Asset OK:</strong>{" "}
-                                            {okIds.length
-                                                ? okIds
-                                                    .map((id) => getAssetLabel(id.trim(), catAsset))
-                                                    .join("; ")
-                                                : "—"}
-                                        </p>
-                                        <p style={{ margin: "4px 0" }}>
-                                            <strong>Asset Defective:</strong>{" "}
-                                            {faultIds.length
-                                                ? faultIds
-                                                    .map((id) => getAssetLabel(id.trim(), catAsset))
-                                                    .join("; ")
-                                                : "—"}
-                                        </p>
-                                        {faultAsset > 0 && (
-                                            <>
-                                                <p style={{ margin: "4px 0" }}>
-                                                    <strong>Observation:</strong>{" "}
-                                                    {q.response?.position || "—"}
-                                                </p>
-                                                <p style={{ margin: "4px 0" }}>
-                                                    <strong>Suggested Action:</strong>{" "}
-                                                    {q.response?.action || "—"}
-                                                </p>
-                                                {q.response?.images?.length > 0 && (
-                                                    <div style={{ margin: "8px 0" }}>
-                                                        <strong>Images:</strong>
-                                                        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
-                                                            {q.response.images.map((img, i) => (
-                                                                <img
-                                                                    key={i}
-                                                                    src={(img?.imageUrl || "") + "?" + (sasToken || "")}
-                                                                    alt=""
-                                                                    style={{
-                                                                        maxWidth: 120,
-                                                                        maxHeight: 90,
-                                                                        objectFit: "contain",
-                                                                        border: "1px solid #ccc",
-                                                                    }}
-                                                                />
-                                                            ))}
+                      <span>
+                        <Button
+                            variant="contained"
+                            color="primary"
+                            size="medium"
+                            startIcon={<CheckCircle />}
+                            onClick={handleSubmitAudit}
+                            disabled={!canPrint || isSubmitting ||
+                                (isMonthlyAudit && (monthlyReadOnly || monthlyContext?.canSubmit !== true || monthlyContext?.pdfStored))}
+                        >
+                          {isSubmitting
+                              ? "Submitting…"
+                              : (isMonthlyAudit
+                                  ? (monthlyContext?.pdfStored || monthlyContext?.status === "SUBMITTED" ? "Submitted" : "Submit Audit")
+                                  : "Submit audit")}
+                        </Button>
+                      </span>
+                                    </Tooltip>
+                                </Box>
+                            )}
+                        </CardContent>
+                    )}
+                </Card>
+
+
+                <div
+                    ref={printRef}
+                    style={{
+                        position: "absolute",
+                        left: "-9999px",
+                        top: 0,
+                        width: "210mm",
+                        padding: 16,
+                        backgroundColor: "#fff",
+                        fontSize: 12,
+                    }}
+                >
+                    <h2 style={{ marginBottom: 8 }}>
+                        {isMonthlyAudit ? monthlyContext?.siteName || `Site ${monthlyContext?.siteId || ""}` : siteSelectedForGlobal?.siteName || "Site"} – {subType || "Audit"}
+                    </h2>
+                    <p style={{ marginBottom: 16 }}>
+                        Printed on {moment().format("DD/MM/YYYY HH:mm")}
+                    </p>
+                    <p style={{ marginBottom: 16 }}>
+                        Total: {quest?.length || 0}, Closed:{" "}
+                        {quest?.filter((q) => q?.completed).length || 0}, Open:{" "}
+                        {(quest?.length || 0) - (quest?.filter((q) => q?.completed).length || 0)}
+                    </p>
+
+                    {header?.map((h) => (
+                        <div key={h.lovDesc}>
+                            <h3 style={{ marginTop: 16, marginBottom: 8 }}>
+                                {h.lovDesc} {h.lovValue}
+                            </h3>
+                            {quest
+                                ?.filter(
+                                    (q) =>
+                                        !q?.question?.includes("DELETE") &&
+                                        q.order?.startsWith(h.lovDesc + ".")
+                                )
+                                .map((q) => {
+                                    const { catAsset, okAsset, faultAsset } = getQuestionState(
+                                        q,
+                                        auditAssets
+                                    );
+                                    const okIds = (q.response?.assets?.split(",") ?? []).filter(
+                                        Boolean
+                                    );
+                                    const faultIds = (
+                                        q.response?.faultassets?.split(",") ?? []
+                                    ).filter(Boolean);
+                                    return (
+                                        <div
+                                            key={q.qid}
+                                            style={{
+                                                marginBottom: 20,
+                                                paddingBottom: 12,
+                                                borderBottom: "1px solid #eee",
+                                            }}
+                                        >
+                                            <p style={{ fontWeight: 600, marginBottom: 4 }}>
+                                                {q.order} {q.question}
+                                            </p>
+                                            <p style={{ margin: "4px 0" }}>
+                                                <strong>Asset OK:</strong>{" "}
+                                                {okIds.length
+                                                    ? okIds
+                                                        .map((id) => getAssetLabel(id.trim(), catAsset))
+                                                        .join("; ")
+                                                    : "—"}
+                                            </p>
+                                            <p style={{ margin: "4px 0" }}>
+                                                <strong>Asset Defective:</strong>{" "}
+                                                {faultIds.length
+                                                    ? faultIds
+                                                        .map((id) => getAssetLabel(id.trim(), catAsset))
+                                                        .join("; ")
+                                                    : "—"}
+                                            </p>
+                                            {faultAsset > 0 && (
+                                                <>
+                                                    <p style={{ margin: "4px 0" }}>
+                                                        <strong>Observation:</strong>{" "}
+                                                        {q.response?.position || "—"}
+                                                    </p>
+                                                    <p style={{ margin: "4px 0" }}>
+                                                        <strong>Suggested Action:</strong>{" "}
+                                                        {q.response?.action || "—"}
+                                                    </p>
+                                                    {q.response?.images?.length > 0 && (
+                                                        <div style={{ margin: "8px 0" }}>
+                                                            <strong>Images:</strong>
+                                                            <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 4 }}>
+                                                                {q.response.images.map((img, i) => (
+                                                                    <img
+                                                                        key={i}
+                                                                        src={(img?.imageUrl || "") + "?" + (sasToken || "")}
+                                                                        alt=""
+                                                                        style={{
+                                                                            maxWidth: 120,
+                                                                            maxHeight: 90,
+                                                                            objectFit: "contain",
+                                                                            border: "1px solid #ccc",
+                                                                        }}
+                                                                    />
+                                                                ))}
+                                                            </div>
                                                         </div>
-                                                    </div>
-                                                )}
-                                                <p style={{ margin: "4px 0" }}>
-                                                    <strong>Risk Score:</strong> Consequence{" "}
-                                                    {q.response?.consequence ?? "—"}, Likelihood{" "}
-                                                    {q.response?.likelihood ?? "—"}, Total{" "}
-                                                    {(Number(q.response?.consequence) || 0) *
-                                                        (Number(q.response?.likelihood) || 0) ||
-                                                        q.response?.totalRiskScore ||
-                                                        "—"}
-                                                </p>
-                                            </>
-                                        )}
-                                    </div>
-                                );
-                            })}
-                    </div>
-                ))}
-            </div>
-        </Box>
+                                                    )}
+                                                    <p style={{ margin: "4px 0" }}>
+                                                        <strong>Risk Score:</strong> Consequence{" "}
+                                                        {q.response?.consequence ?? "—"}, Likelihood{" "}
+                                                        {q.response?.likelihood ?? "—"}, Total{" "}
+                                                        {(Number(q.response?.consequence) || 0) *
+                                                            (Number(q.response?.likelihood) || 0) ||
+                                                            q.response?.totalRiskScore ||
+                                                            "—"}
+                                                    </p>
+                                                </>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                        </div>
+                    ))}
+                </div>
+            </Box>
         </>
     );
 };

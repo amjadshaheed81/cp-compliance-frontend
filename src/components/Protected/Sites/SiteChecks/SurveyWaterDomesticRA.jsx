@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 import { get, post, put } from "../../../../api";
 import {
-  GridLegacy as Grid, TextField, Typography, Box, Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete,
+  Grid, TextField, Typography, Box, Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete,
 } from '@mui/material';
 import { ExpandMore } from '@mui/icons-material';
 import { getSiteCheckAssets, getSiteLayout } from "../../../../store/thunk/site";
@@ -296,8 +296,9 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
   };
 
   return (
-
-    <Box p={3}>
+    <Box sx={{
+      p: 3
+    }}>
       <Card
         sx={{
           borderRadius: 3,
@@ -325,7 +326,13 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
               }}
             >
               <Box sx={{ minWidth: 0, pr: { lg: 0.5 } }}>
-                <Box display="flex" alignItems="center" justifyContent="space-between" gap={2}>
+                <Box
+                  sx={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: 2
+                  }}>
                   <Box>
                     <Typography
                       variant="overline"
@@ -357,8 +364,16 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                   </Box>
                 </Box>
 
-                <Box mt={2}>
-                  <Box display="flex" justifyContent="space-between" alignItems="center" mb={0.75}>
+                <Box sx={{
+                  mt: 2
+                }}>
+                  <Box
+                    sx={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      mb: 0.75
+                    }}>
                     <Typography variant="body2" sx={{ color: "#475467", fontWeight: 600 }}>
                       Assessment progress
                     </Typography>
@@ -380,14 +395,13 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                 </Box>
 
                 <Box
-                  mt={2}
                   sx={{
+                    mt: 2,
                     display: "flex",
                     alignItems: "flex-start",
                     gap: 1,
-                    color: currentSummaryMeta.dark,
-                  }}
-                >
+                    color: currentSummaryMeta.dark
+                  }}>
                   <InfoOutlinedIcon sx={{ fontSize: 19, mt: "1px" }} />
                   <Typography variant="body2" sx={{ fontWeight: 600 }}>
                     {isRiskSummaryComplete
@@ -490,7 +504,7 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
               }}>
               <AccordionDetails>
                 <Grid container spacing={2}>
-                  {/* <Grid item xs={6}>
+                  {/* <Grid size={{ xs: 6 }}>
                     <label htmlFor="responseDate" name="responseDate">
                       Date
                     </label>
@@ -505,7 +519,7 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                     />
 
                   </Grid> */}
-                  <Grid item xs={12} sm={6}>
+                  <Grid size={{ xs: 12, sm: 6 }}>
                     <label htmlFor="score" name="score">
                       Score
                     </label>
@@ -523,7 +537,7 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                       ))}
                     </select>
                   </Grid>
-                  <Grid item xs={6}>
+                  <Grid size={{ xs: 6 }}>
                     <Autocomplete
                       //disabled={riskFactor[idx]?.completed}
                       multiple
@@ -555,7 +569,7 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                   </Grid>
 
 
-                  <Grid item xs={12}>
+                  <Grid size={{ xs: 12 }}>
                     <label htmlFor="observation" name="observation">
                       Observation
                     </label>
@@ -572,7 +586,7 @@ const SurveyWaterDomesticRA = ({ checkId, siteAssets, getSiteCheckAssets, siteSe
                       style={{ width: '100%', padding: '10px', margin: '8px 0', borderRadius: '4px', border: '1px solid #ccc' }}
                     />
                   </Grid>
-                  <Grid item xs={6}>
+                  <Grid size={{ xs: 6 }}>
                     <div style={{ display: 'flex', gap: '10px' }}>
                       <div>
                         <label htmlFor="score1" name="score1">
@@ -631,13 +645,13 @@ autoComplete="off"
 
 
 
-                  {/* <Grid item xs={12}>
+                  {/* <Grid size={{ xs: 12 }}>
                     <Typography variant="h6" gutterBottom>
                       Risk Score Card (<strong>Total Risk Score = {(riskFactor[idx]?.response?.consequence ?? 0) * (riskFactor[idx]?.response?.likelihood ?? 0)}</strong>)
                     </Typography>
                     <Grid container spacing={2}>
-                      <Grid item xs={12} sm={4}>
-                        <Grid item xs={12} sm={12}>
+                      <Grid size={{ xs: 12, sm: 4 }}>
+                        <Grid size={{ xs: 12, sm: 12 }}>
                           <label htmlFor="consequence" name="consequence">
                             Consequence
                           </label>
@@ -655,7 +669,7 @@ autoComplete="off"
                           </select>
 
                         </Grid>
-                        <Grid item xs={12} sm={12}>
+                        <Grid size={{ xs: 12, sm: 12 }}>
 
                           <label htmlFor="likelihood" name="likelihood">
                             Likelihood
@@ -674,7 +688,7 @@ autoComplete="off"
                           </select>
                         </Grid>
                       </Grid>
-                      <Grid item xs={12} sm={8}>
+                      <Grid size={{ xs: 12, sm: 8 }}>
                         <Box
                           display="flex"
                           alignItems="center"
@@ -695,7 +709,7 @@ autoComplete="off"
                       </Grid>
                     </Grid> 
                   </Grid>*/}
-                  {/* <Grid item xs={12}>
+                  {/* <Grid size={{ xs: 12 }}>
                     <label htmlFor="action" name="action">
                       Suggested Action
                     </label>
@@ -713,7 +727,7 @@ autoComplete="off"
                     />
                   </Grid> */}
                   
-                    <Grid item xs={12}>
+                    <Grid size={{ xs: 12 }}>
 
                       <button
                         style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
@@ -742,7 +756,6 @@ autoComplete="off"
         </CardContent>
       </Card>
     </Box>
-
   );
 };
 

@@ -115,10 +115,12 @@ const BulkUpload = ({
             onClose={handleClose}
             maxWidth="sm"
             fullWidth
-            PaperProps={{
-                component: "form",
-                onSubmit: handleSubmit(submitBulkUpload),
-                sx: { borderRadius: 1 }
+            slotProps={{
+                paper: {
+                    component: "form",
+                    onSubmit: handleSubmit(submitBulkUpload),
+                    sx: { borderRadius: 1 }
+                }
             }}
         >
             <DialogTitle sx={{ p: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -154,7 +156,9 @@ const BulkUpload = ({
                     <Typography variant="body1" gutterBottom>
                         Drop files or click to upload
                     </Typography>
-                    <Typography variant="caption" color="text.secondary">
+                    <Typography variant="caption" sx={{
+                        color: "text.secondary"
+                    }}>
                         Supports all file types • Max 100MB
                     </Typography>
                 </Box>
@@ -162,7 +166,9 @@ const BulkUpload = ({
                 {/* Selected Files */}
                 {values?.bulkUpload?.length > 0 && (
                     <Box sx={{ mb: 2 }}>
-                        <Typography variant="body2" color="text.secondary" gutterBottom>
+                        <Typography variant="body2" gutterBottom sx={{
+                            color: "text.secondary"
+                        }}>
                             Selected: {values.bulkUpload.length} file(s)
                         </Typography>
                         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>

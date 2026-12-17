@@ -1,7 +1,6 @@
 // components/Login/LoginForm.js
 import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin from "@fullcalendar/interaction";
+import { dayGridPlugin, calendarDefaults, withTheme } from "../../../utils/fullCalendar";
 import moment from "moment";
 import React, { Fragment, useEffect, useState } from "react";
 import Tooltip from "@mui/material/Tooltip";
@@ -152,7 +151,8 @@ const DashboardEventCalendar = ({loggedInUserData, siteSelectedForGlobal}) => {
             </div>
             </div>
           <FullCalendar
-            plugins={[dayGridPlugin]}
+            {...calendarDefaults}
+            plugins={withTheme([dayGridPlugin])}
             initialView="dayGridMonth"
             weekends={true}
             events={data}

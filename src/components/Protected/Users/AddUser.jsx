@@ -377,7 +377,12 @@ const AddUser = ({
                         </Button>
                       </div>
                       {tagSite.length > 0 && (
-                        <Box mt={1} sx={{ maxHeight: 100, overflow: "auto" }}>
+                        <Box
+                          sx={{
+                            mt: 1,
+                            maxHeight: 100,
+                            overflow: "auto"
+                          }}>
                           {tagSite.map((siteId) => (
                             <Box
                               key={siteId}

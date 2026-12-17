@@ -28,7 +28,7 @@ import {
   Chip,
   CircularProgress,
   Box,
-  GridLegacy as Grid,
+  Grid,
   InputAdornment,
   Autocomplete,
   TextField,
@@ -1803,7 +1803,7 @@ const SiteChecks = ({
                   page={copyMode ? "Copy" : "New"}
                 />
                 <Grid container>
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     <div style={{ margin: "10px" }}>
                       <label htmlFor="folder" name="folder">
                         Type
@@ -1823,7 +1823,7 @@ const SiteChecks = ({
                       </select>
                     </div>
                   </Grid>
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     <div style={{ margin: "10px" }}>
                       <label htmlFor="folder" name="folder">
                         Sub Type
@@ -1846,7 +1846,7 @@ const SiteChecks = ({
                   </Grid>
                   {formData?.type !== "Assessment" &&
                     formData?.type !== "Audit" && (
-                      <Grid sm={4}>
+                      <Grid size={{ sm: 4 }}>
                         <div style={{ margin: "10px" }}>
                           <label htmlFor="category" name="category">
                             Category
@@ -1868,7 +1868,7 @@ const SiteChecks = ({
                         </div>
                       </Grid>
                     )}
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     <div style={{ margin: "10px" }}>
                       <DatePicker
                         label="Start Date"
@@ -1906,7 +1906,7 @@ const SiteChecks = ({
                       />
                     </div>
                   </Grid>
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     {/* <div style={{ margin: "10px" }}>
                       <DatePicker
                         label="Due Date"
@@ -1924,7 +1924,7 @@ const SiteChecks = ({
                   </Grid>
                   {formData?.category !== "Air Conditioning F-Gas Report" && (
                     <>
-                      <Grid sm={4}>
+                      <Grid size={{ sm: 4 }}>
                         <div style={{ margin: "10px" }}>
                           <label htmlFor="lead">Lead</label>
                           <Autocomplete
@@ -1973,7 +1973,7 @@ const SiteChecks = ({
                             })}
                             getOptionLabel={(option) => option.label}
                             renderInput={(params) => (
-                              <div ref={params.InputProps.ref}>
+                              <div ref={params.slotProps.input.ref}>
                                 <input
                                   type="text"
                                   autoComplete="off"
@@ -1981,7 +1981,7 @@ const SiteChecks = ({
                                   onFocus={(e) =>
                                     e.target.removeAttribute("readonly")
                                   }
-                                  {...params.inputProps}
+                                  {...params.slotProps.htmlInput}
                                   required
                                   className="form-control"
                                   placeholder="Select Lead"
@@ -1991,7 +1991,7 @@ const SiteChecks = ({
                           />
                         </div>
                       </Grid>
-                      <Grid sm={4}>
+                      <Grid size={{ sm: 4 }}>
                         <div style={{ margin: "10px" }}>
                           <label htmlFor="assistantUserID">Assistant</label>
                           <Autocomplete
@@ -2041,7 +2041,7 @@ const SiteChecks = ({
                             })}
                             getOptionLabel={(option) => option.label}
                             renderInput={(params) => (
-                              <div ref={params.InputProps.ref}>
+                              <div ref={params.slotProps.input.ref}>
                                 <input
                                   type="text"
                                   autoComplete="off"
@@ -2049,7 +2049,7 @@ const SiteChecks = ({
                                   onFocus={(e) =>
                                     e.target.removeAttribute("readonly")
                                   }
-                                  {...params.inputProps}
+                                  {...params.slotProps.htmlInput}
                                   required
                                   className="form-control"
                                   placeholder="Select Assistant"
@@ -2062,7 +2062,7 @@ const SiteChecks = ({
                     </>
                   )}
 
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     {(formData.type === "Audit" ||
                       (formData.type === "Survey" &&
                         formData.subType === "Water") ||
@@ -2089,7 +2089,7 @@ const SiteChecks = ({
                       </div>
                     )}
                   </Grid>
-                  <Grid sm={4}>
+                  <Grid size={{ sm: 4 }}>
                     {formData?.startDate &&
                       formData?.repeatFrequency &&
                       formData.repeatFrequency !== "None" &&
@@ -2110,7 +2110,7 @@ const SiteChecks = ({
                   </Grid>
                   {copyMode && (
                     <>
-                      <Grid sm={12}>
+                      <Grid size={{ sm: 12 }}>
                         <div
                           className="alert alert-info"
                           style={{ margin: "10px" }}
@@ -2119,7 +2119,7 @@ const SiteChecks = ({
                           inspection data, PDFs and History are not copied.
                         </div>
                       </Grid>
-                      <Grid sm={4}>
+                      <Grid size={{ sm: 4 }}>
                         <div style={{ margin: "10px" }}>
                           <label htmlFor="copyQuantity">Number of Copies</label>
                           <input
@@ -2139,11 +2139,11 @@ const SiteChecks = ({
                       </Grid>
                     </>
                   )}
-                  <Grid sm={copyMode ? 8 : 4}></Grid>
+                  <Grid size={{ sm: copyMode ? 8 : 4 }}></Grid>
                   <hr />
-                  <Grid sm={4}></Grid>
-                  <Grid sm={4}></Grid>
-                  <Grid sm={12}>
+                  <Grid size={{ sm: 4 }}></Grid>
+                  <Grid size={{ sm: 4 }}></Grid>
+                  <Grid size={{ sm: 12 }}>
                     {isLoading && <CircularProgress />}
                     {!isLoading && (
                       <>

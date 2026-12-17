@@ -1,7 +1,4 @@
 // components/Login/LoginForm.js
-import FullCalendar from "@fullcalendar/react";
-import dayGridPlugin from "@fullcalendar/daygrid";
-import interactionPlugin from "@fullcalendar/interaction";
 import moment from "moment";
 import { useNavigate } from "react-router-dom";
 import React, { Fragment, useEffect, useState } from "react";

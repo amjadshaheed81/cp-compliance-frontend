@@ -31,7 +31,7 @@ import { del, get, put } from "../../../../api";
 import { ROLE } from "../../../../Constant/Role";
 import moment from "moment";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
-import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutline";
+import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
 import "./AssetStyle.css";
 import Swal from "sweetalert2";
 import TagAsset from "./TagAsset";
@@ -2364,7 +2364,7 @@ const UpdateAsset = ({
                                                                     })}
                                                                     getOptionLabel={(option) => option.label}
                                                                     renderInput={(params) => (
-                                                                        <div ref={params.InputProps.ref}>
+                                                                        <div ref={params.slotProps.input.ref}>
                                                                             <input
                                                                                 type="text"
                                                                                 autoComplete="off"
@@ -2372,7 +2372,7 @@ const UpdateAsset = ({
                                                                                 onFocus={(e) =>
                                                                                     e.target.removeAttribute("readonly")
                                                                                 }
-                                                                                {...params.inputProps}
+                                                                                {...params.slotProps.htmlInput}
                                                                                 required
                                                                                 className="form-control"
                                                                                 placeholder="Select User"

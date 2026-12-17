@@ -1362,611 +1362,611 @@ const EmergencyLightingInspectionForm = ({
   };
 
   return (
-      <div className="card mb-4">
-        <div className="card-header bg-primary text-white">
-          <h4>Emergency Lighting Inspection & Test Certificate</h4>
-          <small>BS5266-1: 2011</small>
-        </div>
+    <div className="card mb-4">
+      <div className="card-header bg-primary text-white">
+        <h4>Emergency Lighting Inspection & Test Certificate</h4>
+        <small>BS5266-1: 2011</small>
+      </div>
 
-        {!isFormEditable && (
-            <div className="alert alert-warning" role="alert">
-              <i className="bi bi-exclamation-triangle-fill me-2"></i>
-              This form is read-only because the check has been marked as completed.
-            </div>
-        )}
-        <div className="card-body">
-          <form onSubmit={submitInspection}>
-            {/* Warning Section */}
-            <div className="alert text-danger mb-4">
-              <b>WARNING</b>{" "}
-              <strong>
-                – Full duration tests involve discharging the batteries, so the
-                emergency lighting system will not be fully functional until the
-                batteries have had time to recharge. For this reason, always carry
-                out testing at times of minimal risk, or only test alternate
-                luminaries at one time.
-              </strong>
-            </div>
+      {!isFormEditable && (
+          <div className="alert alert-warning" role="alert">
+            <i className="bi bi-exclamation-triangle-fill me-2"></i>
+            This form is read-only because the check has been marked as completed.
+          </div>
+      )}
+      <div className="card-body">
+        <form onSubmit={submitInspection}>
+          {/* Warning Section */}
+          <div className="alert text-danger mb-4">
+            <b>WARNING</b>{" "}
+            <strong>
+              – Full duration tests involve discharging the batteries, so the
+              emergency lighting system will not be fully functional until the
+              batteries have had time to recharge. For this reason, always carry
+              out testing at times of minimal risk, or only test alternate
+              luminaries at one time.
+            </strong>
+          </div>
 
-            {/* Client Details Section */}
-            <h5 className="mb-3">Details of the Client</h5>
-            <div className="row mb-3">
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label className="form-label">Name</label>
-                  <input
-                      disabled
-                      type="text"
-                      style={{ height: "80px" }}
-                      className="form-control"
-                      value={license?.companyName}
-                  />
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label className="form-label">Address</label>
-                  <textarea
-                      disabled
-                      rows={3}
-                      className="form-control"
-                      value={license?.companyAddress}
-                  />
-                </div>
+          {/* Client Details Section */}
+          <h5 className="mb-3">Details of the Client</h5>
+          <div className="row mb-3">
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label className="form-label">Name</label>
+                <input
+                    disabled
+                    type="text"
+                    style={{ height: "80px" }}
+                    className="form-control"
+                    value={license?.companyName}
+                />
               </div>
             </div>
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label className="form-label">Address</label>
+                <textarea
+                    disabled
+                    rows={3}
+                    className="form-control"
+                    value={license?.companyAddress}
+                />
+              </div>
+            </div>
+          </div>
 
-            {/* Installation Details Section */}
-            <h5 className="mb-3">Details of the Installation</h5>
-            <div className="row mb-3">
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label htmlFor="installationName" className="form-label">
-                    Name
-                  </label>
-                  <input
-                      type="text"
-                      style={{ height: "80px" }}
-                      className="form-control"
-                      value={formData?.installationName || ""}
-                      disabled
-                      required
-                  />
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label htmlFor="installationAddress" className="form-label">
-                    Address
-                  </label>
-                  <textarea
-                      rows={3}
-                      className="form-control"
-                      style={{
-                        overflowY: "auto",
-                        whiteSpace: "pre-wrap",
-                        wordWrap: "break-word",
-                        fontWeight: "normal",
-                      }}
-                      value={formData?.installationAddress || ""}
-                      required
-                      disabled
-                  />
-                </div>
+          {/* Installation Details Section */}
+          <h5 className="mb-3">Details of the Installation</h5>
+          <div className="row mb-3">
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label htmlFor="installationName" className="form-label">
+                  Name
+                </label>
+                <input
+                    type="text"
+                    style={{ height: "80px" }}
+                    className="form-control"
+                    value={formData?.installationName || ""}
+                    disabled
+                    required
+                />
               </div>
             </div>
-            <h5 className="mb-3">Summary of Installation</h5>
-            <div className="row mb-3">
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label htmlFor="installationName" className="form-label">
-                    Inspection and Test Carried out by :
-                  </label>
-                  <input
-                      type="text"
-                      style={{ height: "80px" }}
-                      className="form-control"
-                      value={loggedInUserData?.companyName}
-                      disabled
-                      required
-                  />
-                </div>
-              </div>
-              <div className="col-md-6">
-                <div className="mb-3">
-                  <label htmlFor="installationAddress" className="form-label">
-                    Address
-                  </label>
-                  <textarea
-                      rows={3}
-                      className="form-control"
-                      style={{
-                        overflowY: "auto",
-                        whiteSpace: "pre-wrap",
-                        wordWrap: "break-word",
-                        fontWeight: "normal",
-                      }}
-                      value={loggedInUserData?.companyAddress || ""}
-                      required
-                      disabled
-                  />
-                </div>
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label htmlFor="installationAddress" className="form-label">
+                  Address
+                </label>
+                <textarea
+                    rows={3}
+                    className="form-control"
+                    style={{
+                      overflowY: "auto",
+                      whiteSpace: "pre-wrap",
+                      wordWrap: "break-word",
+                      fontWeight: "normal",
+                    }}
+                    value={formData?.installationAddress || ""}
+                    required
+                    disabled
+                />
               </div>
             </div>
+          </div>
+          <h5 className="mb-3">Summary of Installation</h5>
+          <div className="row mb-3">
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label htmlFor="installationName" className="form-label">
+                  Inspection and Test Carried out by :
+                </label>
+                <input
+                    type="text"
+                    style={{ height: "80px" }}
+                    className="form-control"
+                    value={loggedInUserData?.companyName}
+                    disabled
+                    required
+                />
+              </div>
+            </div>
+            <div className="col-md-6">
+              <div className="mb-3">
+                <label htmlFor="installationAddress" className="form-label">
+                  Address
+                </label>
+                <textarea
+                    rows={3}
+                    className="form-control"
+                    style={{
+                      overflowY: "auto",
+                      whiteSpace: "pre-wrap",
+                      wordWrap: "break-word",
+                      fontWeight: "normal",
+                    }}
+                    value={loggedInUserData?.companyAddress || ""}
+                    required
+                    disabled
+                />
+              </div>
+            </div>
+          </div>
 
-            {/* BSI Installation Category Section */}
-            <h5 className="mb-3">BSI Installation Category</h5>
-            <div className="row mb-3">
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="bsiCategoryType" className="form-label">
-                    Type
-                  </label>
-                  <input
-                      type="text"
-                      className="form-control"
-                      value={formData?.bsiCategoryType || ""}
-                      onChange={(e) => handleInputChange(e, "bsiCategoryType")}
-                      disabled={!isFormEditable}
-                  />
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="bsiCategoryMode" className="form-label">
-                    Mode
-                  </label>
-                  <input
-                      type="text"
-                      className="form-control"
-                      value={formData?.bsiCategoryMode || ""}
-                      onChange={(e) => handleInputChange(e, "bsiCategoryMode")}
-                      disabled={!isFormEditable}
-                  />
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="bsiCategoryFacilities" className="form-label">
-                    Facilities
-                  </label>
-                  <input
-                      type="text"
-                      className="form-control"
-                      value={formData?.bsiCategoryFacilities || ""}
-                      onChange={(e) =>
-                          handleInputChange(e, "bsiCategoryFacilities")
-                      }
-                      disabled={!isFormEditable}
-                  />
-                </div>
-              </div>
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="bsiCategoryDuration" className="form-label">
-                    Duration
-                  </label>
-                  <select
-                      className="form-select"
-                      value={formData?.bsiCategoryDuration || ""}
-                      onChange={(e) => handleInputChange(e, "bsiCategoryDuration")}
-                      disabled={!isFormEditable}
-                  >
-                    <option value="">Select</option>
-                    <option value="30">30 minutes</option>
-                    <option value="60">60 minutes</option>
-                    <option value="120">120 minutes</option>
-                    <option value="180">180 minutes</option>
-                  </select>
-                </div>
+          {/* BSI Installation Category Section */}
+          <h5 className="mb-3">BSI Installation Category</h5>
+          <div className="row mb-3">
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="bsiCategoryType" className="form-label">
+                  Type
+                </label>
+                <input
+                    type="text"
+                    className="form-control"
+                    value={formData?.bsiCategoryType || ""}
+                    onChange={(e) => handleInputChange(e, "bsiCategoryType")}
+                    disabled={!isFormEditable}
+                />
               </div>
             </div>
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="bsiCategoryMode" className="form-label">
+                  Mode
+                </label>
+                <input
+                    type="text"
+                    className="form-control"
+                    value={formData?.bsiCategoryMode || ""}
+                    onChange={(e) => handleInputChange(e, "bsiCategoryMode")}
+                    disabled={!isFormEditable}
+                />
+              </div>
+            </div>
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="bsiCategoryFacilities" className="form-label">
+                  Facilities
+                </label>
+                <input
+                    type="text"
+                    className="form-control"
+                    value={formData?.bsiCategoryFacilities || ""}
+                    onChange={(e) =>
+                        handleInputChange(e, "bsiCategoryFacilities")
+                    }
+                    disabled={!isFormEditable}
+                />
+              </div>
+            </div>
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="bsiCategoryDuration" className="form-label">
+                  Duration
+                </label>
+                <select
+                    className="form-select"
+                    value={formData?.bsiCategoryDuration || ""}
+                    onChange={(e) => handleInputChange(e, "bsiCategoryDuration")}
+                    disabled={!isFormEditable}
+                >
+                  <option value="">Select</option>
+                  <option value="30">30 minutes</option>
+                  <option value="60">60 minutes</option>
+                  <option value="120">120 minutes</option>
+                  <option value="180">180 minutes</option>
+                </select>
+              </div>
+            </div>
+          </div>
 
-            {/* Inspection Checks Section */}
-            <h5 className="mb-3">Inspection & Test Carried Out By:</h5>
-            <table className="table table-striped table-bordered mb-4">
-              <thead>
-              <tr>
-                <th style={{ width: "60%" }}>Check</th>
-                <th style={{ width: "20%" }}>Satisfactory</th>
-                <th style={{ width: "20%" }}>Remarks</th>
-              </tr>
-              </thead>
-              <tbody>
-              {formData?.inspectionChecks?.map((check, index) => (
-                  <tr key={index}>
-                    <td>
-                      <div className="form-check">
-                        <input
-                            type="checkbox"
-                            className="form-check-input"
-                            checked={check?.checkSelected || ""}
-                            onChange={(e) =>
-                                handleCheckChange(
-                                    index,
-                                    "checkSelected",
-                                    e.target.checked
-                                )
-                            }
-                            disabled={!isFormEditable}
-                        />
-                        <label className="form-check-label">
-                          {check?.checkQ || ""}
-                        </label>
-                      </div>
-                    </td>
-                    <td className="text-center">
+          {/* Inspection Checks Section */}
+          <h5 className="mb-3">Inspection & Test Carried Out By:</h5>
+          <table className="table table-striped table-bordered mb-4">
+            <thead>
+            <tr>
+              <th style={{ width: "60%" }}>Check</th>
+              <th style={{ width: "20%" }}>Satisfactory</th>
+              <th style={{ width: "20%" }}>Remarks</th>
+            </tr>
+            </thead>
+            <tbody>
+            {formData?.inspectionChecks?.map((check, index) => (
+                <tr key={index}>
+                  <td>
+                    <div className="form-check">
                       <input
                           type="checkbox"
                           className="form-check-input"
-                          checked={check?.satisfactory || ""}
+                          checked={check?.checkSelected || ""}
                           onChange={(e) =>
                               handleCheckChange(
                                   index,
-                                  "satisfactory",
+                                  "checkSelected",
                                   e.target.checked
                               )
                           }
                           disabled={!isFormEditable}
                       />
-                    </td>
-                    <td style={{ position: "relative" }}>
-                      <input
-                          type="text"
-                          className="form-control"
-                          value={check?.remarks || ""}
-                          onChange={(e) =>
-                              handleCheckChange(index, "remarks", e.target.value)
-                          }
-                          onMouseEnter={() => setHoveredRemarksIndex(index)}
-                          onMouseLeave={() => setHoveredRemarksIndex(null)}
-                          placeholder="Enter remarks..."
-                          disabled={!isFormEditable}
-                      />
-                      {hoveredRemarksIndex === index && check.remarks && (
-                          <div
-                              style={{
-                                position: "absolute",
-                                top: "100%",
-                                left: "-40px",
-                                zIndex: 1000,
-                                fontSize: "15px",
-                                backgroundColor: "#fff",
-                                border: "1px solid #ddd",
-                                padding: "28px",
-                                borderRadius: "4px",
-                                boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
-                              }}
-                          >
-                            {check.remarks}
-                          </div>
-                      )}
-                    </td>
-                  </tr>
-              ))}
-              </tbody>
-            </table>
-
-            <div className="row mb-4">
-              <div className="col-md-12">
-                <label className="form-label">Select Emergency Lighting Assets</label>
-                <div className="d-flex align-items-center mb-2">
-                  <button
-                      type="button"
-                      className="btn btn-sm btn-outline-primary me-2"
-                      onClick={() => {
-                        setFormData(prev => ({
-                          ...prev,
-                          selectedAssets: filteredAssets,
-                          assetIds: filteredAssets.map(asset => asset.assetId)
-                        }));
-                      }}
-                      disabled={!isFormEditable}
-                  >
-                    Select All
-                  </button>
-                  <button
-                      type="button"
-                      className="btn btn-sm btn-outline-secondary"
-                      onClick={() => {
-                        setFormData(prev => ({
-                          ...prev,
-                          selectedAssets: [],
-                          assetIds: []
-                        }));
-                      }}
-                      disabled={!isFormEditable}
-                  >
-                    Clear All
-                  </button>
-                </div>
-                <Autocomplete
-                    multiple
-                    disabled={!isFormEditable}
-                    options={filteredAssets}
-                    getOptionLabel={(option) =>
-                        `${option.assetId}`
-                    }
-                    value={formData.selectedAssets}
-                    onChange={handleAssetSelect}
-                    renderInput={(params) => (
-                        <TextField
-                            {...params}
-                            label="Search and select assets"
-                            variant="outlined"
-                            placeholder="Type to search..."
-                        />
-                    )}
-                    renderTags={(value, getTagProps) => (
-                        <div className="d-flex flex-wrap gap-1">
-                          {value.map((option, index) => (
-                              <Chip
-                                  key={option.assetId}
-                                  label={`${option.assetId} - ${option.assetName}`}
-                                  onDelete={() => handleRemoveAsset(option.assetId)}
-                                  {...getTagProps({ index })}
-                              />
-                          ))}
+                      <label className="form-check-label">
+                        {check?.checkQ || ""}
+                      </label>
+                    </div>
+                  </td>
+                  <td className="text-center">
+                    <input
+                        type="checkbox"
+                        className="form-check-input"
+                        checked={check?.satisfactory || ""}
+                        onChange={(e) =>
+                            handleCheckChange(
+                                index,
+                                "satisfactory",
+                                e.target.checked
+                            )
+                        }
+                        disabled={!isFormEditable}
+                    />
+                  </td>
+                  <td style={{ position: "relative" }}>
+                    <input
+                        type="text"
+                        className="form-control"
+                        value={check?.remarks || ""}
+                        onChange={(e) =>
+                            handleCheckChange(index, "remarks", e.target.value)
+                        }
+                        onMouseEnter={() => setHoveredRemarksIndex(index)}
+                        onMouseLeave={() => setHoveredRemarksIndex(null)}
+                        placeholder="Enter remarks..."
+                        disabled={!isFormEditable}
+                    />
+                    {hoveredRemarksIndex === index && check.remarks && (
+                        <div
+                            style={{
+                              position: "absolute",
+                              top: "100%",
+                              left: "-40px",
+                              zIndex: 1000,
+                              fontSize: "15px",
+                              backgroundColor: "#fff",
+                              border: "1px solid #ddd",
+                              padding: "28px",
+                              borderRadius: "4px",
+                              boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                            }}
+                        >
+                          {check.remarks}
                         </div>
                     )}
-                    renderOption={(props, option, { selected }) => (
-                        <li {...props}>
-                          <div className="d-flex align-items-center">
-                            <input
-                                type="checkbox"
-                                checked={selected}
-                                className="form-check-input me-2"
-                                readOnly
-                            />
-                            <span>
-              {option.assetId} - {option.assetName}
-            </span>
-                          </div>
-                        </li>
-                    )}
-                    sx={{ width: "100%" }}
-                    isOptionEqualToValue={(option, value) =>
-                        option.assetId === value.assetId
-                    }
-                    disableCloseOnSelect
-                />
-              </div>
-            </div>
+                  </td>
+                </tr>
+            ))}
+            </tbody>
+          </table>
 
-
-
-            {showRiskAssessment && (
-                <div className="card mb-4">
-                  <div className="card-header">
-                    <h5 className="mb-0">Risk Assessment</h5>
-                    {existingAction && Number(existingAction.checkId) === Number(currentCheckId) && (
-                        <span className="badge bg-success ms-2">
-          Action #{existingAction.actionId} - {existingAction.status}
-        </span>
-                    )}
-                  </div>
-                  <div className="card-body">
-                    {existingAction && Number(existingAction.checkId) === Number(currentCheckId) ? (
-                        <div className="existing-action">
-                          <div className="row">
-                            <div className="col-md-6">
-                              <p><strong>Observation:</strong> {existingAction.observation}</p>
-                              <p><strong>Required Action:</strong> {existingAction.requiredAction}</p>
-                              <p><strong>Risk Score:</strong> {existingAction.riskScore}</p>
-                            </div>
-                            <div className="col-md-6">
-                              <p><strong>Description: </strong> {existingAction.desc}</p>
-                              <p><strong>Due Date:</strong> {formatDate(existingAction.dueDate)}</p>
-                              <p><strong>Status:</strong> {existingAction.status}</p>
-                            </div>
-                          </div>
-                          {existingAction.comments && (
-                              <div className="mt-3">
-                                <h6>Comments:</h6>
-                                <p>{existingAction.comments}</p>
-                              </div>
-                          )}
-                        </div>
-                    ) : (
-                        <RiskScoreCard
-                            desc={`Inspection - Emergency Lighting to meet BS5266 - ${inspectionDetails?.category || ''}`}
-                            siteId={siteSelectedForGlobal?.siteId}
-                            checkId={currentCheckId}
-                            taggedAsset={formData.assetIds.toString()}
-                            createdBy={loggedInUserData?.id}
-                            onRiskAssessmentComplete={handleRiskAssessmentComplete}
-                            actionRaised={actionRaised}
-                            disabled={!isFormEditable}
-                        />
-                    )}
-                  </div>
-                </div>
-            )}
-            {/* Additional Comments Section */}
-            <h5 className="mb-1">Additional Comments & Deviations</h5>
-            <p
-                className="mb-2"
-                style={{
-                  fontSize: "12px",
-                  fontWeight: "normal",
-                  color: "#7b7b7b",
-                }}
-            >
-              Please provide as much information as possible on luminaire failures
-              & deviations including locations, luminaire types, make & model
-              numbers
-            </p>
-            <div className="mb-4">
-            <textarea
-                rows={8}
-                className="form-control"
-                value={formData?.additionalComments || ""}
-                onChange={(e) => handleInputChange(e, "additionalComments")}
-                placeholder="Please provide Information"
-                disabled={!isFormEditable}
-            />
-            </div>
-
-            {/* Certification Statement */}
-            <div className="border p-3 mb-4 bg-light">
-              <p>
-                We hereby certify that the emergency lighting system installation
-                at the above premises has been inspected and tested by us in
-                accordance with BS 5266-1: 2011, and to the best of our knowledge
-                and belief, the installation complies at the time of inspection
-                and testing with the recommendations given in BS 5266. Emergency
-                lighting Part 1:2011. Code of practice for the Emergency lighting
-                of premises, published by the BSI for a category (stated above)
-                except as stated in the deviations above.
-              </p>
-            </div>
-
-            {/* Inspector Details Section */}
-            <h5 className="mb-3">For the Inspection & Test of the system:</h5>
-            <div className="row mb-3">
-              {/* =========================================================
-                  OLD ENGINEER FIELD - COMMENTED FOR REVIEW
-
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="inspector.name" className="form-label">Name</label>
-                  <input disabled type="text" className="form-control" value={formData.user?.name || ""} />
-                </div>
-              </div>
-
-              ========================================================= */}
-
-              {/* NEW SHARED ENGINEER CONTROL - MATCHES AIR CONDITIONING */}
-              <div className="col-md-3">
-                <SiteCheckEngineerSelector
-                    options={engineerOptions}
-                    value={selectedEngineer}
-                    onChange={handleEngineerSelect}
-                    isOpen={checkStatus === "Open"}
-                    disabled={isSubmitted || !isFormEditable}
-                    loading={isLoadingEngineers}
-                    error={engineerLoadError}
-                    label="Name"
-                />
-              </div>
-
-              {/* Position */}
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="inspector.position" className="form-label">
-                    Position
-                  </label>
-                  <input
-                      type="text"
-                      className="form-control"
-                      value={formData.user?.role || ""}
-                      disabled
-                  />
-                </div>
-              </div>
-
-              {/* Signature uploaded on the selected engineer's Edit Profile record. */}
-              <div className="col-md-3">
-                <SiteCheckEngineerSignature
-                    engineer={selectedEngineer}
-                    engineerId={formData.inspectionBy || formData.user?.id}
-                    fallbackSignature={formData.user?.signature || ""}
-                    sasToken={sasToken}
-                />
-              </div>
-
-              {/* Date */}
-              <div className="col-md-3">
-                <div className="mb-3">
-                  <label htmlFor="inspector.date" className="form-label">
-                    Inspection Date
-                  </label>
-                  <DatePicker
-                      selected={formData.inspectionDate || ""}
-                      onChange={handleDateChange}
-                      className="form-control"
-                      dateFormat="dd/MM/yyyy"
-                      wrapperClassName="w-100"
-                      required
-                      disabled={!isFormEditable}
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* SiteCheckPersistentSubmittedBack: keep navigation available after submission. */}
-          {isSubmitted && (
-            <div className="mt-3 print-hide">
-              <SiteCheckBackButton />
-            </div>
-          )}
-
-          {!isSubmitted ? (
-              <div className="d-flex justify-content-between align-items-start mt-3 print-hide">
-                <SiteCheckBackButton />
+          <div className="row mb-4">
+            <div className="col-md-12">
+              <label className="form-label">Select Emergency Lighting Assets</label>
+              <div className="d-flex align-items-center mb-2">
                 <button
-                    type="submit"
-                    className="btn btn-primary"
-                    disabled={
-                        isLoading ||
-                        isGeneratingPDF ||
-                        (showRiskAssessment && !actionRaised) ||
-                        !isFormEditable
-                    }
+                    type="button"
+                    className="btn btn-sm btn-outline-primary me-2"
+                    onClick={() => {
+                      setFormData(prev => ({
+                        ...prev,
+                        selectedAssets: filteredAssets,
+                        assetIds: filteredAssets.map(asset => asset.assetId)
+                      }));
+                    }}
+                    disabled={!isFormEditable}
                 >
-                  {isLoading ? 'Submitting...' :
-                      isGeneratingPDF ? 'Generating PDF...' : 'Submit Inspection'}
+                  Select All
+                </button>
+                <button
+                    type="button"
+                    className="btn btn-sm btn-outline-secondary"
+                    onClick={() => {
+                      setFormData(prev => ({
+                        ...prev,
+                        selectedAssets: [],
+                        assetIds: []
+                      }));
+                    }}
+                    disabled={!isFormEditable}
+                >
+                  Clear All
                 </button>
               </div>
-            ) : (
-              <div className="alert alert-success">
-                Inspection submitted successfully on {formatDate(formData.inspectionDate)}
-              </div>
-            )}
-          {pendingHistoryRetry && (
-            <div className="alert alert-warning d-flex justify-content-between align-items-center mt-3 print-hide">
-              <span>Inspection and PDF are saved, but History still needs to be recorded. Do not submit the inspection again.</span>
-              <button type="button" className="btn btn-warning btn-sm ms-3" onClick={retryPendingHistory} disabled={isRetryingHistory}>
-                {isRetryingHistory ? "Retrying History..." : "Retry History"}
-              </button>
-            </div>
-          )}
-          {!isSubmitted && (
-            <div className="d-flex justify-content-end print-hide">
-              <SiteCheckDueSummary
-                inspectionDate={formData.inspectionDate}
-                repeatFrequency={siteCheck?.repeatFrequency || inspectionDetails?.repeatFrequency}
+              <Autocomplete
+                  multiple
+                  disabled={!isFormEditable}
+                  options={filteredAssets}
+                  getOptionLabel={(option) =>
+                      `${option.assetId}`
+                  }
+                  value={formData.selectedAssets}
+                  onChange={handleAssetSelect}
+                  renderInput={(params) => (
+                      <TextField
+                          {...params}
+                          label="Search and select assets"
+                          variant="outlined"
+                          placeholder="Type to search..."
+                      />
+                  )}
+                  renderValue={(value, getItemProps) => (
+                      <div className="d-flex flex-wrap gap-1">
+                        {value.map((option, index) => (
+                            <Chip
+                                key={option.assetId}
+                                label={`${option.assetId} - ${option.assetName}`}
+                                onDelete={() => handleRemoveAsset(option.assetId)}
+                                {...getItemProps({ index })}
+                            />
+                        ))}
+                      </div>
+                  )}
+                  renderOption={(props, option, { selected }) => (
+                      <li {...props}>
+                        <div className="d-flex align-items-center">
+                          <input
+                              type="checkbox"
+                              checked={selected}
+                              className="form-check-input me-2"
+                              readOnly
+                          />
+                          <span>
+            {option.assetId} - {option.assetName}
+          </span>
+                        </div>
+                      </li>
+                  )}
+                  sx={{ width: "100%" }}
+                  isOptionEqualToValue={(option, value) =>
+                      option.assetId === value.assetId
+                  }
+                  disableCloseOnSelect
               />
             </div>
+          </div>
+
+
+
+          {showRiskAssessment && (
+              <div className="card mb-4">
+                <div className="card-header">
+                  <h5 className="mb-0">Risk Assessment</h5>
+                  {existingAction && Number(existingAction.checkId) === Number(currentCheckId) && (
+                      <span className="badge bg-success ms-2">
+        Action #{existingAction.actionId} - {existingAction.status}
+      </span>
+                  )}
+                </div>
+                <div className="card-body">
+                  {existingAction && Number(existingAction.checkId) === Number(currentCheckId) ? (
+                      <div className="existing-action">
+                        <div className="row">
+                          <div className="col-md-6">
+                            <p><strong>Observation:</strong> {existingAction.observation}</p>
+                            <p><strong>Required Action:</strong> {existingAction.requiredAction}</p>
+                            <p><strong>Risk Score:</strong> {existingAction.riskScore}</p>
+                          </div>
+                          <div className="col-md-6">
+                            <p><strong>Description: </strong> {existingAction.desc}</p>
+                            <p><strong>Due Date:</strong> {formatDate(existingAction.dueDate)}</p>
+                            <p><strong>Status:</strong> {existingAction.status}</p>
+                          </div>
+                        </div>
+                        {existingAction.comments && (
+                            <div className="mt-3">
+                              <h6>Comments:</h6>
+                              <p>{existingAction.comments}</p>
+                            </div>
+                        )}
+                      </div>
+                  ) : (
+                      <RiskScoreCard
+                          desc={`Inspection - Emergency Lighting to meet BS5266 - ${inspectionDetails?.category || ''}`}
+                          siteId={siteSelectedForGlobal?.siteId}
+                          checkId={currentCheckId}
+                          taggedAsset={formData.assetIds.toString()}
+                          createdBy={loggedInUserData?.id}
+                          onRiskAssessmentComplete={handleRiskAssessmentComplete}
+                          actionRaised={actionRaised}
+                          disabled={!isFormEditable}
+                      />
+                  )}
+                </div>
+              </div>
           )}
-          </form>
-          <style>
-            {`
-            /* For the chips container */
+          {/* Additional Comments Section */}
+          <h5 className="mb-1">Additional Comments & Deviations</h5>
+          <p
+              className="mb-2"
+              style={{
+                fontSize: "12px",
+                fontWeight: "normal",
+                color: "#7b7b7b",
+              }}
+          >
+            Please provide as much information as possible on luminaire failures
+            & deviations including locations, luminaire types, make & model
+            numbers
+          </p>
+          <div className="mb-4">
+          <textarea
+              rows={8}
+              className="form-control"
+              value={formData?.additionalComments || ""}
+              onChange={(e) => handleInputChange(e, "additionalComments")}
+              placeholder="Please provide Information"
+              disabled={!isFormEditable}
+          />
+          </div>
+
+          {/* Certification Statement */}
+          <div className="border p-3 mb-4 bg-light">
+            <p>
+              We hereby certify that the emergency lighting system installation
+              at the above premises has been inspected and tested by us in
+              accordance with BS 5266-1: 2011, and to the best of our knowledge
+              and belief, the installation complies at the time of inspection
+              and testing with the recommendations given in BS 5266. Emergency
+              lighting Part 1:2011. Code of practice for the Emergency lighting
+              of premises, published by the BSI for a category (stated above)
+              except as stated in the deviations above.
+            </p>
+          </div>
+
+          {/* Inspector Details Section */}
+          <h5 className="mb-3">For the Inspection & Test of the system:</h5>
+          <div className="row mb-3">
+            {/* =========================================================
+                OLD ENGINEER FIELD - COMMENTED FOR REVIEW
+
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="inspector.name" className="form-label">Name</label>
+                <input disabled type="text" className="form-control" value={formData.user?.name || ""} />
+              </div>
+            </div>
+
+            ========================================================= */}
+
+            {/* NEW SHARED ENGINEER CONTROL - MATCHES AIR CONDITIONING */}
+            <div className="col-md-3">
+              <SiteCheckEngineerSelector
+                  options={engineerOptions}
+                  value={selectedEngineer}
+                  onChange={handleEngineerSelect}
+                  isOpen={checkStatus === "Open"}
+                  disabled={isSubmitted || !isFormEditable}
+                  loading={isLoadingEngineers}
+                  error={engineerLoadError}
+                  label="Name"
+              />
+            </div>
+
+            {/* Position */}
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="inspector.position" className="form-label">
+                  Position
+                </label>
+                <input
+                    type="text"
+                    className="form-control"
+                    value={formData.user?.role || ""}
+                    disabled
+                />
+              </div>
+            </div>
+
+            {/* Signature uploaded on the selected engineer's Edit Profile record. */}
+            <div className="col-md-3">
+              <SiteCheckEngineerSignature
+                  engineer={selectedEngineer}
+                  engineerId={formData.inspectionBy || formData.user?.id}
+                  fallbackSignature={formData.user?.signature || ""}
+                  sasToken={sasToken}
+              />
+            </div>
+
+            {/* Date */}
+            <div className="col-md-3">
+              <div className="mb-3">
+                <label htmlFor="inspector.date" className="form-label">
+                  Inspection Date
+                </label>
+                <DatePicker
+                    selected={formData.inspectionDate || ""}
+                    onChange={handleDateChange}
+                    className="form-control"
+                    dateFormat="dd/MM/yyyy"
+                    wrapperClassName="w-100"
+                    required
+                    disabled={!isFormEditable}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* SiteCheckPersistentSubmittedBack: keep navigation available after submission. */}
+        {isSubmitted && (
+          <div className="mt-3 print-hide">
+            <SiteCheckBackButton />
+          </div>
+        )}
+
+        {!isSubmitted ? (
+            <div className="d-flex justify-content-between align-items-start mt-3 print-hide">
+              <SiteCheckBackButton />
+              <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={
+                      isLoading ||
+                      isGeneratingPDF ||
+                      (showRiskAssessment && !actionRaised) ||
+                      !isFormEditable
+                  }
+              >
+                {isLoading ? 'Submitting...' :
+                    isGeneratingPDF ? 'Generating PDF...' : 'Submit Inspection'}
+              </button>
+            </div>
+          ) : (
+            <div className="alert alert-success">
+              Inspection submitted successfully on {formatDate(formData.inspectionDate)}
+            </div>
+          )}
+        {pendingHistoryRetry && (
+          <div className="alert alert-warning d-flex justify-content-between align-items-center mt-3 print-hide">
+            <span>Inspection and PDF are saved, but History still needs to be recorded. Do not submit the inspection again.</span>
+            <button type="button" className="btn btn-warning btn-sm ms-3" onClick={retryPendingHistory} disabled={isRetryingHistory}>
+              {isRetryingHistory ? "Retrying History..." : "Retry History"}
+            </button>
+          </div>
+        )}
+        {!isSubmitted && (
+          <div className="d-flex justify-content-end print-hide">
+            <SiteCheckDueSummary
+              inspectionDate={formData.inspectionDate}
+              repeatFrequency={siteCheck?.repeatFrequency || inspectionDetails?.repeatFrequency}
+            />
+          </div>
+        )}
+        </form>
+        <style>
+          {`
+          /* For the chips container */
 .d-flex.flex-wrap.gap-1 {
-  gap: 0.5rem;
-  padding: 0.5rem 0;
+gap: 0.5rem;
+padding: 0.5rem 0;
 }
 
 /* For the options list */
 .MuiAutocomplete-option {
-  padding: 8px 16px;
+padding: 8px 16px;
 }
 
 /* For the checkbox alignment */
 .d-flex.align-items-center {
-  align-items: center;
+align-items: center;
 }
 
 /* For the select/clear buttons */
 .btn-sm {
-  padding: 0.25rem 0.5rem;
-  font-size: 0.875rem;
+padding: 0.25rem 0.5rem;
+font-size: 0.875rem;
 }
-            `}
-          </style>
-        </div>
+          `}
+        </style>
       </div>
+    </div>
   );
 };
 

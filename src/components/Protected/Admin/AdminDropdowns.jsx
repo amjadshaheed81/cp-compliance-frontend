@@ -12,7 +12,7 @@ import {
   DialogTitle,
   DialogActions,
   Dialog,
-  GridLegacy as Grid,
+  Grid,
 } from "@mui/material";
 import { toast } from "react-toastify";
 import SortableOrderControl from "../../common/SortableOrderControl";
@@ -367,7 +367,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
         <DialogContent dividers>
           <Fragment>
             <Grid container>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="lovType">Type</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -383,7 +383,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
                   <span className="text-danger">{errors.lovType}</span>
                 )}
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="lovValue">Value</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -399,7 +399,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
                   <span className="text-danger">{errors.lovValue}</span>
                 )}
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="attribite1">Depends On</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -415,7 +415,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
                   <span className="text-danger">{errors.attribite1}</span>
                 )}
               </Grid>
-              <Grid sm={4}>
+              <Grid size={{ sm: 4 }}>
                 <label htmlFor="attribite2">Additional Attribute</label>
                 <input
                   style={{ maxWidth: "300px" }}
@@ -449,7 +449,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
         <div className="container-fluid">
           <BreadCrumHeader header={"Dropdown Management"} page={"Manage"} />
           <Grid container>
-            <Grid sm={4}>
+            <Grid size={{ sm: 4 }}>
               <label htmlFor="score">Dropdown Type</label>
               <select
                 className="form-control form-select"
@@ -478,7 +478,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
                 ))}
               </select>
             </Grid>
-            <Grid sm={4}>
+            <Grid size={{ sm: 4 }}>
               {sortedData.length > 0 && (
                 <>
                   <button
@@ -501,7 +501,7 @@ const AdminDropdowns = ({ loggedInUserData }) => {
                 </>
               )}
             </Grid>
-            <Grid sm={4}>
+            <Grid size={{ sm: 4 }}>
               <button
                 style={{ width: "250px", margin: "20px" }}
                 className="btn btn-primary"

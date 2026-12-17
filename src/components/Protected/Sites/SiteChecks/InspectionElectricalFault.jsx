@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, uploadSiteCheckDoc, put } from "../../../../api";
 import moment from 'moment';
-import { Typography, GridLegacy as Grid, Autocomplete, Chip, Divider } from "@mui/material";
+import { Typography, Grid, Autocomplete, Chip, Divider } from "@mui/material";
 import { getSiteAssets } from "../../../../store/thunk/site";
 
 const InspectionElectricalFault = ({
@@ -104,7 +104,7 @@ const InspectionElectricalFault = ({
   return (
     <form onSubmit={addSiteCheckFault}>
       <Grid container>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}>
           <br />
           {/* <Typography variant="h6" gutterBottom>
           Faults Identified <Chip color={completed ? 'success' : 'warning'} label={completed ? 'Closed' : 'Open'} />
@@ -114,8 +114,8 @@ const InspectionElectricalFault = ({
           </Typography>
           <br />
         </Grid>
-        <Grid sm={4}></Grid>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}></Grid>
+        <Grid size={{ sm: 4 }}>
           <button
             style={{
               width: "150px",
@@ -134,7 +134,7 @@ const InspectionElectricalFault = ({
           </button>
         </Grid>
 
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="table-responsive">
             <table className="table table-bordered f-11">
               <thead className="table-dark">
@@ -201,7 +201,7 @@ autoComplete="off"
                             } // Enables filtering based on user input
                             getOptionLabel={(option) => option.label}
                             renderInput={(params) => (
-                              <div ref={params.InputProps.ref}>
+                              <div ref={params.slotProps.input.ref}>
                                 <i
                                   style={{
                                     position: "absolute",
@@ -217,7 +217,7 @@ autoComplete="off"
 autoComplete="off"
           readOnly
           onFocus={(e) => e.target.removeAttribute("readonly")}
-                                  {...params.inputProps}
+                                  {...params.slotProps.htmlInput}
                                   required
                                   disabled={completed}
                                   className="form-control"
@@ -376,7 +376,7 @@ autoComplete="off"
             </table>
           </div>
         </Grid>
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <button
             style={{
               width: "150px",

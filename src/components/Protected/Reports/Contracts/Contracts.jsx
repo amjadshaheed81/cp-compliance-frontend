@@ -180,178 +180,180 @@ const Contracts = ({ loggedInUserData, siteSelectedForGlobal }) => {
     setSubCategoryList(subCategoryData);
   };
   return (
-      <Fragment>
+    <Fragment>
+      <div className="">
         <div className="">
-          <div className="">
-            <div className="d-flex bd-highlight">
-              <div className="pt-2 bd-highlight">
-                <div className="row">
-                  {/* <div className="col-md-4 col-sm-4 mt-2">
-                  <input
-                    type="text"
+          <div className="d-flex bd-highlight">
+            <div className="pt-2 bd-highlight">
+              <div className="row">
+                {/* <div className="col-md-4 col-sm-4 mt-2">
+                <input
+                  type="text"
 autoComplete="off"
-          readOnly
-          onFocus={(e) => e.target.removeAttribute("readonly")}
-                    className="form-control"
-                    placeholder="Search"
-                    name="searchField"
-                    onChange={handleInputChange}
-                  />
-                </div> */}
-                  <div className="col-md-4 col-sm-4 mt-2">
-                    <select
-                        className="form-control form-select"
-                        id="startMonth"
-                        name="category"
-                        onChange={handleInputChange}
-                    >
-                      <option value="">Category</option>
-                      {category?.map((itm) => (
-                          <option value={itm?.lovValue}>{itm?.lovValue}</option>
-                      ))}
-                    </select>
-                  </div>
-                  {subCategoryList?.length > 0 && (
-                      <div className="col-md-4 col-sm-4 mt-2">
-                        <select
-                            name="subCategory"
-                            className="form-control form-select"
-                            id="subCategory"
-                            onChange={handleInputChange}
-                        >
-                          <option value="">Sub Category</option>
-                          {subCategoryList?.map((itm) => (
-                              <option value={itm?.lovValue}>{itm?.lovValue}</option>
-                          ))}
-                        </select>
-                      </div>
-                  )}
-                  {/* <div className="col-md-4 col-sm-4 mt-2">
+        readOnly
+        onFocus={(e) => e.target.removeAttribute("readonly")}
+                  className="form-control"
+                  placeholder="Search"
+                  name="searchField"
+                  onChange={handleInputChange}
+                />
+              </div> */}
+                <div className="col-md-4 col-sm-4 mt-2">
                   <select
-                    name="status"
-                    className="form-control form-select"
-                    id="status"
-                    onChange={handleInputChange}
+                      className="form-control form-select"
+                      id="startMonth"
+                      name="category"
+                      onChange={handleInputChange}
                   >
-                    <option value="">Status</option>
-                    <option value="Active">Active</option>
-                    <option value="Expired">Expired</option>
-                    <option value="Terminated">Terminated</option>
+                    <option value="">Category</option>
+                    {category?.map((itm) => (
+                        <option value={itm?.lovValue}>{itm?.lovValue}</option>
+                    ))}
                   </select>
-                </div> */}
-                  <div className="col-md-4 col-sm-4 mt-2">
-                    <select
-                        name="area"
-                        className="form-control form-select"
-                        id="area"
-                        disabled={state.isIndividual}
-                        value={state.selectedArea}
-                        onChange={handleAreaChange}
-                    >
-                      <option value="">All Sites</option>
-                      {SiteArea?.map((itm) => (
-                          <option value={itm.replace('&','%26')}>{itm}</option>
-                      ))}
-                    </select>
-                  </div>
-                  {/* {loggedInUserData?.role === ROLE.CONTRACTOR && ( */}
-                  <div className="col-md-4 col-sm-4 mt-2 p-0 m-0">
-                    <Switch
-                        checked={state.isIndividual}
-                        onChange={handleChange}
-                        inputProps={{ "aria-label": "controlled" }}
-                    />
-                    <label>Individual Site</label>
-                  </div>
-                  {/* )} */}
                 </div>
+                {subCategoryList?.length > 0 && (
+                    <div className="col-md-4 col-sm-4 mt-2">
+                      <select
+                          name="subCategory"
+                          className="form-control form-select"
+                          id="subCategory"
+                          onChange={handleInputChange}
+                      >
+                        <option value="">Sub Category</option>
+                        {subCategoryList?.map((itm) => (
+                            <option value={itm?.lovValue}>{itm?.lovValue}</option>
+                        ))}
+                      </select>
+                    </div>
+                )}
+                {/* <div className="col-md-4 col-sm-4 mt-2">
+                <select
+                  name="status"
+                  className="form-control form-select"
+                  id="status"
+                  onChange={handleInputChange}
+                >
+                  <option value="">Status</option>
+                  <option value="Active">Active</option>
+                  <option value="Expired">Expired</option>
+                  <option value="Terminated">Terminated</option>
+                </select>
+              </div> */}
+                <div className="col-md-4 col-sm-4 mt-2">
+                  <select
+                      name="area"
+                      className="form-control form-select"
+                      id="area"
+                      disabled={state.isIndividual}
+                      value={state.selectedArea}
+                      onChange={handleAreaChange}
+                  >
+                    <option value="">All Sites</option>
+                    {SiteArea?.map((itm) => (
+                        <option value={itm.replace('&','%26')}>{itm}</option>
+                    ))}
+                  </select>
+                </div>
+                {/* {loggedInUserData?.role === ROLE.CONTRACTOR && ( */}
+                <div className="col-md-4 col-sm-4 mt-2 p-0 m-0">
+                  <Switch
+                      checked={state.isIndividual}
+                      onChange={handleChange}
+                      slotProps={{
+                        input: { "aria-label": "controlled" }
+                      }}
+                  />
+                  <label>Individual Site</label>
+                </div>
+                {/* )} */}
               </div>
             </div>
-            {/* row start*/}
-            <div className="row p-2 text-center" style={{ maxHeight: "400px" }}>
-              <PieChartContracts data={filteredContractList} />
-            </div>
-            <div className="col-md-12 table-responsive">
-              <table className="table">
-                <thead className="table-dark">
-                <tr>
-                  <th scope="col">Summary</th>
-                  <th scope="col">Site Name</th>
-                  <th scope="col">Category</th>
-                  <th scope="col">SubCategory</th>
-                  {isManagerAdminLogin(loggedInUserData) && (
-                      <th scope="col">Company</th>
-                  )}
-                  {loggedInUserData?.role === ROLE.CONTRACTOR && (
-                      <th scope="col">Site</th>
-                  )}
-                  <th scope="col">Start Date</th>
-                  <th scope="col">End date</th>
-                  <th scope="col">Cost</th>
-                  <th scope="col">Status</th>
-                </tr>
-                </thead>
-                <tbody>
-                {!isLoading && currentContracts?.length === 0 && (
-                    <tr>
-                      <td>No Contracts Found</td>
-                    </tr>
+          </div>
+          {/* row start*/}
+          <div className="row p-2 text-center" style={{ maxHeight: "400px" }}>
+            <PieChartContracts data={filteredContractList} />
+          </div>
+          <div className="col-md-12 table-responsive">
+            <table className="table">
+              <thead className="table-dark">
+              <tr>
+                <th scope="col">Summary</th>
+                <th scope="col">Site Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">SubCategory</th>
+                {isManagerAdminLogin(loggedInUserData) && (
+                    <th scope="col">Company</th>
                 )}
-                {isLoading && (
-                    <tr>
-                      <td colSpan={8} align="center">
-                        <CircularProgress />
-                      </td>
-                    </tr>
+                {loggedInUserData?.role === ROLE.CONTRACTOR && (
+                    <th scope="col">Site</th>
                 )}
-                {currentContracts?.map((itm) => (
-                    <tr key={itm?.projectContractId}>
-                      <td>
-                        <span>{itm?.summary}</span>
-                      </td>
-                      <td>
-                        <span>{itm?.siteName}</span>
-                      </td>
-                      <td>{itm?.category}</td>
-                      <td>{itm?.subCategory}</td>
-                      {isManagerAdminLogin(loggedInUserData) && (
-                          <td>{itm?.contractorCompanyName}</td>
-                      )}
-                      {loggedInUserData?.role === ROLE.CONTRACTOR && (
-                          <td>{itm?.siteName}</td>
-                      )}
-                      <td>
-                        {itm?.startDate
-                            ? moment(itm?.startDate).format("DD-MM-YYYY")
-                            : "-"}
-                      </td>
-                      <td>
-                        {itm?.endDate
-                            ? moment(itm?.endDate).format("DD-MM-YYYY")
-                            : "-"}
-                      </td>
-                      <td>{formatToCurrency(itm?.budget)}</td>
-                      <td>
-                        <ChipComponent status={itm?.status} />
-                      </td>
-                    </tr>
-                ))}
-                </tbody>
-              </table>
-            </div>
-            {/* row end*/}
-            <div className="row">
-              <Pagination
-                  totalPages={Math.ceil(
-                      filteredContractList.length / contractsPerPage
-                  )}
-                  currentPage={currentPage}
-                  onPageChange={handlePageChange}
-              />
-            </div>
+                <th scope="col">Start Date</th>
+                <th scope="col">End date</th>
+                <th scope="col">Cost</th>
+                <th scope="col">Status</th>
+              </tr>
+              </thead>
+              <tbody>
+              {!isLoading && currentContracts?.length === 0 && (
+                  <tr>
+                    <td>No Contracts Found</td>
+                  </tr>
+              )}
+              {isLoading && (
+                  <tr>
+                    <td colSpan={8} align="center">
+                      <CircularProgress />
+                    </td>
+                  </tr>
+              )}
+              {currentContracts?.map((itm) => (
+                  <tr key={itm?.projectContractId}>
+                    <td>
+                      <span>{itm?.summary}</span>
+                    </td>
+                    <td>
+                      <span>{itm?.siteName}</span>
+                    </td>
+                    <td>{itm?.category}</td>
+                    <td>{itm?.subCategory}</td>
+                    {isManagerAdminLogin(loggedInUserData) && (
+                        <td>{itm?.contractorCompanyName}</td>
+                    )}
+                    {loggedInUserData?.role === ROLE.CONTRACTOR && (
+                        <td>{itm?.siteName}</td>
+                    )}
+                    <td>
+                      {itm?.startDate
+                          ? moment(itm?.startDate).format("DD-MM-YYYY")
+                          : "-"}
+                    </td>
+                    <td>
+                      {itm?.endDate
+                          ? moment(itm?.endDate).format("DD-MM-YYYY")
+                          : "-"}
+                    </td>
+                    <td>{formatToCurrency(itm?.budget)}</td>
+                    <td>
+                      <ChipComponent status={itm?.status} />
+                    </td>
+                  </tr>
+              ))}
+              </tbody>
+            </table>
+          </div>
+          {/* row end*/}
+          <div className="row">
+            <Pagination
+                totalPages={Math.ceil(
+                    filteredContractList.length / contractsPerPage
+                )}
+                currentPage={currentPage}
+                onPageChange={handlePageChange}
+            />
           </div>
         </div>
-      </Fragment>
+      </div>
+    </Fragment>
   );
 };
 const mapStateToProps = (state) => ({

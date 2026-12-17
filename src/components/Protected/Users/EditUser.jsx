@@ -421,7 +421,7 @@ const ViewUsers = ({
                           })}
                           getOptionLabel={(option) => option.label}
                           renderInput={(params) => (
-                            <div ref={params.InputProps.ref}>
+                            <div ref={params.slotProps.input.ref}>
                               <input
                                 type="text"
                                 autoComplete="off"
@@ -429,7 +429,7 @@ const ViewUsers = ({
                                 onFocus={(e) =>
                                   e.target.removeAttribute("readonly")
                                 }
-                                {...params.inputProps}
+                                {...params.slotProps.htmlInput}
                                 className="form-control"
                                 placeholder="Select Company"
                               />
@@ -465,7 +465,12 @@ const ViewUsers = ({
                         </Button>
                       </div>
                       {tagSite.length > 0 && (
-                        <Box mt={1} sx={{ maxHeight: 100, overflow: "auto" }}>
+                        <Box
+                          sx={{
+                            mt: 1,
+                            maxHeight: 100,
+                            overflow: "auto"
+                          }}>
                           {tagSite.map((siteId) => (
                             <Box
                               key={siteId}

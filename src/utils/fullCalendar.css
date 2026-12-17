@@ -1,0 +1,9 @@
+/* Badges on a white cell, one line each, cut off with an ellipsis (as with v6). */
+.cafm-cal-event {
+  border: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 0.9rem;
+}

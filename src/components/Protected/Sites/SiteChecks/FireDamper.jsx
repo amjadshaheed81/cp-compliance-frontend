@@ -724,7 +724,7 @@ const FireDamper = ({
             if (!formData.param3Remark) availableParams.push('param3Remark');
 
             const filesToUpload = files.slice(0, availableParams.length);
-            const token = sasToken || await getSasToken();
+            const token = sasToken || (await getSasToken());
 
             const uploadResults = await Promise.all(
                 filesToUpload.map(async (file, index) => {
@@ -1113,7 +1113,7 @@ const FireDamper = ({
             if (!formData.param5Remark) availableParams.push('param5Remark');
 
             const filesToUpload = files.slice(0, availableParams.length);
-            const token = sasToken || await getSasToken();
+            const token = sasToken || (await getSasToken());
 
             const uploadResults = await Promise.all(
                 filesToUpload.map(async (file, index) => {

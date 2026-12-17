@@ -177,7 +177,9 @@ export default function ClientEditor({ clientId = null, platform = false, onClos
 
   return (
     <Dialog open onClose={() => { if (!busy) onClose?.(); }} maxWidth="md" fullWidth aria-labelledby="client-editor-title"
-      PaperProps={{ className: "client-editor" }}>
+      slotProps={{
+        paper: { className: "client-editor" }
+      }}>
       <form ref={formRef} onSubmit={(event) => save(event)} noValidate aria-label={adminOnly ? "Set up client administrator" : editing ? "Configure client" : "Add client"}>
         <DialogTitle id="client-editor-title">{adminOnly ? "Set up client administrator" : editing ? "Configure client" : "Add client"}</DialogTitle>
         <DialogContent dividers>

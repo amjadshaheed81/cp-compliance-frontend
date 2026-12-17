@@ -220,11 +220,11 @@ const AddPreActions = ({
                             }}
                             options={assetOptions}
                             getOptionLabel={(option) => option.title}
-                            renderTags={(tagValue, getTagProps) =>
+                            renderValue={(tagValue, getItemProps) =>
                               tagValue.map((option, index) => (
                                 <Chip
                                   label={option.title}
-                                  {...getTagProps({ index })}
+                                  {...getItemProps({ index })}
                                 />
                               ))
                             }

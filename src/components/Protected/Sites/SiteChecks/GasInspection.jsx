@@ -812,7 +812,7 @@ const GasSafetyRecord = ({
             sourceReference = `GSA-${parsedCheckId}-${Date.now()}`;
             await savePdfToLocal(pdfBlob, fileName);
 
-            const targetFolderId = folderIds.gasRecords || await fetchFolderStructure(authoritativeSiteId);
+            const targetFolderId = folderIds.gasRecords || (await fetchFolderStructure(authoritativeSiteId));
             if (!targetFolderId) {
                 throw new Error('Could not determine target folder for PDF upload');
             }
@@ -918,7 +918,7 @@ const GasSafetyRecord = ({
             }
 
             const filesToUpload = files.slice(0, availableParams.length);
-            const token = sasToken || await getSasToken();
+            const token = sasToken || (await getSasToken());
 
             const uploadResults = await Promise.all(
                 filesToUpload.map(async (file, index) => {

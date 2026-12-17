@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, uploadSiteCheckDoc } from "../../../../api";
 import {
-  GridLegacy as Grid,
+  Grid,
   Chip,
   Typography,
   Box,
@@ -75,7 +75,9 @@ const AsbestosSurvey = ({ sasToken, checkId, siteSelectedForGlobal }) => {
 
   return (
     <form onSubmit={saveSurvey}>
-      <Box p={3}>
+      <Box sx={{
+        p: 3
+      }}>
         {/* <Typography variant="h6" gutterBottom>
         Certificate
       </Typography>
@@ -83,9 +85,9 @@ const AsbestosSurvey = ({ sasToken, checkId, siteSelectedForGlobal }) => {
         <br />
         <br />
         <Grid container spacing={2}>
-          <Grid sm={completed ? 12 : 8} style={{ marginLeft: "20px" }}>
+          <Grid size={{ sm: completed ? 12 : 8 }} style={{ marginLeft: "20px" }}>
             <Grid container spacing={3}>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <label htmlFor="surveyCompany" name="surveyCompany">
                   Survey Company
                 </label>
@@ -103,7 +105,7 @@ autoComplete="off"
                   onChange={handleInputChange}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <label htmlFor="ukasLab" name="ukasLab">
                   UKAS Laboratory
                 </label>
@@ -121,7 +123,7 @@ autoComplete="off"
                   onChange={handleInputChange}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <label htmlFor="reportDate" name="reportDate">
                   Report Date
                 </label>
@@ -136,7 +138,7 @@ autoComplete="off"
                   onChange={handleInputChange}
                 />
               </Grid>
-              <Grid item xs={12} sm={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <label htmlFor="surveyReference" name="surveyReference">
                   Survey Reference Number
                 </label>
@@ -157,17 +159,10 @@ autoComplete="off"
             </Grid>
           </Grid>
           {!completed && (
-            <Grid sm={3}>
+            <Grid size={{ sm: 3 }}>
               <Grid container>
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <Box
-                    display="flex"
-                    flexDirection="column"
-                    alignItems="center"
-                    justifyContent="center"
-                    border="1px dashed grey"
-                    p={2}
-                    mb={2}
                     style={{
                       backgroundColor: "#f9f9f9",
                       height: "130px",
@@ -176,7 +171,15 @@ autoComplete="off"
                       margin: "20px",
                       width: "400px",
                     }}
-                  >
+                    sx={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      border: "1px dashed grey",
+                      p: 2,
+                      mb: 2
+                    }}>
                     <IconButton component="label">
                       <input hidden type="file" onChange={handleFileChange} />
                       <UploadFile />
@@ -189,7 +192,9 @@ autoComplete="off"
                 </Grid>
 
                 {!completed && formData.file && (
-                  <Grid xs={12} alignItems="center" style={{ margin: "5px" }}>
+                  <Grid size={{ xs: 12 }} style={{ margin: "5px" }} sx={{
+                    alignItems: "center"
+                  }}>
                     <Chip
                       label={formData.file.name}
                       onDelete={handleFileDelete}
@@ -199,7 +204,7 @@ autoComplete="off"
               </Grid>
             </Grid>
           )}
-          <Grid item xs={12}>
+          <Grid size={{ xs: 12 }}>
             {!completed && (
               <button
                 style={{

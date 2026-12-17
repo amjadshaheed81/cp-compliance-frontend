@@ -192,7 +192,9 @@ export default function MonthlyAuditHistoricalEntry({ checkId, onSaved }) {
   if (!access?.enabled) return null;
   return (
     <Box className="dont-print" sx={{ m: 2, p: 2, border: "1px solid #b9c7d6", borderRadius: 1 }}>
-      <Typography variant="subtitle1" fontWeight={600}>Temporary historical Monthly Audit entry</Typography>
+      <Typography variant="subtitle1" sx={{
+        fontWeight: 600
+      }}>Temporary historical Monthly Audit entry</Typography>
       <Typography variant="body2" sx={{ my: 1 }}>
         Create missing months without changing the live audit. Already recorded months, including Not Completed, cannot be recreated.
       </Typography>
@@ -251,12 +253,21 @@ export default function MonthlyAuditHistoricalEntry({ checkId, onSaved }) {
           Retrospective entry using today's asset categories. The PDF records both the chosen inspection date and the actual submission date.
           Historical photographs and formal repair Action links are not supported by this temporary workflow; any faults require separate Action review.
         </Alert>
-        <TextField type="date" size="small" label="Historical inspection date" value={inspectionDate}
-          onChange={(e) => setInspectionDate(e.target.value)} InputLabelProps={{ shrink: true }}
-          inputProps={{ min: `${editing.month}-01`, max: new Date(Number(editing.month.slice(0,4)), Number(editing.month.slice(5,7)), 0).toISOString().slice(0,10) }} />
+        <TextField
+          type="date"
+          size="small"
+          label="Historical inspection date"
+          value={inspectionDate}
+          onChange={(e) => setInspectionDate(e.target.value)}
+          slotProps={{
+            htmlInput: { min: `${editing.month}-01`, max: new Date(Number(editing.month.slice(0,4)), Number(editing.month.slice(5,7)), 0).toISOString().slice(0,10) },
+            inputLabel: { shrink: true }
+          }} />
         {applicable.map(({ question, assets }) => <Box key={question.qid} sx={{ borderTop: "1px solid #d9e1e7", py: 2, mt: 2 }}>
           <Typography variant="subtitle2">{question.order} — {question.question}</Typography>
-          {!assets.length && <Typography color="text.secondary" variant="body2">No assets currently match this question's category.</Typography>}
+          {!assets.length && <Typography variant="body2" sx={{
+            color: "text.secondary"
+          }}>No assets currently match this question's category.</Typography>}
           {assets.map((asset) => <Box key={asset.assetId} sx={{ display: "flex", alignItems: "center", gap: 2, my: 1, flexWrap: "wrap" }}>
             <Typography variant="body2" sx={{ minWidth: 260 }}>{asset.assetId} — {asset.assetName}</Typography>
             <Select size="small" displayEmpty disabled={loading}
@@ -269,12 +280,16 @@ export default function MonthlyAuditHistoricalEntry({ checkId, onSaved }) {
             </Select>
           </Box>)}
           {!!assets.length && <TextField size="small" fullWidth multiline rows={2} sx={{ mt: 1 }}
-            label="Observation" value={notes[question.qid] || ""} inputProps={{ maxLength: 4000 }}
-            onChange={(e) => setNotes((v) => ({ ...v, [question.qid]: e.target.value }))} />}
+            label="Observation" value={notes[question.qid] || ""} onChange={(e) => setNotes((v) => ({ ...v, [question.qid]: e.target.value }))}
+            slotProps={{
+              htmlInput: { maxLength: 4000 }
+            }} />}
           {assets.some((asset) => results[keyOf(question.qid, asset.assetId)] === "fail") && <Box sx={{ mt: 2, display: "flex", gap: 2, flexWrap: "wrap" }}>
-            <TextField size="small" multiline rows={2} fullWidth label="Suggested Action" inputProps={{ maxLength: 4000 }}
-              value={actions[question.qid] || ""}
-              onChange={(e) => setActions((v) => ({ ...v, [question.qid]: e.target.value }))} />
+            <TextField size="small" multiline rows={2} fullWidth label="Suggested Action" value={actions[question.qid] || ""}
+              onChange={(e) => setActions((v) => ({ ...v, [question.qid]: e.target.value }))}
+              slotProps={{
+                htmlInput: { maxLength: 4000 }
+              }} />
             {[["Consequence", consequences, setConsequences], ["Likelihood", likelihoods, setLikelihoods]].map(([label, state, setter]) => (
               <TextField key={label} size="small" select label={label} value={state[question.qid] || ""}
                 sx={{ minWidth: 160 }} onChange={(e) => setter((v) => ({ ...v, [question.qid]: e.target.value }))}>

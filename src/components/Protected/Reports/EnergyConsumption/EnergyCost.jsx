@@ -632,7 +632,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
           </Fragment>
         </DialogContent>
       </Dialog>
-      
+
       <Cost
         open={openCost}
         setOpen={setOpenCost}
@@ -642,7 +642,7 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
         deleteEnergyCost={deleteEnergyCost}
         isViewMode={isViewMode}
       />
-      
+
       <Reading
         open={openReading}
         setOpen={setOpenReading}
@@ -691,7 +691,9 @@ const EnergyCost = ({ loggedInUserData, siteSelectedForGlobal, sites }) => {
                   <Switch
                     checked={state.isIndividual}
                     onChange={handleChange}
-                    inputProps={{ "aria-label": "controlled" }}
+                    slotProps={{
+                      input: { "aria-label": "controlled" }
+                    }}
                   />
                   <label>Individual Site</label>
                 </div>

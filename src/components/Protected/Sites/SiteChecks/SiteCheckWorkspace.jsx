@@ -173,9 +173,11 @@ const SiteCheckWorkspace = ({
               onClose={closeActionsMenu}
               anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
               transformOrigin={{ vertical: "top", horizontal: "right" }}
-              MenuListProps={{ "aria-label": "Inspection actions" }}
               PaperProps={{ sx: { minWidth: 195, borderRadius: 2 } }}
               sx={{ zIndex: 1450 }}
+              slotProps={{
+                list: { "aria-label": "Inspection actions" }
+              }}
             >
               <MenuItem onClick={() => runHeaderAction(onCopy)} disabled={!headerSummary}>
                 <ListItemIcon><ContentCopyRoundedIcon fontSize="small" /></ListItemIcon>

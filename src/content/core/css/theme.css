@@ -73,17 +73,17 @@ html[data-brand="core"] body .btn {
 }
 
 /* The site's lime accent needs dark labels on secondary Material actions. */
-html[data-brand="core"] .MuiButton-containedSecondary:not(.Mui-disabled) {
+html[data-brand="core"] .MuiButton-contained.MuiButton-colorSecondary:not(.Mui-disabled) {
   color: #192225;
 }
 
-html[data-brand="core"] .MuiButton-outlinedSecondary:not(.Mui-disabled),
+html[data-brand="core"] .MuiButton-outlined.MuiButton-colorSecondary:not(.Mui-disabled),
 html[data-brand="core"] .MuiButton-textSecondary:not(.Mui-disabled) {
   color: var(--brand-text);
   border-color: var(--core-green);
 }
 
-html[data-brand="core"] .MuiButton-containedSecondary:not(.Mui-disabled):hover,
+html[data-brand="core"] .MuiButton-contained.MuiButton-colorSecondary:not(.Mui-disabled):hover,
 html[data-brand="core"] .MuiButton-outlinedSecondary:not(.Mui-disabled):hover,
 html[data-brand="core"] .MuiButton-textSecondary:not(.Mui-disabled):hover {
   color: #192225;

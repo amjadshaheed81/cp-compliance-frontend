@@ -26,12 +26,13 @@ const Pagination = ({ totalPages, currentPage, onPageChange }) => {
 
   return (
     <Box
-      display={totalPages === 0 ? "none" : "flex"}
-      justifyContent="center"
-      mt={2}
-      flexDirection={isMobile ? "column" : "row"} // Stack vertically on mobile
-      alignItems="center"
-    >
+      sx={{
+        display: totalPages === 0 ? "none" : "flex",
+        justifyContent: "center",
+        mt: 2,
+        flexDirection: isMobile ? "column" : "row",
+        alignItems: "center"
+      }}>
       <div className="pagination-container" style={{ marginBottom: isMobile ? "10px" : "0" }}>
         Page {currentPage} of {totalPages}
       </div>

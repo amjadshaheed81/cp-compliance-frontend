@@ -4,7 +4,7 @@ import { toast } from "react-toastify";
 import { useNavigate } from "react-router-dom";
 import { get, post, put, uploadSiteCheckDoc } from "../../../../api";
 
-import { Typography, GridLegacy as Grid, Autocomplete } from "@mui/material";
+import { Typography, Grid, Autocomplete } from "@mui/material";
 import { deleteUser, getSites, getUsers, getSiteAssets } from "../../../../store/thunk/site";
 import moment from "moment";
 
@@ -97,13 +97,13 @@ const AuditUnitPeriodic = ({
   return (
     <form onSubmit={addSiteCheckAudit}>
       <Grid container>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}>
           <Typography variant="h6" gutterBottom>
             Observations
           </Typography>
         </Grid>
-        <Grid sm={4}></Grid>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}></Grid>
+        <Grid size={{ sm: 4 }}>
           {!completed && (
             <button
               style={{
@@ -124,7 +124,7 @@ const AuditUnitPeriodic = ({
           )}
         </Grid>
 
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="table-responsive">
             <table className="table table-bordered f-11">
               <thead className="table-dark">
@@ -192,7 +192,7 @@ autoComplete="off"
                             })}
                             getOptionLabel={(option) => option.label}
                             renderInput={(params) => (
-                              <div ref={params.InputProps.ref}>
+                              <div ref={params.slotProps.input.ref}>
                                 <i
                                   style={{
                                     position: "absolute",
@@ -209,7 +209,7 @@ autoComplete="off"
           readOnly
           onFocus={(e) => e.target.removeAttribute("readonly")}
                                   required
-                                  {...params.inputProps}
+                                  {...params.slotProps.htmlInput}
                                   disabled={completed}
                                   className="form-control"
                                 />
@@ -317,7 +317,7 @@ autoComplete="off"
           </div>
         </Grid>
         {!completed && (
-          <Grid sm={12}>
+          <Grid size={{ sm: 12 }}>
             <button
               type="submit"
               style={{

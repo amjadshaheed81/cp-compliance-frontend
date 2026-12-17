@@ -28,7 +28,7 @@ import {
     post,
     SITE_CHECK_DATA_CHANGED_EVENT,
 } from "../../../../api";
-import { GridLegacy as Grid, Stack, Paper, styled, Tabs, Tab } from "@mui/material";
+import { Grid, Stack, Paper, styled, Tabs, Tab } from "@mui/material";
 import {
     deleteUser,
     getSites,
@@ -775,7 +775,7 @@ const SiteChecks = ({
                         <Item>
                             {" "}
                             <Grid container>
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     <div style={{ margin: "10px" }}>
                                         <label htmlFor="folder" name="folder">
                                             Type
@@ -791,7 +791,7 @@ const SiteChecks = ({
                                         />
                                     </div>
                                 </Grid>
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     <div style={{ margin: "10px" }}>
                                         <label htmlFor="folder" name="folder">
                                             Sub Type
@@ -807,7 +807,7 @@ const SiteChecks = ({
                                         />
                                     </div>
                                 </Grid>
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     <div style={{ margin: "10px" }}>
                                         <label htmlFor="category" name="category">
                                             Category
@@ -823,7 +823,7 @@ const SiteChecks = ({
                                         />
                                     </div>
                                 </Grid>
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     <div style={{ margin: "10px" }}>
                                         <label htmlFor="startDate" name="startDate">
                                             Start Date
@@ -839,7 +839,7 @@ const SiteChecks = ({
                                         />
                                     </div>
                                 </Grid>
-                                {/* <Grid sm={4}>
+                                {/* <Grid size={{ sm: 4 }}>
                   <div style={{ margin: "10px" }}>
                     <label htmlFor="folder" name="folder">
                       Due Date
@@ -856,7 +856,7 @@ const SiteChecks = ({
                 </Grid> */}
                                 {siteCheck?.category !== "Air Conditioning F-Gas Report" && (
                                     <>
-                                        <Grid sm={4}>
+                                        <Grid size={{ sm: 4 }}>
                                             <div style={{ margin: "10px" }}>
                                                 <label htmlFor="folder" name="folder">
                                                     Lead
@@ -884,7 +884,7 @@ const SiteChecks = ({
                                                 </select>
                                             </div>
                                         </Grid>
-                                        <Grid sm={4}>
+                                        <Grid size={{ sm: 4 }}>
                                             <div style={{ margin: "10px" }}>
                                                 <label htmlFor="folder" name="folder">
                                                     Assistant
@@ -912,7 +912,7 @@ const SiteChecks = ({
                                                 </select>
                                             </div>
                                         </Grid>
-                                        <Grid sm={4}>
+                                        <Grid size={{ sm: 4 }}>
                                             {loggedInUserData?.role === ROLE.ADMIN &&
                                                 siteCheck?.status === "Open" && (
                                                     <div style={{ margin: "10px", marginTop: "32px" }}>
@@ -929,7 +929,7 @@ const SiteChecks = ({
                                         </Grid>
                                     </>
                                 )}
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     {(siteCheck?.type === "Audit" ||
                                         (siteCheck?.type === "Survey" &&
                                             siteCheck?.subType === "Water") ||
@@ -950,7 +950,7 @@ const SiteChecks = ({
                                         </div>
                                     )}
                                 </Grid>
-                                <Grid sm={4}>
+                                <Grid size={{ sm: 4 }}>
                                     {!embedded && canOpenInspectionEarly && (
                                         <div style={{ margin: "10px", marginTop: "32px" }}>
                                             <button
@@ -969,10 +969,10 @@ const SiteChecks = ({
                                         </div>
                                     )}
                                 </Grid>
-                                <Grid sm={4}></Grid>
+                                <Grid size={{ sm: 4 }}></Grid>
                                 <hr />
-                                <Grid sm={4}></Grid>
-                                <Grid sm={4}></Grid>
+                                <Grid size={{ sm: 4 }}></Grid>
+                                <Grid size={{ sm: 4 }}></Grid>
                             </Grid>
                         </Item>
                         {detailLoading && (
@@ -1364,7 +1364,7 @@ const SiteChecks = ({
                             </Item>
                         )}
 
-                        <Grid sm={12}>
+                        <Grid size={{ sm: 12 }}>
                             {/*<button*/}
                             {/*  style={{*/}
                             {/*    width: "200px",*/}

@@ -13,7 +13,7 @@ import {
     DialogActions,
     Dialog,
     Typography,
-    GridLegacy as Grid,
+    Grid,
     Autocomplete,
 } from "@mui/material";
 
@@ -146,8 +146,10 @@ const Reading = ({
                 <DialogContent dividers>
                     <Fragment>
                         <form onSubmit={save}>
-                            <Grid container spacing={1} rowGap={2}>
-                                <Grid item xs={12} sm={4}>
+                            <Grid container spacing={1} sx={{
+                                rowGap: 2
+                            }}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <label htmlFor="reference">Meter Reference</label>
                                     <input
                                         style={{ maxWidth: "300px" }}
@@ -158,7 +160,7 @@ const Reading = ({
                                         value={survey?.reference || ""}
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <label htmlFor="usage">Usage</label>
                                     <input
                                         style={{ maxWidth: "300px" }}
@@ -178,7 +180,7 @@ const Reading = ({
                                         }
                                     />
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <label htmlFor="budgetCategory">Budget Category</label>
                                     <select
                                         name="budgetCategory"
@@ -197,7 +199,7 @@ const Reading = ({
                                         ))}
                                     </select>
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <div>
                                         <DatePicker
                                             disabled={isView}
@@ -247,7 +249,7 @@ const Reading = ({
                                     </div>
                                 </Grid>
 
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <label htmlFor="readingValue">Reading</label>
                                     <input
                                         style={{ maxWidth: "300px" }}
@@ -270,7 +272,7 @@ const Reading = ({
                                         </div>
                                     )}
                                 </Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <label htmlFor="readingUnit">Unit</label>
                                     {survey?.budgetCategory === "Electricity" ? (
                                         <input
@@ -306,8 +308,8 @@ const Reading = ({
                                         </>
                                     )}
                                 </Grid>
-                                <Grid item xs={12} sm={8}></Grid>
-                                <Grid item xs={12} sm={4}>
+                                <Grid size={{ xs: 12, sm: 8 }}></Grid>
+                                <Grid size={{ xs: 12, sm: 4 }}>
                                     <Button
                                         onClick={handleClose}
                                         className="bg-light text-primary"
@@ -324,7 +326,7 @@ const Reading = ({
                                         </Button>
                                     )}
                                 </Grid>
-                                <Grid item xs={12}>
+                                <Grid size={{ xs: 12 }}>
                                     <div
                                         className="table-responsive"
                                         style={{ marginTop: "30px" }}

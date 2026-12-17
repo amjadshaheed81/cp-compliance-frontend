@@ -3,7 +3,7 @@ import { connect } from "react-redux";
 import { toast } from "react-toastify";
 import { get, post, uploadSiteCheckDoc, put } from "../../../../api";
 import moment from 'moment';
-import { Typography, GridLegacy as Grid, Autocomplete, Chip, Divider } from "@mui/material";
+import { Typography, Grid, Autocomplete, Chip, Divider } from "@mui/material";
 import { getSiteAssets } from "../../../../store/thunk/site";
 
 const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, siteSelectedForGlobal, siteCheck, loggedInUserData }) => {
@@ -142,7 +142,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
   return (
     <form onSubmit={addSiteCheckFault}>
       <Grid container>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}>
           <br />
           <Typography variant="h6" gutterBottom>
             Fire Alarm Testing <Chip color={"warning"} label={"Open"} />
@@ -150,14 +150,14 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
           <br />
         </Grid>
         
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="card mb-4">
             <div className="card-header bg-dark text-white">
               Fire Alarm Checks (BS5839)
             </div>
             <div className="card-body">
               <Grid container spacing={3}>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <div className="form-check mb-3">
                     <input
                       type="checkbox"
@@ -229,7 +229,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
                   </div>
                 </Grid>
                 
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <div className="form-check mb-3">
                     <input
                       type="checkbox"
@@ -291,15 +291,15 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
           </div>
         </Grid>
         
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <Typography variant="h6" gutterBottom>
             Faults Identified <Chip color={"warning"} label={"Open"} />
           </Typography>
         </Grid>
         
-        <Grid sm={4}></Grid>
-        <Grid sm={4}></Grid>
-        <Grid sm={4}>
+        <Grid size={{ sm: 4 }}></Grid>
+        <Grid size={{ sm: 4 }}></Grid>
+        <Grid size={{ sm: 4 }}>
           <button
             style={{
               width: "150px",
@@ -318,7 +318,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
           </button>
         </Grid>
 
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="table-responsive">
             <table className="table table-bordered f-11">
               <thead className="table-dark">
@@ -385,7 +385,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
                             }
                             getOptionLabel={(option) => option.label}
                             renderInput={(params) => (
-                              <div ref={params.InputProps.ref}>
+                              <div ref={params.slotProps.input.ref}>
                                 <i
                                   style={{
                                     position: "absolute",
@@ -401,7 +401,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
                                   autoComplete="off"
                                   readOnly
                                   onFocus={(e) => e.target.removeAttribute("readonly")}
-                                  {...params.inputProps}
+                                  {...params.slotProps.htmlInput}
                                   required
                                   disabled={completed}
                                   className="form-control"
@@ -559,14 +559,14 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
           </div>
         </Grid>
 
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <div className="card mb-4">
             <div className="card-header bg-dark text-white">
               Battery Information
             </div>
             <div className="card-body">
               <Grid container spacing={3}>
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <div className="form-group mb-3">
                     <label htmlFor="batteryCount">Number of Batteries</label>
                     <input 
@@ -602,7 +602,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
                   </div>
                 </Grid>
                 
-                <Grid item xs={12} md={6}>
+                <Grid size={{ xs: 12, md: 6 }}>
                   <div className="form-group mb-3">
                     <label>Battery A</label>
                     <div className="row g-2">
@@ -640,7 +640,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
                   </div>
                 </Grid>
                 
-                <Grid item xs={12}>
+                <Grid size={{ xs: 12 }}>
                   <div className="form-group">
                     <label htmlFor="workRequired">Work/action considered necessary</label>
                     <textarea 
@@ -656,7 +656,7 @@ const InspectionFireFault = ({ sasToken, checkId, siteAssets, getSiteAssets, sit
           </div>
         </Grid>
         
-        <Grid sm={12}>
+        <Grid size={{ sm: 12 }}>
           <button
             style={{
               width: "150px",

@@ -5,7 +5,7 @@ import { get, post, put, uploadSiteCheckDoc } from "../../../../api";
 
 import HelpIcon from '@mui/icons-material/Help';
 import {
-  GridLegacy as Grid, TextField, Checkbox, Typography, Box, List, ListItem, ListItemAvatar, ListItemText, Avatar,
+  Grid, TextField, Checkbox, Typography, Box, List, ListItem, ListItemAvatar, ListItemText, Avatar,
   Accordion, Chip, AccordionSummary, AccordionDetails, Card, CardContent, Autocomplete
 } from '@mui/material';
 import { UploadFile, Close, ExpandMore } from '@mui/icons-material';
@@ -117,253 +117,271 @@ const TankSurvey = ({ sasToken, checkId, siteAssets, getSiteCheckAssets, siteSel
 
 
   return (
-
-    <Box p={3}>
-        <form onSubmit={(e) => {
-                  saveTank(e);
-                }}>
-      <Card>
-        <CardContent>
-          <Grid container alignItems="center" justifyContent="space-between" mb={2}>
-            <Grid item>
-              <Typography variant="h6">Tank Details</Typography>
-            </Grid>
-            
+    <Box sx={{
+      p: 3
+    }}>
+      <form onSubmit={(e) => {
+                saveTank(e);
+              }}>
+    <Card>
+      <CardContent>
+        <Grid
+          container
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+            mb: 2
+          }}>
+          <Grid >
+            <Typography variant="h6">Tank Details</Typography>
           </Grid>
+          
+        </Grid>
 
-        
-                  <Grid container spacing={2}>
-                    
-                    <Grid item xs={12} sm={6}>
-                      <label htmlFor="internalExternal" name="risinternalExternalkType">
-                        Internal/External
-                      </label>
-                      <select
-                        disabled={tank?.completed}
-                        className="form-control form-select"
-                        name="internalExternal"
-                        required
+      
+                <Grid container spacing={2}>
+                  
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <label htmlFor="internalExternal" name="risinternalExternalkType">
+                      Internal/External
+                    </label>
+                    <select
+                      disabled={tank?.completed}
+                      className="form-control form-select"
+                      name="internalExternal"
+                      required
 
-                        onChange={(e) => handleInputChange(e)}
-                        value={tank?.internalExternal}
-                      >
-                        <option value="">Select </option>
-                        {["Internal", "External"].map((num) => (
-                          <option value={num}>{num} </option>
-                        ))}
-                      </select>
+                      onChange={(e) => handleInputChange(e)}
+                      value={tank?.internalExternal}
+                    >
+                      <option value="">Select </option>
+                      {["Internal", "External"].map((num) => (
+                        <option value={num}>{num} </option>
+                      ))}
+                    </select>
 
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-
-                      <label htmlFor="floor" name="floor">
-                        Floor
-                      </label>
-                      <select
-                        disabled={tank?.completed}
-                        className="form-control form-select"
-                        name="floor"
-                        required
-                        value={tank?.floor}
-
-                        onChange={(e) => handleInputChange(e)}
-                      >
-                        <option value="">Select </option>
-                        {siteLayout.filter(site => site.nodeType === "floor").map(site =>
-                        (
-                          <option value={site.id}>{site.nodeName} </option>
-                        ))
-                        }
-                      </select>
-
-                    </Grid>
-                    <Grid item xs={12} sm={6}>
-                      <label htmlFor="room" name="room">
-                        Room
-                      </label>
-                      <select
-                        disabled={tank?.completed}
-                        className="form-control form-select"
-                        name="room"
-                        required
-                        value={tank?.room}
-                        onChange={(e) => handleInputChange(e)}
-                      >
-                        <option value="">Select </option>
-                        {siteLayout.filter(site => site.nodeType === "room").map(site =>
-                        (
-                          <option value={site.id}>{site.nodeName}</option>
-                        ))
-                        }
-                      </select>
-
-                    </Grid>
-                    <Grid item xs={6}>
-                      <label htmlFor="systemFed" name="systemFed">
-                      System Fed from Tank
-                      </label>
-                      <input
-                       disabled={tank?.completed}
-                        name="systemFed"
-                        className="form-control"
-                        id="systemFed"
-                        required
-                        value={tank?.systemFed}
-                        onChange={(e) => handleInputChange(e)}
-                      />
-                    </Grid>
-                    <Grid item xs={12}>
-                      <Autocomplete
-                       disabled={tank?.completed}
-                        multiple
-                        // onChange={(event, item) => {
-                        //   const uquest = [...quest]
-                        //   uquest[idx].response = {
-                        //     ...uquest[idx].response,
-                        //     assets: item.map(i => i.key).join(",")
-                        //   }
-                        //   setquest(uquest);
-                        // }}
-                        //value={siteAssets.filter(s => quest[idx]?.response?.assets?.split(",")?.includes(s.assetId.toString())).map((option) => { return { key: option.assetId, label: option.assetName + " - " + option.category } })}
-
-                        options={siteAssets?.map((option) => { return { key: option.assetId, label: option.assetName + " - " + option.category } })}
-                        getOptionLabel={(option) => option.label}
-
-                        renderInput={(params) => (
-                        
-                          <TextField
-                            //required
-                            {...params}
-                            variant="outlined"
-                            label="Search Asset"
-                          />
-                        )}
-                      />
-                    </Grid>
-
-                    <Grid item xs={6}>
-                      <label htmlFor="volume" name="volume">
-                      Approx. Volume (Litres)
-                      </label>
-                      <input
-                      type="number"
-                       disabled={tank?.completed}
-                        name="volume"
-                        className="form-control"
-                        id="volume"
-                        required
-                        value={tank?.volume}
-                        onChange={(e) => handleInputChange(e)}
-                      />
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                      <label htmlFor="orientation" name="orientation">
-                      Inlet, outlet & tank orientation
-                      </label>
-                      <select
-                        disabled={tank?.completed}
-                        className="form-control form-select"
-                        name="orientation"
-                        required
-
-                        onChange={(e) => handleInputChange(e)}
-                        value={tank?.orientation}
-                      >
-                        <option value="">Select </option>
-                        {["Satisfactory", "Unsatisfactory"].map((num) => (
-                          <option value={num}>{num} </option>
-                        ))}
-                      </select>
-
-                    </Grid>
-
-                    <Grid item xs={12} sm={6}>
-                      <label htmlFor="turnoverTime" name="turnoverTime">
-                      Turnover Time
-                      </label>
-                      <select
-                        disabled={tank?.completed}
-                        className="form-control form-select"
-                        name="turnoverTime"
-                        required
-
-                        onChange={(e) => handleInputChange(e)}
-                        value={tank?.turnoverTime}
-                      >
-                        <option value="">Select </option>
-                        {["<24 hrs", "24-28 hrs", ">48 hrs"].map((num) => (
-                          <option value={num}>{num} </option>
-                        ))}
-                      </select>
-
-                    </Grid>
-                    
                   </Grid>
-                
-        </CardContent>
-      </Card>
-      <Card>
-        <CardContent>
-          <Grid container alignItems="center" justifyContent="space-between" mb={2}>
-            <Grid item>
-              <Typography variant="h6">Is aspect Satisfactory?</Typography>
-            </Grid>
-            
+                  <Grid size={{ xs: 12, sm: 6 }}>
+
+                    <label htmlFor="floor" name="floor">
+                      Floor
+                    </label>
+                    <select
+                      disabled={tank?.completed}
+                      className="form-control form-select"
+                      name="floor"
+                      required
+                      value={tank?.floor}
+
+                      onChange={(e) => handleInputChange(e)}
+                    >
+                      <option value="">Select </option>
+                      {siteLayout.filter(site => site.nodeType === "floor").map(site =>
+                      (
+                        <option value={site.id}>{site.nodeName} </option>
+                      ))
+                      }
+                    </select>
+
+                  </Grid>
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <label htmlFor="room" name="room">
+                      Room
+                    </label>
+                    <select
+                      disabled={tank?.completed}
+                      className="form-control form-select"
+                      name="room"
+                      required
+                      value={tank?.room}
+                      onChange={(e) => handleInputChange(e)}
+                    >
+                      <option value="">Select </option>
+                      {siteLayout.filter(site => site.nodeType === "room").map(site =>
+                      (
+                        <option value={site.id}>{site.nodeName}</option>
+                      ))
+                      }
+                    </select>
+
+                  </Grid>
+                  <Grid size={{ xs: 6 }}>
+                    <label htmlFor="systemFed" name="systemFed">
+                    System Fed from Tank
+                    </label>
+                    <input
+                     disabled={tank?.completed}
+                      name="systemFed"
+                      className="form-control"
+                      id="systemFed"
+                      required
+                      value={tank?.systemFed}
+                      onChange={(e) => handleInputChange(e)}
+                    />
+                  </Grid>
+                  <Grid size={{ xs: 12 }}>
+                    <Autocomplete
+                     disabled={tank?.completed}
+                      multiple
+                      // onChange={(event, item) => {
+                      //   const uquest = [...quest]
+                      //   uquest[idx].response = {
+                      //     ...uquest[idx].response,
+                      //     assets: item.map(i => i.key).join(",")
+                      //   }
+                      //   setquest(uquest);
+                      // }}
+                      //value={siteAssets.filter(s => quest[idx]?.response?.assets?.split(",")?.includes(s.assetId.toString())).map((option) => { return { key: option.assetId, label: option.assetName + " - " + option.category } })}
+
+                      options={siteAssets?.map((option) => { return { key: option.assetId, label: option.assetName + " - " + option.category } })}
+                      getOptionLabel={(option) => option.label}
+
+                      renderInput={(params) => (
+                      
+                        <TextField
+                          //required
+                          {...params}
+                          variant="outlined"
+                          label="Search Asset"
+                        />
+                      )}
+                    />
+                  </Grid>
+
+                  <Grid size={{ xs: 6 }}>
+                    <label htmlFor="volume" name="volume">
+                    Approx. Volume (Litres)
+                    </label>
+                    <input
+                    type="number"
+                     disabled={tank?.completed}
+                      name="volume"
+                      className="form-control"
+                      id="volume"
+                      required
+                      value={tank?.volume}
+                      onChange={(e) => handleInputChange(e)}
+                    />
+                  </Grid>
+
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <label htmlFor="orientation" name="orientation">
+                    Inlet, outlet & tank orientation
+                    </label>
+                    <select
+                      disabled={tank?.completed}
+                      className="form-control form-select"
+                      name="orientation"
+                      required
+
+                      onChange={(e) => handleInputChange(e)}
+                      value={tank?.orientation}
+                    >
+                      <option value="">Select </option>
+                      {["Satisfactory", "Unsatisfactory"].map((num) => (
+                        <option value={num}>{num} </option>
+                      ))}
+                    </select>
+
+                  </Grid>
+
+                  <Grid size={{ xs: 12, sm: 6 }}>
+                    <label htmlFor="turnoverTime" name="turnoverTime">
+                    Turnover Time
+                    </label>
+                    <select
+                      disabled={tank?.completed}
+                      className="form-control form-select"
+                      name="turnoverTime"
+                      required
+
+                      onChange={(e) => handleInputChange(e)}
+                      value={tank?.turnoverTime}
+                    >
+                      <option value="">Select </option>
+                      {["<24 hrs", "24-28 hrs", ">48 hrs"].map((num) => (
+                        <option value={num}>{num} </option>
+                      ))}
+                    </select>
+
+                  </Grid>
+                  
+                </Grid>
+              
+      </CardContent>
+    </Card>
+    <Card>
+      <CardContent>
+        <Grid
+          container
+          sx={{
+            alignItems: "center",
+            justifyContent: "space-between",
+            mb: 2
+          }}>
+          <Grid >
+            <Typography variant="h6">Is aspect Satisfactory?</Typography>
           </Grid>
+          
+        </Grid>
 
-          <List >
-             
-          {quest?.map((q, idx) =>
-                <ListItem 
-                sx={{ width: '100%', maxWidth: 500 }}
-                secondaryAction={
-                  <>
-                  <Checkbox disabled={quest[idx]?.completed} checked={quest[idx]?.response === "Yes"} onChange={(e)=>setResponseCheck(e, idx)}/> Yes
-                  <Checkbox disabled={quest[idx]?.completed} checked={quest[idx]?.response === "No"} onChange={(e) => setResponseCheck2(e, idx)} /> No
-            
-                    </>
-                  }
-                >
-                  <ListItemAvatar>
-                    <Avatar>
-                      <HelpIcon />
-                    </Avatar>
-                  </ListItemAvatar>
-                  <ListItemText
-                    primary={q.question}
-                  />
-                </ListItem>)}
-            </List>
+        <List >
+           
+        {quest?.map((q, idx) =>
+              <ListItem 
+              sx={{ width: '100%', maxWidth: 500 }}
+              secondaryAction={
+                <>
+                <Checkbox disabled={quest[idx]?.completed} checked={quest[idx]?.response === "Yes"} onChange={(e)=>setResponseCheck(e, idx)}/> Yes
+                <Checkbox disabled={quest[idx]?.completed} checked={quest[idx]?.response === "No"} onChange={(e) => setResponseCheck2(e, idx)} /> No
+          
+                  </>
+                }
+              >
+                <ListItemAvatar>
+                  <Avatar>
+                    <HelpIcon />
+                  </Avatar>
+                </ListItemAvatar>
+                <ListItemText
+                  primary={q.question}
+                />
+              </ListItem>)}
+          </List>
 
-            <Grid container alignItems="center" justifyContent="space-between" mb={2}>
-            <Grid item xs={12}>
+          <Grid
+            container
+            sx={{
+              alignItems: "center",
+              justifyContent: "space-between",
+              mb: 2
+            }}>
+          <Grid size={{ xs: 12 }}>
 
-                        <button
-                          style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
-                          className="btn btn-primary text-white pr-2"
-                          
-                          type="submit"
-                        >
-                          Save & Continue
-                        </button>
-                        <button
-                        type="button"
-                          style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
-                          className="btn btn-primary btn-light"
-                        >
-                          Cancel
-                        </button>
+                      <button
+                        style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
+                        className="btn btn-primary text-white pr-2"
+                        
+                        type="submit"
+                      >
+                        Save & Continue
+                      </button>
+                      <button
+                      type="button"
+                        style={{ width: "150px", marginBottom: '20px', margin: '10px', float: 'right' }}
+                        className="btn btn-primary btn-light"
+                      >
+                        Cancel
+                      </button>
 
 
-                      </Grid>
-                      </Grid>
+                    </Grid>
+                    </Grid>
 
-        </CardContent>
-      </Card>
-      </form>
+      </CardContent>
+    </Card>
+    </form>
     </Box>
-
   );
 };
 

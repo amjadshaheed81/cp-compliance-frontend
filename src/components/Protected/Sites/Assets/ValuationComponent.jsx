@@ -190,11 +190,12 @@ const ValuationComponent = ({
       {/* Delete Action Cell */}
       <td className="align-middle" style={{ padding: "12px 16px" }}>
         <Box
-          display="flex"
-          gap={1}
-          justifyContent="flex-end"
-          sx={{ visibility: hasDisposalDate ? "hidden" : "visible" }}
-        >
+          sx={{
+            display: "flex",
+            gap: 1,
+            justifyContent: "flex-end",
+            visibility: hasDisposalDate ? "hidden" : "visible"
+          }}>
           {isRemovable && !hasDisposalDate && (
             <Tooltip
               title={

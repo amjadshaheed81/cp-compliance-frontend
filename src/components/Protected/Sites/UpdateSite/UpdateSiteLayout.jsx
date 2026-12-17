@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Button, Modal, Typography, Box, GridLegacy as Grid } from "@mui/material";
+import { Button, Modal, Typography, Box, Grid } from "@mui/material";
 import FileUploadOutlinedIcon from "@mui/icons-material/FileUploadOutlined";
 import { useForm } from "react-hook-form";
 import {

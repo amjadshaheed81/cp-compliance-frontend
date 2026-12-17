@@ -638,7 +638,7 @@ const EditAction = ({
                                                                     : siteAssets.filter((a) => a.assetId === option).map(option =>  option.assetId + " - " + option.assetName + " (" + `${option?.position || "NA"} > ${option?.floor || "NA"} > ${option?.room || "NA"}` + ")" )[0]}
                                                             </li>
                                                         )}
-                                                        renderTags={(value, getTagProps) => (
+                                                        renderValue={(value, getItemProps) => (
                                                             <Box
                                                                 sx={{
                                                                     display: 'flex',
@@ -655,7 +655,7 @@ const EditAction = ({
                                                                     <Chip
                                                                         key={index}
                                                                         label={siteAssets.filter((a) => a.assetId === option).map(option =>  option.assetId + " - " + option.assetName + " (" + `${option?.position || "NA"} > ${option?.floor || "NA"} > ${option?.room || "NA"}` + ")" )[0]}
-                                                                        {...getTagProps({ index })}
+                                                                        {...getItemProps({ index })}
                                                                     />
                                                                 ))}
                                                             </Box>
@@ -799,12 +799,12 @@ autoComplete="off"
                                                         options={managerList.map((option) => { return { key: option.id, label: option.userType + ' - ' +option.role + ' - ' + option.name + ' (' + option.email + ')' + (option.companyName ? " - " + option.companyName : "" ) } })}
                                                         getOptionLabel={(option) => option.label}
                                                         renderInput={(params) => (
-                                                            <div ref={params.InputProps.ref} >
+                                                            <div ref={params.slotProps.input.ref} >
                                                                 <input type="text"
                                                                        autoComplete="off"
                                                                        readOnly
                                                                        onFocus={(e) => e.target.removeAttribute("readonly")}
-                                                                       {...params.inputProps}
+                                                                       {...params.slotProps.htmlInput}
                                                                        required
                                                                        disabled={!isTopLevelUser(loggedInUserData)}
                                                                        className="form-control"
@@ -839,12 +839,12 @@ autoComplete="off"
                                                         options={managerList.map((option) => { return { key: option.id, label: option.userType + ' - ' +option.role + ' - ' + option.name + ' (' + option.email + ')' + (option.companyName ? " - " + option.companyName : "") } })}
                                                         getOptionLabel={(option) => option.label}
                                                         renderInput={(params) => (
-                                                            <div ref={params.InputProps.ref} >
+                                                            <div ref={params.slotProps.input.ref} >
                                                                 <input type="text"
                                                                        autoComplete="off"
                                                                        readOnly
                                                                        onFocus={(e) => e.target.removeAttribute("readonly")}
-                                                                       {...params.inputProps}
+                                                                       {...params.slotProps.htmlInput}
                                                                        disabled={!isTopLevelUser(loggedInUserData)}
                                                                        required
                                                                        className="form-control"
