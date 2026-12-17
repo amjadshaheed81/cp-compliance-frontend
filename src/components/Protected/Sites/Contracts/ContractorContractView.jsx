@@ -320,10 +320,11 @@ const ContractorContractView = ({
             {!isLoading && (
               <Fragment>
                 <div className="row">
-                  <div className="col-md-1">
+                  {/* col-auto sizes the column to the chip, so "Active" / "Terminated" are not cut off. */}
+                  <div className="col-auto">
                     <ChipComponent status={currentContract?.status} />
                   </div>
-                  <div className="col-md-11 pt-1">
+                  <div className="col pt-1">
                     <BusinessIcon />
                     &nbsp;
                     <span>{currentContract?.siteName}</span>

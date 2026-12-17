@@ -126,9 +126,9 @@ const Reading = ({
                     onChange={(date) => {
                       setFormData({
                         ...formData,
-                        readingDate: new Date(
+                        readingDate: date && !isNaN(date) ? new Date(
                           date.getTime() - date.getTimezoneOffset() * 60000
-                        ).toISOString(),
+                        ).toISOString() : null,
                       });
                     }}
                   />

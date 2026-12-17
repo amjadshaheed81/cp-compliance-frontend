@@ -126,9 +126,9 @@ const Cost = ({
                         setFormData({
                           ...formData,
                           //dueDate: new Date(date),
-                          fromDate: new Date(
+                          fromDate: date && !isNaN(date) ? new Date(
                             date.getTime() - date.getTimezoneOffset() * 60000
-                          ).toISOString(),
+                          ).toISOString() : null,
                         });
                       }}
                     />
@@ -157,9 +157,9 @@ const Cost = ({
                         setFormData({
                           ...formData,
                           //dueDate: new Date(date),
-                          toDate: new Date(
+                          toDate: date && !isNaN(date) ? new Date(
                             date.getTime() - date.getTimezoneOffset() * 60000
-                          ).toISOString(),
+                          ).toISOString() : null,
                         });
                       }}
                     />

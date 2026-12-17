@@ -691,7 +691,7 @@ const Document = ({
                                                     <div
                                                         key={file.id}
                                                         ref={sameId(matchedId, file.id) ? matchedRow : null}
-                                                        className={`finder-item d-flex justify-content-between align-items-center ${sameId(matchedId, file.id) ? "site-doc-match" : "bg-white"}`}
+                                                        className={`finder-item d-flex flex-wrap justify-content-between align-items-center ${sameId(matchedId, file.id) ? "site-doc-match" : "bg-white"}`}
                                                         style={{
                                                             padding: "8px",
                                                             borderRadius: "4px",
@@ -699,7 +699,9 @@ const Document = ({
                                                             backgroundColor: "#f8f9fa",
                                                         }}
                                                     >
-                                                        <div className="d-flex align-items-center" style={{ minWidth: 0, marginRight: "8px" }}>
+                                                        {/* The name takes at least 10rem; in a narrow column the action icons
+                                                            wrap below it instead of squeezing it to one letter per line. */}
+                                                        <div className="d-flex align-items-center" style={{ minWidth: 0, marginRight: "8px", flex: "1 1 10rem" }}>
                                                             <i
                                                                 className="fas fa-file-alt fa-lg"
                                                                 style={{ color: "#666", marginRight: "10px" }}
